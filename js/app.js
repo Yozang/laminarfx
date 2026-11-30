@@ -7,6 +7,21 @@
   const SESSION_HINT_KEY = "laminar-session-active";
   const DISPATCH_KEY = "laminar-dispatch-email";
 
+  function trackEvent(name, params = {}) {
+    if (!name || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) return;
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, params);
+      }
+    } catch {}
+    try {
+      const ymId = (window.LAMINAR_DATA && window.LAMINAR_DATA.analytics && window.LAMINAR_DATA.analytics.ymId) || 114784198;
+      if (typeof window.ym === "function" && ymId) {
+        window.ym(ymId, "reachGoal", name, params);
+      }
+    } catch {}
+  }
+
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     document.querySelectorAll("[data-theme-label]").forEach((el) => {
@@ -249,6 +264,7 @@
 
         if (result.ok) {
           localStorage.setItem(DISPATCH_KEY, email);
+          trackEvent("newsletter_subscribe", { page: window.location.pathname });
           if (btn) {
             btn.disabled = false;
             btn.textContent = "Check Inbox";
@@ -540,8 +556,10 @@
         } else if (action === "download") {
           close();
           if (localStorage.getItem(SESSION_HINT_KEY) === "1") {
+            trackEvent("download_speed", { source: "fx_console", page: window.location.pathname });
             window.location.href = downloadUrl;
           } else {
+            trackEvent("download_gate_redirect", { source: "fx_console", product: "speed", page: window.location.pathname });
             window.location.href = "/account.html?download=speed";
           }
         } else if (action === "support") {
@@ -681,15 +699,49 @@
 
     document.querySelectorAll("[data-gated-download]").forEach((link) => {
       link.addEventListener("click", (e) => {
-        if (isSignedIn()) return;
-        e.preventDefault();
         const product = link.dataset.gatedDownload || "speed";
+        if (isSignedIn()) {
+          trackEvent("download_speed", { source: "direct_button", product, page: window.location.pathname });
+          return;
+        }
+        e.preventDefault();
+        trackEvent("download_gate_redirect", { source: "direct_button", product, page: window.location.pathname });
         window.location.href = `/account.html?download=${encodeURIComponent(product)}`;
       });
     });
   }
 
-  window.LAMINAR_UI = { showToast, subscribeToNewsletter, applyNavbarProfileChip };
+  function initAnalyticsListeners() {
+    document.addEventListener("click", (e) => {
+      const target = e.target && e.target.closest ? e.target.closest("a, button") : null;
+      if (!target) return;
+
+      if (target.tagName === "A") {
+        const href = target.getAttribute("href") || "";
+        if (!target.hasAttribute("data-gated-download") && /\.exe(\?|$)/i.test(href)) {
+          trackEvent("download_speed", { source: "vault_direct", page: window.location.pathname });
+          return;
+        }
+        if (/discord\.gg/i.test(href)) {
+          trackEvent("social_click", { platform: "discord", page: window.location.pathname });
+        } else if (/youtube\.com/i.test(href)) {
+          trackEvent("social_click", { platform: "youtube", page: window.location.pathname });
+        } else if (/t\.me\//i.test(href)) {
+          trackEvent("social_click", { platform: "telegram", page: window.location.pathname });
+        } else if (/x\.com\//i.test(href)) {
+          trackEvent("social_click", { platform: "x", page: window.location.pathname });
+        }
+      }
+
+      if (target.classList.contains("compare-tab")) {
+        const scene = target.textContent ? target.textContent.trim().slice(0, 48) : "scene";
+        trackEvent("compare_switch", { scene, page: window.location.pathname });
+      }
+    });
+  }
+
+  window.laminarTrack = trackEvent;
+  window.LAMINAR_UI = { showToast, subscribeToNewsletter, applyNavbarProfileChip, trackEvent };
 
   /* Smooth Scroll to Top When Clicking the Active Tab (No Reload); Brand Logo Reloads Home */
   function initNavSmoothTop() {
@@ -793,6 +845,7 @@
     initOrderModal();
     initAccountSessionHint();
     initGatedDownloads();
+    initAnalyticsListeners();
     initReveal();
     if (window.initLaminarMonitors) window.initLaminarMonitors();
   });

@@ -15,6 +15,7 @@ import {
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
+  getAdditionalUserInfo,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
@@ -44,6 +45,12 @@ const PRODUCT_META = {
 function uiToast(msg) {
   if (window.LAMINAR_UI && typeof window.LAMINAR_UI.showToast === "function") {
     window.LAMINAR_UI.showToast(msg);
+  }
+}
+
+function uiTrack(name, params) {
+  if (typeof window.laminarTrack === "function") {
+    window.laminarTrack(name, params || {});
   }
 }
 
@@ -172,6 +179,7 @@ function triggerPendingDownload() {
     document.body.appendChild(a);
     a.click();
     a.remove();
+    uiTrack("download_speed", { source: "post_auth_auto", product: "speed" });
     uiToast("Laminar Speed v4.4 download started");
   } catch {}
 }
@@ -665,9 +673,11 @@ function initPortal() {
             try { localStorage.setItem(DISPATCH_KEY, email.toLowerCase()); } catch {}
             uiSubscribeNewsletter(email, { silent: true });
           }
+          uiTrack("signup_complete", { method: "email" });
           uiToast("Account created — check your email to verify");
         } else {
           await signInWithEmailAndPassword(auth, email, password);
+          uiTrack("login_complete", { method: "email" });
           uiToast("Welcome back to Laminar ID");
         }
       } catch (err) {
@@ -689,7 +699,9 @@ function initPortal() {
       if (span) span.textContent = "Connecting to Google...";
 
       try {
-        await signInWithPopup(auth, googleProvider);
+        const cred = await signInWithPopup(auth, googleProvider);
+        const info = getAdditionalUserInfo(cred);
+        uiTrack(info && info.isNewUser ? "signup_complete" : "login_complete", { method: "google" });
         uiToast("Signed in with Google");
       } catch (err) {
         if (err && (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request")) {
@@ -845,7 +857,12 @@ function initPortal() {
   });
 
   // Handle pending mobile OAuth redirect
-  getRedirectResult(auth).catch((err) => {
+  getRedirectResult(auth).then((cred) => {
+    if (cred) {
+      const info = getAdditionalUserInfo(cred);
+      uiTrack(info && info.isNewUser ? "signup_complete" : "login_complete", { method: "google_redirect" });
+    }
+  }).catch((err) => {
     if (err) setAlert(authAlert, "error", friendlyAuthError(err));
   });
 

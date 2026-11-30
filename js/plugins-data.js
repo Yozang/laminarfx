@@ -25,6 +25,11 @@ window.LAMINAR_DATA = {
     endpoint: "https://app.kit.com/forms/10262389/subscriptions"
   },
 
+  analytics: {
+    ga4Id: "G-WH359144XV",
+    ymId: 114784198
+  },
+
   firebase: {
     apiKey: "AIzaSyB4v1IO3tJ9BARklfZU06FyfJ6kbLJjPhc",
     authDomain: "laminar-labs.firebaseapp.com",
