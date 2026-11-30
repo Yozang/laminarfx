@@ -25,6 +25,15 @@ window.LAMINAR_DATA = {
     endpoint: "https://app.kit.com/forms/10262389/subscriptions"
   },
 
+  firebase: {
+    apiKey: "AIzaSyB4v1IO3tJ9BARklfZU06FyfJ6kbLJjPhc",
+    authDomain: "laminar-labs.firebaseapp.com",
+    projectId: "laminar-labs",
+    storageBucket: "laminar-labs.firebasestorage.app",
+    messagingSenderId: "549566753757",
+    appId: "1:549566753757:web:67bdfac4fbaeb118ea2434"
+  },
+
   downloads: {
     speed: {
       version: "v4.4",

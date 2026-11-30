@@ -4,7 +4,7 @@
 
 (function () {
   const THEME_KEY = "laminar-theme";
-  const AUTH_KEY = "laminar-demo-user";
+  const SESSION_HINT_KEY = "laminar-session-active";
   const DISPATCH_KEY = "laminar-dispatch-email";
 
   function applyTheme(theme) {
@@ -606,96 +606,14 @@
     }
   }
 
-  function initAccountPortal() {
-    const root = document.querySelector("[data-account-portal]");
-    if (!root) return;
-
-    const authView = root.querySelector("[data-auth-view]");
-    const vaultView = root.querySelector("[data-vault-view]");
-    const tabBtns = root.querySelectorAll("[data-auth-tab]");
-    const nameRow = root.querySelector("[data-register-only]");
-    const optinRow = root.querySelector("[data-register-optin]");
-    const submitBtn = root.querySelector("[data-auth-submit]");
-    const form = root.querySelector("[data-auth-form]");
-    const userEmailEl = root.querySelector("[data-vault-email]");
-    const signOutBtn = root.querySelector("[data-sign-out]");
-    const dispatchToggle = root.querySelector("#vault-dispatch-toggle");
-
-    let mode = "signin";
-
-    const renderState = () => {
-      const savedUser = localStorage.getItem(AUTH_KEY);
-      if (savedUser) {
-        if (authView) authView.style.display = "none";
-        if (vaultView) vaultView.style.display = "block";
-        if (userEmailEl) userEmailEl.textContent = savedUser;
-        if (dispatchToggle) dispatchToggle.checked = Boolean(localStorage.getItem(DISPATCH_KEY));
-      } else {
-        if (authView) authView.style.display = "block";
-        if (vaultView) vaultView.style.display = "none";
-      }
-    };
-
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        mode = btn.dataset.authTab;
-        tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        if (nameRow) nameRow.style.display = mode === "register" ? "flex" : "none";
-        if (optinRow) optinRow.style.display = mode === "register" ? "flex" : "none";
-        if (submitBtn) submitBtn.textContent = mode === "register" ? "Create Laminar ID" : "Sign In to Vault";
-      });
-    });
-
-    if (form) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = form.querySelector("#auth-email")?.value.trim() || "editor@studio.io";
-        localStorage.setItem(AUTH_KEY, email);
-        const regOpt = form.querySelector("#auth-dispatch-optin");
-        if (mode === "register" && regOpt && regOpt.checked) {
-          localStorage.setItem(DISPATCH_KEY, email);
-          subscribeToNewsletter(email, { silent: true });
-        }
-        showToast("Signed in to Laminar ID");
-        renderState();
-      });
+  function initAccountSessionHint() {
+    try { localStorage.removeItem("laminar-demo-user"); } catch {}
+    if (localStorage.getItem(SESSION_HINT_KEY) === "1") {
+      document.querySelectorAll(".account-btn").forEach((el) => el.classList.add("is-signed-in"));
     }
-
-    root.querySelectorAll("[data-oauth-demo]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const provider = btn.dataset.oauthDemo;
-        localStorage.setItem(AUTH_KEY, `studio.${provider.toLowerCase()}@laminar.id`);
-        showToast(`Signed in via ${provider}`);
-        renderState();
-      });
-    });
-
-    if (dispatchToggle) {
-      dispatchToggle.addEventListener("change", () => {
-        if (dispatchToggle.checked) {
-          const email = localStorage.getItem(AUTH_KEY) || "";
-          if (email) {
-            localStorage.setItem(DISPATCH_KEY, email);
-            subscribeToNewsletter(email);
-          }
-          showToast("Release Dispatch enabled");
-        } else {
-          localStorage.removeItem(DISPATCH_KEY);
-          showToast("Release Dispatch paused");
-        }
-      });
-    }
-
-    if (signOutBtn) {
-      signOutBtn.addEventListener("click", () => {
-        localStorage.removeItem(AUTH_KEY);
-        showToast("Signed out");
-        renderState();
-      });
-    }
-
-    renderState();
   }
+
+  window.LAMINAR_UI = { showToast, subscribeToNewsletter };
 
   /* Smooth Scroll to Top When Clicking the Active Tab (No Reload); Brand Logo Reloads Home */
   function initNavSmoothTop() {
@@ -797,7 +715,7 @@
     initSuiteFilters();
     initFxConsole();
     initOrderModal();
-    initAccountPortal();
+    initAccountSessionHint();
     initReveal();
     if (window.initLaminarMonitors) window.initLaminarMonitors();
   });

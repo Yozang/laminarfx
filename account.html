@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=443" />
+  <link rel="stylesheet" href="css/main.css?v=444" />
 </head>
 <body>
   <header class="site-header">
@@ -44,6 +44,7 @@
       <a class="nav-link" href="index.html">Overview</a>
       <a class="nav-link" href="suite.html">Plugins</a>
       <a class="nav-link" href="support.html">Support</a>
+      <a class="nav-link" href="account.html" aria-current="page">Account</a>
     </div>
   </header>
 
@@ -72,36 +73,47 @@
 
     <!-- Right Clean Nordic Form / Client Vault Panel -->
     <section class="auth-panel">
+      <!-- Initial Session Check -->
+      <div class="auth-box auth-loading" data-auth-loading>
+        <span class="auth-spinner" aria-hidden="true"></span>
+        <span>Checking Laminar ID session...</span>
+      </div>
+
       <!-- Sign In / Register Form -->
-      <div class="auth-box" data-auth-view>
+      <div class="auth-box" data-auth-view style="display:none;">
         <div class="auth-tabs" role="tablist">
           <button class="auth-tab is-active" type="button" data-auth-tab="signin">Sign In</button>
           <button class="auth-tab" type="button" data-auth-tab="register">Create Account</button>
         </div>
 
-        <form data-auth-form>
+        <div class="auth-alert" data-auth-alert hidden role="alert"></div>
+
+        <form data-auth-form novalidate>
           <div class="field-group" data-register-only style="display:none;">
             <label class="field-label" for="auth-name">Studio or Artist Name</label>
-            <input class="field-input" id="auth-name" type="text" placeholder="Alex Lindqvist" />
+            <input class="field-input" id="auth-name" type="text" autocomplete="name" placeholder="Alex Lindqvist" maxlength="120" />
           </div>
 
           <div class="field-group">
             <label class="field-label" for="auth-email">Email Address</label>
-            <input class="field-input" id="auth-email" type="email" placeholder="editor@studio.com" required />
+            <input class="field-input" id="auth-email" type="email" autocomplete="email" placeholder="editor@studio.com" required />
           </div>
 
           <div class="field-group">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <label class="field-label" for="auth-pass">Password</label>
-              <a href="support.html#community" style="font-size:12px;color:var(--ink-3);">Forgot password?</a>
+              <button class="field-link-btn" type="button" data-forgot-link>Forgot password?</button>
             </div>
-            <input class="field-input" id="auth-pass" type="password" placeholder="••••••••••••" required />
+            <div class="field-pass-wrap">
+              <input class="field-input" id="auth-pass" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <button class="field-pass-toggle" type="button" data-pass-toggle aria-label="Show or hide password">Show</button>
+            </div>
           </div>
 
           <!-- Optional Unchecked Release Dispatch Opt-In on Register -->
           <label class="optin-check" data-register-optin style="display:none;margin-bottom:18px;">
             <input id="auth-dispatch-optin" type="checkbox" />
-            <span>Subscribe to launch discounts, promotions, new plugins, and major updates. (Optional)</span>
+            <span>Subscribe to launch discounts, new plugins, and major updates. (Optional)</span>
           </label>
 
           <button class="btn btn--primary btn--full" type="submit" data-auth-submit>Sign In to Vault</button>
@@ -110,31 +122,75 @@
         <div class="divider-line">Or continue with</div>
 
         <div class="oauth-row">
-          <button class="btn btn--secondary btn--sm" type="button" data-oauth-demo="Google">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.48-1.71 4.35-5.27 4.35-3.17 0-5.76-2.63-5.76-5.87s2.59-5.87 5.76-5.87c1.81 0 3.01.77 3.7 1.43l2.52-2.43C16.78 4.18 14.68 3.25 12.17 3.25 7.21 3.25 3.2 7.26 3.2 12.22s4.01 8.97 8.97 8.97c5.18 0 8.61-3.64 8.61-8.77 0-.59-.07-1.04-.15-1.32z"/></svg>
-            <span>Google</span>
-          </button>
-          <button class="btn btn--secondary btn--sm" type="button" data-oauth-demo="GitHub">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            <span>GitHub</span>
+          <button class="btn-google" type="button" data-oauth-google>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.29v3.1A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.29 14.29A7.19 7.19 0 0 1 4.91 12c0-.8.14-1.57.38-2.29V6.61H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.39l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l4 3.1c.94-2.84 3.59-4.95 6.71-4.95z"/>
+            </svg>
+            <span>Continue with Google</span>
           </button>
         </div>
 
-        <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-top:22px;text-align:center;">
-          Interactive client portal preview · Enter any email to inspect the License Vault.
+        <p class="auth-foot-note">
+          Secured with encrypted credentials · Free Laminar Speed v4.4 requires no account to download.
         </p>
       </div>
 
-      <!-- Signed-In Client License Vault Preview -->
-      <div class="auth-box" data-vault-view style="display:none;max-width:520px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;">
-          <div>
+      <!-- Password Reset View -->
+      <div class="auth-box" data-reset-view style="display:none;">
+        <span class="eyebrow"><span class="eyebrow-bar"></span>ACCOUNT RECOVERY</span>
+        <h2 class="h3" style="margin:10px 0 8px;">Reset your password</h2>
+        <p style="font-size:13.5px;color:var(--ink-2);margin:0 0 20px;">
+          Enter the email linked to your Laminar ID and we will send a secure password reset link.
+        </p>
+
+        <div class="auth-alert" data-reset-alert hidden role="alert"></div>
+
+        <form data-reset-form novalidate>
+          <div class="field-group">
+            <label class="field-label" for="reset-email">Email Address</label>
+            <input class="field-input" id="reset-email" type="email" autocomplete="email" placeholder="editor@studio.com" required />
+          </div>
+          <button class="btn btn--primary btn--full" type="submit" data-reset-submit>Send Reset Link</button>
+        </form>
+
+        <div style="margin-top:16px;text-align:center;">
+          <button class="field-link-btn" type="button" data-reset-back>Back to Sign In</button>
+        </div>
+      </div>
+
+      <!-- Signed-In Real Client License Vault -->
+      <div class="auth-box auth-box--vault" data-vault-view style="display:none;">
+        <div class="vault-header">
+          <div style="min-width:0;">
             <span class="eyebrow"><span class="eyebrow-bar"></span>CLIENT VAULT</span>
-            <h2 class="h3" style="margin-top:6px;" data-vault-email>editor@studio.com</h2>
+            <h2 class="h3" style="margin:6px 0 0;" data-vault-name>Laminar Artist</h2>
+            <div class="vault-user-meta">
+              <span class="vault-email" data-vault-email>editor@studio.com</span>
+              <span class="vault-badge vault-badge--verified" data-vault-badge>Verified ID</span>
+            </div>
           </div>
           <button class="btn btn--secondary btn--sm" type="button" data-sign-out>Sign Out</button>
         </div>
 
+        <!-- Email Verification Prompt (Only shown for unverified Email/Password signups) -->
+        <div class="vault-verify-banner" data-verify-banner hidden>
+          <p class="vault-verify-banner__title">Confirm your email address</p>
+          <p class="vault-verify-banner__desc">
+            We sent a verification link to your inbox. Verify your address to keep your Laminar ID secure and enable automatic license syncing.
+          </p>
+          <div class="vault-verify-banner__actions">
+            <button class="btn btn--primary btn--sm" type="button" data-refresh-verify>I Verified — Refresh</button>
+            <button class="btn btn--secondary btn--sm" type="button" data-resend-verify>Resend Email</button>
+          </div>
+        </div>
+
+        <!-- Paid Licenses (Dynamically synced from Firestore) -->
+        <div data-vault-licenses></div>
+
+        <!-- Always-Unlocked Free Flagship -->
         <div class="vault-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
@@ -159,20 +215,22 @@
           </div>
         </div>
 
+        <!-- Release Dispatch Preference (Synced to Firestore + Kit) -->
         <div class="vault-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
             <div>
               <strong style="font-size:14px;">Release Dispatch Emails</strong>
-              <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">Notify me when Glaze, Restyle, Depth, or major updates launch.</div>
+              <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;" data-vault-dispatch-hint>Notify me when Glaze, Restyle, Depth, or major updates launch.</div>
             </div>
-            <input id="vault-dispatch-toggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--ink-1);cursor:pointer;" />
+            <input id="vault-dispatch-toggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--ink-1);cursor:pointer;flex-shrink:0;" />
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="js/plugins-data.js?v=443"></script>
-  <script src="js/app.js?v=443"></script>
+  <script src="js/plugins-data.js?v=444"></script>
+  <script src="js/app.js?v=444"></script>
+  <script type="module" src="js/account-firebase.js?v=444"></script>
 </body>
 </html>
