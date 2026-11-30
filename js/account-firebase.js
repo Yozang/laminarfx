@@ -54,6 +54,15 @@ async function uiSubscribeNewsletter(email, opts) {
   return { ok: false };
 }
 
+function getCachedProfileUi() {
+  try {
+    const raw = localStorage.getItem(PROFILE_UI_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 function uiSyncNavbar(profile) {
   try {
     if (profile && (profile.name || profile.email)) {
@@ -63,7 +72,8 @@ function uiSyncNavbar(profile) {
         email: profile.email || "",
         photo: profile.photo || "",
         provider: profile.provider || "",
-        joined: profile.joined || ""
+        joined: profile.joined || "",
+        verified: typeof profile.verified === "boolean" ? profile.verified : undefined
       }));
       document.documentElement.classList.add("has-laminar-session");
     } else {
@@ -497,7 +507,11 @@ function initPortal() {
     pendingRegisterMeta = null;
 
     const email = user.email || "";
-    const initialName = extra.displayName || user.displayName || (email ? email.split("@")[0] : "Laminar Artist");
+    const cachedUi = getCachedProfileUi();
+    const cachedName = (cachedUi && cachedUi.email && cachedUi.email.toLowerCase() === email.toLowerCase() && cachedUi.name)
+      ? cachedUi.name
+      : "";
+    const initialName = extra.displayName || user.displayName || cachedName || (email ? email.split("@")[0] : "Laminar Artist");
     const providerId = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || "password";
     const isGoogle = providerId === "google.com";
     const providerShort = isGoogle ? "Google" : "Email ID";
@@ -505,7 +519,7 @@ function initPortal() {
     const joinedText = formatJoined(user.metadata && user.metadata.creationTime);
     const verified = Boolean(user.emailVerified);
 
-    uiSyncNavbar({ name: initialName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText });
+    uiSyncNavbar({ name: initialName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText, verified });
     renderAvatar(avatarEl, initialName, email, user.photoURL || "");
 
     if (vaultNameEl) vaultNameEl.textContent = initialName;
@@ -533,10 +547,13 @@ function initPortal() {
 
     const profile = await syncUserProfile(user, extra);
     const resolvedName = profile.displayName || initialName;
+    if (resolvedName && user.displayName !== resolvedName) {
+      updateProfile(user, { displayName: resolvedName }).catch(() => {});
+    }
     if (vaultNameEl) vaultNameEl.textContent = resolvedName;
     if (settingsNameInput) settingsNameInput.value = resolvedName;
     renderAvatar(avatarEl, resolvedName, email, user.photoURL || "");
-    uiSyncNavbar({ name: resolvedName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText });
+    uiSyncNavbar({ name: resolvedName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText, verified });
 
     if (dispatchToggle) dispatchToggle.checked = Boolean(profile.dispatchOptIn);
     if (dispatchHint) {

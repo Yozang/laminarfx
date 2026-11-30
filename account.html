@@ -14,7 +14,7 @@
     if (localStorage.getItem("laminar-session-active") === "1") document.documentElement.classList.add("has-laminar-session");
   </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=446" />
+  <link rel="stylesheet" href="css/main.css?v=447" />
 </head>
 <body>
   <header class="site-header">
@@ -50,6 +50,7 @@
       <a class="nav-link" href="account.html" aria-current="page">Account</a>
     </div>
   </header>
+  <script data-nav-hydrate>(function(){try{if(localStorage.getItem("laminar-session-active")!=="1")return;var p=JSON.parse(localStorage.getItem("laminar-profile-ui")||"null");if(!p||(!p.name&&!p.email))return;var n=(p.name||p.email.split("@")[0]).trim(),t=n.split(/\s+/).filter(Boolean),i=t.length>=2?(t[0][0]+t[1][0]).toUpperCase():n.slice(0,2).toUpperCase();document.querySelectorAll(".account-btn").forEach(function(b){b.dataset.defaultHtml=b.innerHTML;b.classList.add("is-signed-in");var a=document.createElement("span");a.className="account-btn__avatar";if(p.photo&&/^https:\/\//i.test(p.photo)){var m=document.createElement("img");m.src=p.photo;m.alt="";m.referrerPolicy="no-referrer";m.onerror=function(){a.textContent=i};a.appendChild(m)}else{a.textContent=i}var s=document.createElement("span");s.className="account-btn__name";s.textContent=n;b.innerHTML="";b.appendChild(a);b.appendChild(s)})}catch(e){}})();</script>
 
   <!-- ======================================================================
        LOGGED-OUT AUTH PORTAL (Split Monolith + Sign In / Register / Reset)
@@ -69,10 +70,10 @@
         </p>
       </div>
 
-      <div style="border-top:1px solid rgba(255,255,255,0.09);padding-top:24px;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-family:var(--font-mono);font-size:11px;color:#8E8B83;">
-        <div><strong style="display:block;color:#F2F0EA;font-size:13px;margin-bottom:4px;">OFFLINE</strong>Local key activation</div>
-        <div><strong style="display:block;color:#F2F0EA;font-size:13px;margin-bottom:4px;">FREE + PRO</strong>Unified studio vault</div>
-        <div><strong style="display:block;color:#F2F0EA;font-size:13px;margin-bottom:4px;">DIRECT</strong>Zero launcher bloat</div>
+      <div class="auth-monolith__pillars">
+        <div class="auth-monolith__pillar"><strong>OFFLINE</strong><span>Local key activation</span></div>
+        <div class="auth-monolith__pillar"><strong>FREE + PRO</strong><span>Unified studio vault</span></div>
+        <div class="auth-monolith__pillar"><strong>DIRECT</strong><span>Zero launcher bloat</span></div>
       </div>
     </aside>
 
@@ -470,6 +471,11 @@
         setText("[data-settings-email]", p.email);
         if (p.provider) setText("[data-profile-provider]", p.provider);
         if (p.joined) setText("[data-profile-joined]", p.joined);
+        var badge = document.querySelector("[data-vault-badge]");
+        if (badge && typeof p.verified === "boolean") {
+          badge.className = p.verified ? "vault-badge vault-badge--verified" : "vault-badge vault-badge--pending";
+          badge.textContent = p.verified ? "Verified ID" : "Verify Email";
+        }
         var inp = document.getElementById("settings-display-name");
         if (inp) inp.value = name;
         var av = document.querySelector("[data-profile-avatar]");
@@ -490,8 +496,8 @@
     })();
   </script>
 
-  <script src="js/plugins-data.js?v=446"></script>
-  <script src="js/app.js?v=446"></script>
-  <script type="module" src="js/account-firebase.js?v=446"></script>
+  <script src="js/plugins-data.js?v=447"></script>
+  <script src="js/app.js?v=447"></script>
+  <script type="module" src="js/account-firebase.js?v=447"></script>
 </body>
 </html>

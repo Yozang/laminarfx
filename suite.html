@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=446" />
+  <link rel="stylesheet" href="css/main.css?v=447" />
 </head>
 <body>
   <header class="site-header">
@@ -43,6 +43,7 @@
       <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
     </div>
   </header>
+  <script data-nav-hydrate>(function(){try{if(localStorage.getItem("laminar-session-active")!=="1")return;var p=JSON.parse(localStorage.getItem("laminar-profile-ui")||"null");if(!p||(!p.name&&!p.email))return;var n=(p.name||p.email.split("@")[0]).trim(),t=n.split(/\s+/).filter(Boolean),i=t.length>=2?(t[0][0]+t[1][0]).toUpperCase():n.slice(0,2).toUpperCase();document.querySelectorAll(".account-btn").forEach(function(b){b.dataset.defaultHtml=b.innerHTML;b.classList.add("is-signed-in");var a=document.createElement("span");a.className="account-btn__avatar";if(p.photo&&/^https:\/\//i.test(p.photo)){var m=document.createElement("img");m.src=p.photo;m.alt="";m.referrerPolicy="no-referrer";m.onerror=function(){a.textContent=i};a.appendChild(m)}else{a.textContent=i}var s=document.createElement("span");s.className="account-btn__name";s.textContent=n;b.innerHTML="";b.appendChild(a);b.appendChild(s)})}catch(e){}})();</script>
 
   <main>
     <section class="section section--flush-top" style="padding-top:56px;">
@@ -220,8 +221,8 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=446"></script>
+  <script src="js/plugins-data.js?v=447"></script>
   <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=446"></script>
+  <script src="js/app.js?v=447"></script>
 </body>
 </html>
