@@ -11,6 +11,13 @@ window.LAMINAR_DATA = {
     year: 2026
   },
 
+  socials: {
+    youtube: "https://youtube.com/@lamilabs",
+    x: "https://x.com/lamilabs",
+    telegram: "https://t.me/lamilabs",
+    discord: "https://discord.gg/E2Uf5mysYD"
+  },
+
   newsletter: {
     provider: "kit",
     formId: "10262389",
