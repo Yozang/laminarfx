@@ -1,0 +1,648 @@
+/* ==========================================================================
+   LAMINAR LABS — Shared UI Logic, Scroll Progress Bar, Staggered Reveals & Auth
+   ========================================================================== */
+
+(function () {
+  const THEME_KEY = "laminar-theme";
+  const AUTH_KEY = "laminar-demo-user";
+  const DISPATCH_KEY = "laminar-dispatch-email";
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll("[data-theme-label]").forEach((el) => {
+      el.textContent = theme === "dark" ? "Dark" : "Light";
+    });
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY) || "light";
+    applyTheme(saved);
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+    });
+  }
+
+  /* Subtle 2px Architectural Scroll Progress Hairline under Sticky Nav */
+  function initScrollProgress() {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    header.appendChild(bar);
+
+    let ticking = false;
+    const update = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(2)}%`;
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  function showToast(message) {
+    let toast = document.querySelector("#laminar-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "laminar-toast";
+      toast.className = "toast";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+  }
+
+  function initCopyButtons() {
+    document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy-text");
+        const original = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = original;
+        try { await navigator.clipboard.writeText(text); } catch {}
+        btn.textContent = "Copied";
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => { btn.textContent = original; }, 2000);
+        showToast(`Copied: ${text}`);
+      });
+    });
+  }
+
+  function initMobileMenu() {
+    const btn = document.querySelector("[data-mobile-toggle]");
+    const drawer = document.querySelector("[data-mobile-drawer]");
+    if (!btn || !drawer) return;
+    btn.addEventListener("click", () => {
+      const open = drawer.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  function initFaq() {
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      const trigger = item.querySelector(".faq-trigger");
+      const panel = item.querySelector(".faq-panel");
+      if (!trigger || !panel) return;
+      trigger.addEventListener("click", () => {
+        const isOpen = item.classList.toggle("is-open");
+        trigger.setAttribute("aria-expanded", String(isOpen));
+        panel.style.maxHeight = isOpen ? `${panel.scrollHeight}px` : "0px";
+      });
+    });
+  }
+
+  function initDispatchForms() {
+    document.querySelectorAll("[data-dispatch-form]").forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = form.querySelector("input[type='email']");
+        const btn = form.querySelector("button[type='submit']");
+        const note = form.parentElement.querySelector("[data-dispatch-status]");
+        const email = input ? input.value.trim() : "";
+        if (!email || !email.includes("@")) {
+          showToast("Please enter a valid email address.");
+          return;
+        }
+        localStorage.setItem(DISPATCH_KEY, email);
+        if (btn) btn.textContent = "Subscribed";
+        if (input) input.value = "";
+        if (note) note.textContent = `Confirmed — release notes will be sent to ${email}. Unsubscribe anytime.`;
+        showToast("Subscribed to Laminar Release Dispatch");
+      });
+    });
+  }
+
+  function initSuiteFilters() {
+    const bar = document.querySelector("[data-suite-filters]");
+    const searchInput = document.querySelector("[data-catalog-search]");
+    const cards = Array.from(document.querySelectorAll("[data-suite-item]"));
+    const countEl = document.querySelector("[data-catalog-count]");
+    const emptyEl = document.querySelector("[data-catalog-empty]");
+    if (!bar && !searchInput) return;
+
+    let activeFilter = "all";
+    let query = "";
+
+    const apply = () => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const tags = (card.dataset.tags || "").toLowerCase();
+        const text = (card.textContent || "").toLowerCase();
+        const matchCat = activeFilter === "all" || tags.split(/\s+/).includes(activeFilter);
+        const matchQuery = !query || text.includes(query) || tags.includes(query);
+        const show = matchCat && matchQuery;
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+      if (countEl) countEl.textContent = `${visible} OF ${cards.length} INSTRUMENTS`;
+      if (emptyEl) emptyEl.style.display = visible === 0 ? "block" : "none";
+    };
+
+    if (bar) {
+      bar.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter || "all";
+          bar.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          apply();
+        });
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        query = searchInput.value.trim().toLowerCase();
+        apply();
+      });
+    }
+
+    apply();
+  }
+
+  /* CTRL + SPACE — LAMINAR FX CONSOLE EASTER EGG (AE FX Console Homage) */
+  function initFxConsole() {
+    const plugins = (window.LAMINAR_DATA && window.LAMINAR_DATA.plugins) || [
+      { id: "speed", name: "Laminar Speed", version: "v4.4", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "speed.html" },
+      { id: "glaze", name: "Laminar Glaze", version: "In Dev", status: "development", logo: "assets/logos/laminar-glaze.jpg", href: "glaze.html" },
+      { id: "restyle", name: "Laminar Restyle", version: "In Dev", status: "development", logo: "assets/logos/laminar-restyle.jpg", href: "restyle.html" },
+      { id: "depth", name: "Laminar Depth", version: "In Dev", status: "development", logo: "assets/logos/laminar-depth.jpg", href: "depth.html" }
+    ];
+
+    const entries = [
+      ...plugins.map((p) => ({
+        name: p.name,
+        meta: p.status === "available" ? `Free · ${p.version}` : "In Dev",
+        logo: p.logo,
+        href: p.href,
+        group: "Effects",
+        keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic" : ""} ${p.id === "restyle" ? "style lora ai neural" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
+      })),
+      { name: "All Plugins Catalog", meta: "Suite", logo: "assets/logos/laminar-brand-sm.jpg", href: "suite.html", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
+      { name: "Support & Install Guide", meta: "Docs", logo: "assets/logos/laminar-brand-sm.jpg", href: "support.html", group: "Studio", keywords: "support help contact email discord install docs" },
+      { name: "Laminar ID Account", meta: "Vault", logo: "assets/logos/laminar-brand-sm.jpg", href: "account.html", group: "Studio", keywords: "account login vault laminar id" }
+    ];
+
+    const downloadUrl = window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe";
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "fx-console-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "Laminar FX Console Quick Search");
+    backdrop.innerHTML = `
+      <div class="fx-console">
+        <div class="fx-console__bar">
+          <div class="fx-console__search">
+            <svg class="fx-console__magnifier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input class="fx-console__input" type="text" placeholder="laminar" autocomplete="off" spellcheck="false" aria-label="Search Laminar effects" />
+          </div>
+          <div class="fx-console__tools">
+            <button class="fx-console__tool-btn" type="button" data-fx-action="theme" title="Toggle Light / Dark Theme" aria-label="Toggle Light or Dark Theme">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <button class="fx-console__tool-btn" type="button" data-fx-action="catalog" title="Plugin Catalog" aria-label="Open Plugin Catalog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </button>
+            <button class="fx-console__tool-btn" type="button" data-fx-action="download" title="Download Laminar Speed v4.4 (.exe)" aria-label="Download Laminar Speed v4.4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+            </button>
+            <button class="fx-console__tool-btn" type="button" data-fx-action="support" title="Support & Settings" aria-label="Open Support">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+          <button class="fx-console__brand" type="button" data-fx-action="home" title="Laminar Labs Home" aria-label="Go to Overview">
+            <img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" />
+          </button>
+        </div>
+        <div class="fx-console__section">
+          <span class="fx-console__section-left"><span class="fx-console__dot"></span><span>Effects</span></span>
+          <span class="fx-console__hint">LAMINAR FX CONSOLE</span>
+        </div>
+        <ul class="fx-console__list" role="listbox"></ul>
+        <div class="fx-console__footer">
+          <span>ENTER Open · ESC Close</span>
+          <span>CTRL + SPACE</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const consoleEl = backdrop.querySelector(".fx-console");
+    const input = backdrop.querySelector(".fx-console__input");
+    const listEl = backdrop.querySelector(".fx-console__list");
+    let filtered = entries.slice(0, 4);
+    let selectedIdx = 0;
+
+    let pointerX = Math.round(window.innerWidth / 2);
+    let pointerY = Math.round(window.innerHeight * 0.58);
+    let hasMovedPointer = false;
+
+    const recordPointer = (e) => {
+      if (typeof e.clientX === "number" && typeof e.clientY === "number") {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        hasMovedPointer = true;
+      }
+    };
+    document.addEventListener("pointermove", recordPointer, { passive: true });
+    document.addEventListener("pointerdown", recordPointer, { passive: true });
+
+    const close = () => {
+      backdrop.classList.remove("is-open");
+    };
+
+    const navigate = (item) => {
+      if (!item) return;
+      close();
+      window.location.href = item.href;
+    };
+
+    const positionAboveCursor = () => {
+      if (!consoleEl) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const rect = consoleEl.getBoundingClientRect();
+      const w = rect.width || Math.min(536, vw - 32);
+      const h = rect.height || 260;
+
+      const anchorX = hasMovedPointer ? pointerX : vw / 2;
+      const anchorY = hasMovedPointer ? pointerY : vh * 0.58;
+
+      const left = Math.max(16, Math.min(vw - w - 16, anchorX - w / 2));
+      const top = Math.max(16, Math.min(vh - h - 16, anchorY - h - 14));
+
+      consoleEl.style.left = `${Math.round(left)}px`;
+      consoleEl.style.top = `${Math.round(top)}px`;
+    };
+
+    const renderList = () => {
+      const q = (input.value || "").trim().toLowerCase();
+      filtered = q
+        ? entries.filter((item) => item.name.toLowerCase().includes(q) || item.keywords.includes(q))
+        : entries.filter((item) => item.group === "Effects");
+
+      if (selectedIdx >= filtered.length) selectedIdx = Math.max(0, filtered.length - 1);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<li class="fx-console__empty">No matching Laminar effects found.</li>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((item, idx) => `
+          <li class="fx-console__item ${idx === selectedIdx ? "is-selected" : ""}" role="option" aria-selected="${idx === selectedIdx}" data-fx-idx="${idx}">
+            <span class="fx-console__item-left">
+              <img class="fx-console__thumb" src="${item.logo}" alt="" />
+              <span class="fx-console__name">${item.name}</span>
+            </span>
+            <span class="fx-console__meta">${item.meta}</span>
+          </li>`)
+        .join("");
+
+      listEl.querySelectorAll(".fx-console__item").forEach((li) => {
+        li.addEventListener("mouseenter", () => {
+          selectedIdx = parseInt(li.dataset.fxIdx, 10) || 0;
+          listEl.querySelectorAll(".fx-console__item").forEach((el, i) => {
+            el.classList.toggle("is-selected", i === selectedIdx);
+            el.setAttribute("aria-selected", String(i === selectedIdx));
+          });
+        });
+        li.addEventListener("click", () => {
+          const idx = parseInt(li.dataset.fxIdx, 10) || 0;
+          navigate(filtered[idx]);
+        });
+      });
+    };
+
+    const open = () => {
+      input.value = "";
+      selectedIdx = 0;
+      renderList();
+      if (consoleEl) {
+        consoleEl.style.visibility = "hidden";
+        consoleEl.style.animation = "none";
+      }
+      backdrop.classList.add("is-open");
+      positionAboveCursor();
+      if (consoleEl) {
+        void consoleEl.offsetWidth;
+        consoleEl.style.visibility = "";
+        consoleEl.style.animation = "";
+      }
+      requestAnimationFrame(() => input.focus());
+    };
+
+    const toggle = () => {
+      if (backdrop.classList.contains("is-open")) close();
+      else open();
+    };
+
+    input.addEventListener("input", () => {
+      selectedIdx = 0;
+      renderList();
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (filtered.length) {
+          selectedIdx = (selectedIdx + 1) % filtered.length;
+          renderList();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (filtered.length) {
+          selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length;
+          renderList();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        navigate(filtered[selectedIdx]);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      }
+    });
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+
+    backdrop.querySelectorAll("[data-fx-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const action = btn.dataset.fxAction;
+        if (action === "theme") {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          localStorage.setItem(THEME_KEY, next);
+          applyTheme(next);
+          showToast(`Switched to ${next === "dark" ? "Dark" : "Light"} mode`);
+        } else if (action === "catalog") {
+          close();
+          window.location.href = "suite.html";
+        } else if (action === "download") {
+          close();
+          window.location.href = downloadUrl;
+        } else if (action === "support") {
+          close();
+          window.location.href = "support.html";
+        } else if (action === "home") {
+          close();
+          window.location.href = "index.html";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-open-fx-console]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        if (typeof e.clientX === "number" && e.clientX > 0) {
+          pointerX = e.clientX;
+          pointerY = e.clientY;
+          hasMovedPointer = true;
+        }
+        open();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && !e.altKey && !e.metaKey && (e.code === "Space" || e.key === " ")) {
+        e.preventDefault();
+        toggle();
+      } else if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
+        close();
+      }
+    });
+  }
+
+  function initOrderModal() {
+    const backdrop = document.querySelector("#order-modal");
+    if (!backdrop) return;
+    const titleEl = backdrop.querySelector("[data-order-title]");
+    const tierEl = backdrop.querySelector("[data-order-tier]");
+    const form = backdrop.querySelector("[data-order-form]");
+    const optin = backdrop.querySelector("#order-dispatch-optin");
+
+    document.querySelectorAll("[data-open-order]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (titleEl) titleEl.textContent = btn.dataset.orderProduct || "Laminar Speed v4.4";
+        if (tierEl) tierEl.textContent = btn.dataset.orderTier || "Standard License";
+        if (optin) optin.checked = false;
+        backdrop.classList.add("is-open");
+      });
+    });
+
+    backdrop.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => backdrop.classList.remove("is-open"));
+    });
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.remove("is-open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") backdrop.classList.remove("is-open"); });
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = form.querySelector("input[type='email']")?.value.trim();
+        if (!email) return;
+        const opted = optin && optin.checked;
+        if (opted) localStorage.setItem(DISPATCH_KEY, email);
+        backdrop.classList.remove("is-open");
+        showToast(opted ? `Access sent to ${email} + subscribed to updates` : `Access details queued for ${email}`);
+      });
+    }
+  }
+
+  function initAccountPortal() {
+    const root = document.querySelector("[data-account-portal]");
+    if (!root) return;
+
+    const authView = root.querySelector("[data-auth-view]");
+    const vaultView = root.querySelector("[data-vault-view]");
+    const tabBtns = root.querySelectorAll("[data-auth-tab]");
+    const nameRow = root.querySelector("[data-register-only]");
+    const optinRow = root.querySelector("[data-register-optin]");
+    const submitBtn = root.querySelector("[data-auth-submit]");
+    const form = root.querySelector("[data-auth-form]");
+    const userEmailEl = root.querySelector("[data-vault-email]");
+    const signOutBtn = root.querySelector("[data-sign-out]");
+    const dispatchToggle = root.querySelector("#vault-dispatch-toggle");
+
+    let mode = "signin";
+
+    const renderState = () => {
+      const savedUser = localStorage.getItem(AUTH_KEY);
+      if (savedUser) {
+        if (authView) authView.style.display = "none";
+        if (vaultView) vaultView.style.display = "block";
+        if (userEmailEl) userEmailEl.textContent = savedUser;
+        if (dispatchToggle) dispatchToggle.checked = Boolean(localStorage.getItem(DISPATCH_KEY));
+      } else {
+        if (authView) authView.style.display = "block";
+        if (vaultView) vaultView.style.display = "none";
+      }
+    };
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.authTab;
+        tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        if (nameRow) nameRow.style.display = mode === "register" ? "flex" : "none";
+        if (optinRow) optinRow.style.display = mode === "register" ? "flex" : "none";
+        if (submitBtn) submitBtn.textContent = mode === "register" ? "Create Laminar ID" : "Sign In to Vault";
+      });
+    });
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = form.querySelector("#auth-email")?.value.trim() || "editor@studio.io";
+        localStorage.setItem(AUTH_KEY, email);
+        const regOpt = form.querySelector("#auth-dispatch-optin");
+        if (mode === "register" && regOpt && regOpt.checked) localStorage.setItem(DISPATCH_KEY, email);
+        showToast("Signed in to Laminar ID");
+        renderState();
+      });
+    }
+
+    root.querySelectorAll("[data-oauth-demo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const provider = btn.dataset.oauthDemo;
+        localStorage.setItem(AUTH_KEY, `studio.${provider.toLowerCase()}@laminar.id`);
+        showToast(`Signed in via ${provider}`);
+        renderState();
+      });
+    });
+
+    if (dispatchToggle) {
+      dispatchToggle.addEventListener("change", () => {
+        if (dispatchToggle.checked) {
+          localStorage.setItem(DISPATCH_KEY, localStorage.getItem(AUTH_KEY) || "member@laminar.id");
+          showToast("Release Dispatch enabled");
+        } else {
+          localStorage.removeItem(DISPATCH_KEY);
+          showToast("Release Dispatch paused");
+        }
+      });
+    }
+
+    if (signOutBtn) {
+      signOutBtn.addEventListener("click", () => {
+        localStorage.removeItem(AUTH_KEY);
+        showToast("Signed out");
+        renderState();
+      });
+    }
+
+    renderState();
+  }
+
+  /* Smooth Scroll to Top When Clicking the Active Tab (No Reload); Brand Logo Reloads Home */
+  function initNavSmoothTop() {
+    const normalizePage = (pathname) => {
+      let p = (pathname || "/").toLowerCase().replace(/\/+$/, "");
+      if (!p || p === "/index.html" || p === "/index") return "/";
+      return p.replace(/\.html$/, "");
+    };
+
+    const currentPage = normalizePage(window.location.pathname);
+    const mobileBtn = document.querySelector("[data-mobile-toggle]");
+    const mobileDrawer = document.querySelector("[data-mobile-drawer]");
+
+    document.querySelectorAll(".nav-link, .account-btn").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) return;
+        let targetUrl;
+        try { targetUrl = new URL(href, window.location.href); } catch { return; }
+        if (targetUrl.origin !== window.location.origin) return;
+        if (normalizePage(targetUrl.pathname) !== currentPage) return;
+
+        e.preventDefault();
+        if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+          mobileDrawer.classList.remove("is-open");
+          if (mobileBtn) mobileBtn.setAttribute("aria-expanded", "false");
+        }
+        if (window.location.hash && history.replaceState) {
+          history.replaceState(null, "", window.location.pathname);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  /* Centered Smooth Scroll + 1.5s Attention Spotlight for Release Dispatch Anchor */
+  function initDispatchSpotlight() {
+    const triggerSpotlight = (el) => {
+      if (!el) return;
+      el.classList.remove("is-spotlight");
+      void el.offsetWidth;
+      el.classList.add("is-spotlight");
+      clearTimeout(el._spotTimer);
+      el._spotTimer = setTimeout(() => el.classList.remove("is-spotlight"), 1650);
+    };
+
+    document.querySelectorAll('a[href="#dispatch"], a[href="#release-notify"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        const target = href ? document.querySelector(href) : null;
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (history.replaceState) history.replaceState(null, "", href);
+        setTimeout(() => triggerSpotlight(target), 260);
+      });
+    });
+
+    if (window.location.hash === "#dispatch" || window.location.hash === "#release-notify") {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          triggerSpotlight(target);
+        }, 120);
+      }
+    }
+  }
+
+  /* Staggered Editorial Scroll Reveal */
+  function initReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    items.forEach((el) => obs.observe(el));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+    initScrollProgress();
+    initMobileMenu();
+    initNavSmoothTop();
+    initCopyButtons();
+    initFaq();
+    initDispatchForms();
+    initDispatchSpotlight();
+    initSuiteFilters();
+    initFxConsole();
+    initOrderModal();
+    initAccountPortal();
+    initReveal();
+    if (window.initLaminarMonitors) window.initLaminarMonitors();
+  });
+})();

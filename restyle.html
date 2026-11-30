@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laminar Restyle — Local AI Video Restyling &amp; Custom LoRAs | Laminar Labs</title>
+  <meta name="description" content="Laminar Restyle brings temporal-consistent neural video restyling and custom Style LoRAs straight into After Effects, Premiere Pro, and DaVinci Resolve." />
+  <link rel="icon" type="image/png" href="assets/logos/favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    :root {
+      --accent: var(--c-restyle);
+      --accent-glow: var(--c-restyle-glow);
+      --accent-soft: var(--c-restyle-soft);
+      --accent-border: var(--c-restyle-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" width="28" height="28" /></span>
+        <span>Laminar Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="suite.html" aria-current="page">Plugins</a>
+        <a class="nav-link" href="support.html">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
+          <span class="theme-toggle__dot"></span><span data-theme-label>Light</span>
+        </button>
+        <a class="account-btn" href="account.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span>Account</span>
+        </a>
+        <button class="mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link" href="suite.html" aria-current="page">Plugins</a>
+      <a class="nav-link" href="support.html">Support</a>
+      <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-top:40px;">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="suite.html">Plugins</a><span>/</span><span style="color:var(--accent);">Laminar Restyle</span>
+        </nav>
+
+        <div class="hero-grid">
+          <div>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+              <div class="plugin-medallion plugin-medallion--lg" style="border-color:rgba(240,0,255,0.34);">
+                <img src="assets/logos/laminar-restyle.jpg" alt="Laminar Restyle magenta emblem" />
+              </div>
+              <div>
+                <span class="pill-status">In Development</span>
+                <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:6px;">ORCHID MAGENTA · CUSTOM STYLE LORAS</div>
+              </div>
+            </div>
+
+            <h1 class="h1" style="margin-top:8px;">
+              Laminar Restyle.<br />Neural style transfer, <em>locked</em> in time.
+            </h1>
+
+            <p class="lead">
+              Run custom Style LoRAs and painterly video transformations straight inside your timeline. Optical-flow guidance keeps strokes coherent from frame to frame on your local GPU.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn--accent" href="#workflow-reel">Workflow Demo Slots</a>
+              <a class="btn btn--secondary" href="#release-notify">Notify at Launch</a>
+            </div>
+
+            <div class="host-strip">
+              <span class="host-strip__label">Target Hosts</span>
+              <div class="host-strip__row">
+                <span class="host-chip host-chip--soon"><span class="host-chip__code">AE</span> After Effects</span>
+                <span class="host-chip host-chip--soon"><span class="host-chip__code">PR</span> Premiere Pro</span>
+                <span class="host-chip host-chip--soon"><span class="host-chip__code">DR</span> DaVinci Resolve</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="monitor-shell" data-instrument-monitor="restyle">
+            <div class="monitor-topbar">
+              <div class="monitor-topbar__left"><span class="monitor-led"></span><span>LAMINAR RESTYLE · TEMPORAL LOCK</span></div>
+              <span>LOCAL FP16 LORA</span>
+            </div>
+            <div class="monitor-stage" role="slider" aria-label="Style transfer comparison slider" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" tabindex="0">
+              <canvas class="monitor-canvas"></canvas>
+              <div class="monitor-badge monitor-badge--left">Original Footage</div>
+              <div class="monitor-badge monitor-badge--right" style="border-color:rgba(240,84,255,0.42);color:#F79EFF;">Restyle · LoRA Pass</div>
+              <div class="monitor-divider"><div class="monitor-handle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></div></div>
+            </div>
+            <div class="monitor-controls">
+              <div class="monitor-meta"><span>OPTICAL-FLOW GUIDED · ZERO CLOUD UPLOADS</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow-reel">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>01 / WORKFLOW REEL</span>
+            <h2 class="h2">Style LoRAs on a real <em>timeline</em>.</h2>
+            <p class="lead">Reserved 16:9 cinema slots ready for your Restyle LoRA captures and temporal-coherence comparisons.</p>
+          </div>
+        </div>
+
+        <div class="reel-shell reveal" data-video-reel="restyle">
+          <div class="reel-head">
+            <span>LAMINAR RESTYLE · PROCESS CAPTURE</span>
+            <span data-reel-file>assets/demos/restyle-01.mp4</span>
+          </div>
+          <div class="reel-viewport" data-reel-viewport>
+            <video controls loop muted playsinline></video>
+            <div class="reel-standby">
+              <div class="reel-play-ring" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <p class="reel-standby__title" data-reel-title>Custom LoRA Style Transfer</p>
+              <p class="reel-standby__meta" data-reel-meta>Loading a local .safetensors LoRA directly inside After Effects.</p>
+            </div>
+          </div>
+          <div class="reel-slots">
+            <button class="reel-slot-btn is-active" type="button" data-reel-slot="0">
+              <span class="reel-slot-btn__num">REEL 01</span>
+              <span class="reel-slot-btn__title">Custom LoRA Style Transfer</span>
+              <span class="reel-slot-btn__file">restyle-01.mp4</span>
+            </button>
+            <button class="reel-slot-btn" type="button" data-reel-slot="1">
+              <span class="reel-slot-btn__num">REEL 02</span>
+              <span class="reel-slot-btn__title">Temporal Flicker Comparison</span>
+              <span class="reel-slot-btn__file">restyle-02.mp4</span>
+            </button>
+            <button class="reel-slot-btn" type="button" data-reel-slot="2">
+              <span class="reel-slot-btn__num">REEL 03</span>
+              <span class="reel-slot-btn__title">Masked Foreground Stylization</span>
+              <span class="reel-slot-btn__file">restyle-03.mp4</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="principles-grid reveal" style="margin-bottom:44px;">
+          <div class="principle-card"><div class="principle-num">01 / WEIGHTS</div><h3 class="h3">Custom Style LoRAs</h3><p>Drop your own trained visual styles directly into the effect controls without Python scripts.</p></div>
+          <div class="principle-card"><div class="principle-num">02 / COHERENCE</div><h3 class="h3">Optical-Flow Lock</h3><p>Leverages Laminar Speed motion vectors to prevent per-frame boiling and flicker.</p></div>
+          <div class="principle-card"><div class="principle-num">03 / COMPOSITING</div><h3 class="h3">Native Alpha Mattes</h3><p>Restyle isolated foreground subjects cleanly while preserving live-action backgrounds.</p></div>
+          <div class="principle-card"><div class="principle-num">04 / PRIVACY</div><h3 class="h3">100% Local GPU</h3><p>Zero per-second web rendering fees — everything runs offline on your workstation.</p></div>
+        </div>
+
+        <div class="dispatch-band" id="release-notify">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-bar"></span>OPTIONAL LAUNCH ALERT</span>
+            <h3 class="h3" style="margin-top:8px;">Get notified about Laminar Restyle beta, launch promos &amp; updates.</h3>
+          </div>
+          <div>
+            <form class="dispatch-form" data-dispatch-form>
+              <input class="field-input" type="email" placeholder="you@studio.com" aria-label="Email for Restyle release" required />
+              <button class="btn btn--accent" type="submit">Notify Me</button>
+            </form>
+            <div class="dispatch-note" data-dispatch-status>No spam · Only the Laminar Restyle release notice.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" /></span>
+          <span>Laminar Labs</span>
+        </a>
+        <div style="display:flex;gap:18px;font-size:13px;">
+          <a href="glaze.html">Laminar Glaze</a>
+          <a href="depth.html">Next: Laminar Depth</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/plugins-data.js"></script>
+  <script src="js/demo-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

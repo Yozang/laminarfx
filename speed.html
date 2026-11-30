@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laminar Speed v4.4 (Free) — Optical Flow &amp; Frame Interpolation | Laminar Labs</title>
+  <meta name="description" content="Download Laminar Speed v4.4 for free. Tensor AI v11.26 FP16 optical flow slow-motion on live-action and animation footage — 12.86 MB one-click .exe installer with bundled AI models." />
+  <link rel="icon" type="image/png" href="assets/logos/favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    :root {
+      --accent: var(--c-speed);
+      --accent-glow: var(--c-speed-glow);
+      --accent-soft: var(--c-speed-soft);
+      --accent-border: var(--c-speed-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" width="28" height="28" /></span>
+        <span>Laminar Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="suite.html" aria-current="page">Plugins</a>
+        <a class="nav-link" href="support.html">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
+          <span class="theme-toggle__dot"></span><span data-theme-label>Light</span>
+        </button>
+        <a class="account-btn" href="account.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span>Account</span>
+        </a>
+        <button class="mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link" href="suite.html" aria-current="page">Plugins</a>
+      <a class="nav-link" href="support.html">Support</a>
+      <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- MONUMENTAL SPEED HERO OVER PROGRESSIVELY BLURRED SLOW-MO VIDEO -->
+    <section class="cinema-hero" data-hero-reel style="padding-top:36px;">
+      <div class="container cinema-hero__copy">
+        <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:16px;">
+          <a href="suite.html">Plugins</a><span>/</span><span style="color:var(--accent);">Laminar Speed v4.4</span>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+          <div class="plugin-medallion" style="border-color:rgba(255,230,0,0.4);">
+            <img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed amber emblem" />
+          </div>
+          <span class="pill-status">Free · v4.4 · DirectML FP16</span>
+        </div>
+
+        <h1 class="h1 h1--monumental" style="margin-top:14px;">
+          Laminar Speed.<br />Fluid <em>8× slow-mo</em> on your timeline.
+        </h1>
+
+        <p class="lead lead--centered">
+          100% free flagship release powered by Laminar Tensor AI v11.26 FP16 — rendering <strong>4–5× faster than Twixtor</strong> and <strong>2–3× faster than SpeedX</strong> with cleaner intermediate frames, packed into a single 12.86 MB .exe installer.
+        </p>
+
+        <div class="hero-actions hero-actions--centered">
+          <a class="btn btn--accent" href="#download">Download Free — v4.4</a>
+          <a class="btn btn--secondary" href="#benchmarks">Live Footage Comparisons</a>
+        </div>
+
+        <div class="host-strip host-strip--centered">
+          <div class="host-strip__row">
+            <span class="host-chip"><span class="status-dot"></span><span class="host-chip__code">AE</span> CC 2020–2026</span>
+            <span class="host-chip">One-Click .EXE · Bundled AI</span>
+            <span class="host-chip host-chip--soon">PR &amp; DR · Soon</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Giant Ambient 60fps Slow-Mo Video — Real Footage First -->
+      <div class="cinema-hero__stage">
+        <div class="cinema-hero__frame">
+          <video class="cinema-hero__video" src="assets/demos/speed-hero.mp4" autoplay loop muted playsinline></video>
+          <div class="cinema-hero__top-blur" aria-hidden="true"></div>
+
+          <div class="cinema-hero__hud">
+            <span class="cinema-pill">
+              <span class="monitor-led"></span>
+              <span data-hero-caption>TENSOR AI v11.26 FP16 · LIVE 60FPS INTERPOLATION</span>
+            </span>
+            <div class="cinema-reel-nav">
+              <button class="cinema-reel-btn is-active" type="button" data-hero-src="assets/demos/speed-hero.mp4" data-hero-label="TENSOR AI v11.26 FP16 · LIVE 60FPS INTERPOLATION">60fps Live Reel</button>
+              <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp3-extreme.mp4" data-hero-label="EXTREME SLOW-MOTION · BIRDS IN FLIGHT">Birds Extreme</button>
+              <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp5-laminar.mp4" data-hero-label="LIVE 60FPS · 3× TRACK RACING">Track 3×</button>
+              <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp2-laminar.mp4" data-hero-label="ANIME OPTICAL FLOW · ZERO GHOSTING">Anime</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ERGONOMIC REAL FOOTAGE COMPARISON PLAYER (LIVE FOOTAGE FIRST, ANIME AT END) -->
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>01 / REAL FOOTAGE COMPARISONS</span>
+            <h2 class="h2">Compare every frame — <em>live</em>.</h2>
+            <p class="lead">
+              Direct After Effects renders across real-world 60fps cinematography, passing traffic, and animation — drag the curtain or inspect frame-by-frame at 0.25× speed.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-lab reveal" data-compare-lab>
+          <!-- 5 Real Benchmark Test Tabs (Real Footage 01–03, Anime 04–05) -->
+          <div class="compare-tabs" data-cmp-tabs></div>
+
+          <!-- Clean Frosted Toolbar -->
+          <div class="compare-toolbar">
+            <div class="compare-toolbar__group">
+              <span class="toolbar-label">Compare</span>
+              <div class="seg-group" data-cmp-left-opts></div>
+            </div>
+
+            <div class="compare-toolbar__group">
+              <span class="toolbar-label">Output</span>
+              <div class="seg-group" data-cmp-right-opts></div>
+            </div>
+
+            <div class="compare-toolbar__group">
+              <div class="seg-group" role="group" aria-label="Comparison view mode">
+                <button class="seg-btn is-active" type="button" data-cmp-view="split">Split</button>
+                <button class="seg-btn" type="button" data-cmp-view="dual">Side-by-Side</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Stage -->
+          <div class="compare-stage" data-cmp-stage data-view="split">
+            <div class="compare-split-wrap" data-cmp-split-wrap>
+              <video class="compare-vid-right" data-split-right autoplay loop muted playsinline></video>
+              <video class="compare-vid-left" data-split-left autoplay loop muted playsinline></video>
+              <div class="compare-tag compare-tag--left" data-split-left-tag>Without Laminar</div>
+              <div class="compare-tag compare-tag--right" data-split-right-tag>Laminar Speed 60fps</div>
+              <div class="compare-curtain-line" data-cmp-line>
+                <div class="compare-curtain-handle" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="compare-dual-wrap">
+              <div class="compare-dual-pane">
+                <video data-dual-left autoplay loop muted playsinline></video>
+                <div class="compare-tag compare-tag--left" data-dual-left-tag>Original Footage</div>
+              </div>
+              <div class="compare-dual-pane">
+                <video data-dual-right autoplay loop muted playsinline></video>
+                <div class="compare-tag compare-tag--right" data-dual-right-tag>Laminar Speed 3×</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ergonomic Precision Transport Bar (SVG Play/Pause + Hairline Seek Track) -->
+          <div class="compare-transport">
+            <button class="compare-play-btn" type="button" data-cmp-play aria-label="Pause comparison">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>
+            </button>
+
+            <div class="compare-track" data-cmp-track role="slider" aria-label="Seek comparison timeline" tabindex="0">
+              <div class="compare-track__rail">
+                <div class="compare-track__fill" data-cmp-fill></div>
+                <div class="compare-track__thumb" data-cmp-thumb></div>
+              </div>
+            </div>
+
+            <span class="mono" data-cmp-time style="font-size:11px;color:#9A968D;min-width:86px;text-align:right;">0.00s / 2.00s</span>
+
+            <div class="seg-group" role="group" aria-label="Playback inspection speed">
+              <button class="seg-btn is-active" type="button" data-cmp-rate="1">1.0×</button>
+              <button class="seg-btn" type="button" data-cmp-rate="0.5">0.5×</button>
+              <button class="seg-btn" type="button" data-cmp-rate="0.25">0.25×</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Render Speed Benchmark Callout -->
+        <div class="perf-strip reveal">
+          <div class="perf-metric">
+            <span class="perf-metric__eyebrow">RENDER THROUGHPUT · VS TWIXTOR</span>
+            <div class="perf-metric__val">4–5× <em>faster</em></div>
+            <p class="perf-metric__sub">Native DirectML FP16 compute outperforms Twixtor on identical 1080p / 4K After Effects timelines.</p>
+          </div>
+          <div class="perf-metric">
+            <span class="perf-metric__eyebrow">RENDER THROUGHPUT · VS SPEEDX</span>
+            <div class="perf-metric__val">2–3× <em>faster</em></div>
+            <p class="perf-metric__sub">Fused Tensor AI v11.26 FP16 passes run 2–3× faster than SpeedX with cleaner edges and lower VRAM pressure.</p>
+          </div>
+          <div class="perf-metric">
+            <span class="perf-metric__eyebrow">DIRECT RELEASE · v4.4</span>
+            <div class="perf-metric__val">100% <em>free</em></div>
+            <p class="perf-metric__sub">Commercial &amp; personal use with zero watermarks, bundled AI weights, and a 12.86 MB one-click installer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / ENGINE CAPABILITIES -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>02 / ENGINE</span>
+            <h2 class="h2">Four hard motion problems — <em>resolved</em>.</h2>
+          </div>
+        </div>
+
+        <div class="principles-grid stagger">
+          <div class="principle-card reveal">
+            <div class="principle-num">01 / INTERPOLATION</div>
+            <h3 class="h3">Tensor AI v11.26 FP16</h3>
+            <p>Bidirectional neural optical flow runs 4–5× faster than Twixtor and 2–3× faster than SpeedX while preserving crisp edges without warping.</p>
+          </div>
+          <div class="principle-card reveal">
+            <div class="principle-num">02 / TIME CONTROL</div>
+            <h3 class="h3">Speed % &amp; Source Frame</h3>
+            <p>Switch cleanly between Speed % Time Stretch, keyframed Manual Source Frame curves, and Freeze-Frame AI holds.</p>
+          </div>
+          <div class="principle-card reveal">
+            <div class="principle-num">03 / SCENE CUTS</div>
+            <h3 class="h3">Freeze Frame &amp; Cuts</h3>
+            <p>Automatic shot-boundary snapping eliminates ghosting and smearing across rapid montage edits.</p>
+          </div>
+          <div class="principle-card reveal">
+            <div class="principle-num">04 / MOTION BLUR</div>
+            <h3 class="h3">Native RSMB Pass</h3>
+            <p>Physically grounded directional motion blur integrated directly inside the same GPU pass.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / FREE DOWNLOAD -->
+    <section class="section section--tight" id="download">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>03 / FREE DOWNLOAD</span>
+            <h2 class="h2">Free flagship release. <em>Zero</em> paywalls.</h2>
+            <p class="lead">Laminar Speed v4.4 is completely free for personal and commercial timelines — no license keys, no watermarks, and no account required.</p>
+          </div>
+        </div>
+
+        <div class="download-grid reveal">
+          <div class="price-card price-card--featured">
+            <span class="eyebrow" style="color:var(--c-speed);">FLAGSHIP RELEASE · v4.4</span>
+            <h3 class="h3" style="margin-top:8px;">Laminar Speed v4.4</h3>
+            <div class="price-figure">
+              <span>Free</span>
+              <span class="price-figure__sub">Personal &amp; Commercial Use</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:13.5px;margin:0;">Self-contained Windows installer with Tensor AI v11.26 FP16 models and DirectML runtime pre-packed inside.</p>
+
+            <div class="download-meta-row">
+              <span class="download-meta-pill">12.86 MB</span>
+              <span class="download-meta-pill">Windows 10 / 11 (64-bit)</span>
+              <span class="download-meta-pill">AE CC 2020–2026</span>
+              <span class="download-meta-pill">Bundled AI</span>
+            </div>
+
+            <ul class="price-list">
+              <li>Full Tensor AI v11.26 FP16 optical flow interpolation engine</li>
+              <li>Up to 8× slow-mo, Freeze-Frame AI &amp; Hard-Cut detection</li>
+              <li>Native directional RSMB pass on RTX, Radeon RX &amp; Intel Arc</li>
+              <li>100% offline execution — zero watermarks, zero subscriptions</li>
+            </ul>
+
+            <a class="btn btn--accent btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download style="margin-top:auto;">Download Laminar Speed v4.4 (12.86 MB)</a>
+
+            <details class="verify-drawer">
+              <summary class="verify-drawer__toggle">
+                <span>File verification (SHA-256) &amp; install note</span>
+                <span class="verify-drawer__plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="verify-drawer__body">
+                <div class="checksum-inline" aria-label="Installer SHA-256 checksum">
+                  <span class="checksum-inline__label">SHA-256</span>
+                  <code class="checksum-inline__hash" title="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0</code>
+                  <button class="checksum-inline__copy" type="button" data-copy-text="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">Copy</button>
+                </div>
+                <p class="verify-drawer__note">
+                  <strong>Windows SmartScreen:</strong> if Windows prompts on a newly released independent installer, choose <strong>More info</strong> / <strong>Run anyway</strong>.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="price-card">
+            <span class="eyebrow">RELEASE DISPATCH &amp; SUITE</span>
+            <h3 class="h3" style="margin-top:8px;">Upcoming Laminar instruments</h3>
+            <p style="color:var(--ink-2);font-size:13.5px;margin:10px 0 0;">
+              Laminar Speed is our free introduction to the studio. Join Release Dispatch for early-bird launch discounts, promotions, v4.x updates, and upcoming Premiere Pro &amp; DaVinci Resolve builds.
+            </p>
+
+            <ul class="price-list" style="margin:18px 0 22px;">
+              <li><strong>Laminar Glaze</strong> — 32-bit filmic color grading (In Dev)</li>
+              <li><strong>Laminar Restyle</strong> — Local AI Style LoRAs (In Dev)</li>
+              <li><strong>Laminar Depth</strong> — 16-bit depth &amp; surface normals (In Dev)</li>
+            </ul>
+
+            <form class="dispatch-form" data-dispatch-form style="flex-direction:column;gap:10px;">
+              <input class="field-input" type="email" placeholder="you@studio.com" aria-label="Email for promotions and release updates" required />
+              <button class="btn btn--primary btn--full" type="submit">Notify Me About Promos &amp; Releases</button>
+            </form>
+            <div class="dispatch-note" data-dispatch-status style="margin-bottom:20px;">Optional · Launch discounts, new plugins &amp; updates only.</div>
+
+            <a class="btn btn--secondary btn--full" style="margin-top:auto;" href="suite.html">Inspect Full Suite &amp; Roadmap</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / ONE-CLICK .EXE SETUP & CHANGELOG -->
+    <section class="section section--tight" id="install">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>04 / MODERN SETUP</span>
+            <h2 class="h2">One-click <em>.exe</em> installer. Zero manual copying.</h2>
+            <p class="lead">
+              All Tensor AI models and DirectML runtimes are cleanly packed inside a single 12.86 MB installer — install it just like any modern desktop application.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps-grid reveal" style="margin-bottom:32px;">
+          <div class="step-card">
+            <div class="step-card__head">
+              <span class="step-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+              </span>
+              <span class="step-card__kicker"><strong>STEP 01</strong></span>
+            </div>
+            <h3 class="h3">Download Setup (.exe)</h3>
+            <p class="step-card__desc">Download the single free installer package. Neural models are already bundled — no separate model packs or scripts required.</p>
+            <div class="step-card__foot">
+              <div class="installer-badge">
+                <span class="installer-badge__left"><span class="installer-badge__dot"></span><span class="installer-badge__name">Laminar_Speed_v4.4_Setup.exe</span></span>
+                <span class="installer-badge__tag">12.86 MB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__head">
+              <span class="step-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="step-card__kicker"><strong>STEP 02</strong></span>
+            </div>
+            <h3 class="h3">Run &amp; Click Install</h3>
+            <p class="step-card__desc">Open the installer and click <strong>Install</strong>. It automatically detects every installed Adobe After Effects version and places files cleanly.</p>
+            <div class="step-card__foot">
+              <div class="installer-badge">
+                <span class="installer-badge__left"><span class="installer-badge__dot"></span><span class="installer-badge__name">Auto-Detect AE</span></span>
+                <span class="installer-badge__tag">ONE CLICK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__head">
+              <span class="step-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <span class="step-card__kicker"><strong>STEP 03</strong></span>
+            </div>
+            <h3 class="h3">Launch &amp; Render</h3>
+            <p class="step-card__desc">Start After Effects, apply <strong>Effects / Laminar Labs / Laminar Speed</strong>, and verify GPU acceleration inside the HUD.</p>
+            <div class="step-card__foot">
+              <div class="installer-badge">
+                <span class="installer-badge__left"><span class="installer-badge__dot"></span><span class="installer-badge__name">DirectML FP16</span></span>
+                <span class="installer-badge__tag">RTX · RX · ARC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-wrap reveal" id="changelog">
+          <table class="matrix-table">
+            <thead><tr><th>Version</th><th>Engine</th><th>Release Notes</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>v4.4</strong></td>
+                <td class="mono">Tensor AI v11.26 FP16</td>
+                <td>Free flagship release for commercial &amp; personal use. Self-contained 12.86 MB Windows .exe setup with bundled AI models, sharper 8× slow-motion edge recovery on real 60fps footage, Freeze-Frame &amp; Cut Detection upgrades, and lower DirectML VRAM footprint.</td>
+              </tr>
+              <tr>
+                <td class="mono">v4.3</td>
+                <td class="mono">Tensor AI v11.10 FP16</td>
+                <td>Integrated native Motion Blur (RSMB), refined Manual Source Frame curves, and improved timeline scrubbing cache.</td>
+              </tr>
+              <tr>
+                <td class="mono">v4.2</td>
+                <td class="mono">DirectML Optical Flow</td>
+                <td>Initial After Effects public release with hardware GPU detection and Speed % Time Stretch mode.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" /></span>
+          <span>Laminar Labs</span>
+        </a>
+        <div style="display:flex;gap:20px;font-size:13px;">
+          <a href="glaze.html">Next: Laminar Glaze</a>
+          <a href="suite.html">All Plugins</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/plugins-data.js"></script>
+  <script src="js/demo-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

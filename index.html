@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laminar Labs — Precision GPU &amp; Neural VFX Instruments</title>
+  <meta name="description" content="Laminar Labs crafts austere, high-precision GPU and neural video plugins for After Effects, Premiere Pro, and DaVinci Resolve." />
+  <link rel="canonical" href="https://laminarfx.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://laminarfx.com/" />
+  <meta property="og:title" content="Laminar Labs — Precision GPU &amp; Neural VFX Instruments" />
+  <meta property="og:description" content="Local GPU optical flow, neural restyling, 16-bit depth, and 32-bit filmic color plugins built for After Effects, Premiere Pro, and DaVinci Resolve." />
+  <meta property="og:image" content="https://laminarfx.com/assets/logos/laminar-brand.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@lamilabs" />
+  <link rel="icon" type="image/png" href="assets/logos/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" width="28" height="28" /></span>
+        <span>Laminar Labs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html" aria-current="page">Overview</a>
+        <a class="nav-link" href="suite.html">Plugins</a>
+        <a class="nav-link" href="support.html">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
+          <span class="theme-toggle__dot"></span>
+          <span data-theme-label>Light</span>
+        </button>
+        <a class="account-btn" href="account.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span>Account</span>
+        </a>
+        <button class="mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a class="nav-link" href="index.html" aria-current="page">Overview</a>
+      <a class="nav-link" href="suite.html">Plugins</a>
+      <a class="nav-link" href="support.html">Support</a>
+      <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- MONUMENTAL CENTERED HERO OVER LIQUID SLOW-MO VIDEO (REAL FOOTAGE FIRST) -->
+    <section class="cinema-hero" data-hero-reel style="--accent: var(--c-speed); --accent-glow: var(--c-speed-glow); --accent-soft: var(--c-speed-soft); --accent-border: var(--c-speed-border);">
+      <div class="container cinema-hero__copy">
+        <a class="hero-kicker" href="speed.html">
+          <span class="hero-kicker__tag">FREE · v4.4</span>
+          <span>Laminar Speed for After Effects — free download now live</span>
+        </a>
+
+        <h1 class="h1 h1--monumental">
+          Motion instruments crafted for <em>effortless</em> precision.
+        </h1>
+
+        <p class="lead lead--centered">
+          Independent GPU and neural plugins built directly for modern timelines. One-click .exe installers with bundled AI models — running locally on your hardware with zero cloud noise.
+        </p>
+
+        <div class="hero-actions hero-actions--centered">
+          <a class="btn btn--primary" href="#instruments">Explore Instruments</a>
+          <a class="btn btn--secondary" href="speed.html#benchmarks">Watch Real Benchmarks</a>
+        </div>
+
+        <div class="host-strip host-strip--centered">
+          <span class="host-strip__label">Supported Hosts</span>
+          <div class="host-strip__row">
+            <span class="host-chip">
+              <span class="status-dot"></span>
+              <span class="host-chip__code">AE</span>
+              After Effects
+            </span>
+            <span class="host-chip host-chip--soon">
+              <span class="host-chip__code">PR</span>
+              Premiere · Soon
+            </span>
+            <span class="host-chip host-chip--soon">
+              <span class="host-chip__code">DR</span>
+              DaVinci · Soon
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Large Liquid Cinema Slow-Mo Stage Overlapping Behind Lower 1/4 Text -->
+      <div class="cinema-hero__stage">
+        <div class="cinema-hero__frame">
+          <video class="cinema-hero__video" src="assets/demos/hero-reel.mp4" autoplay loop muted playsinline></video>
+          <div class="cinema-hero__top-blur" aria-hidden="true"></div>
+
+          <div class="cinema-hero__hud">
+            <span class="cinema-pill">
+              <span class="monitor-led"></span>
+              <span data-hero-caption>LAMINAR SPEED v4.4 · LIVE FOOTAGE SHOWREEL</span>
+            </span>
+
+            <!-- Real Footage FIRST, Anime LAST -->
+            <div class="cinema-reel-nav" role="group" aria-label="Select hero slow-motion reel">
+              <button class="cinema-reel-btn is-active" type="button" data-hero-src="assets/demos/hero-reel.mp4" data-hero-label="LAMINAR SPEED v4.4 · LIVE FOOTAGE SHOWREEL">Full Reel</button>
+              <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp3-extreme.mp4" data-hero-label="LIVE 60FPS · BIRDS IN FLIGHT EXTREME">Birds 60fps</button>
+              <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp5-laminar.mp4" data-hero-label="LIVE 60FPS · 3× TRACK RACING">Track 3×</button>
+              <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp4-laminar.mp4" data-hero-label="LIVE ACTION · 3× STREET TRAFFIC">Street 3×</button>
+              <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp1-laminar.mp4" data-hero-label="ANIME INTERPOLATION · CLEAN EDGES">Anime</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / SEPARATED PLUGIN CARDS WITH SOFT GRADUAL VIDEO SWELL ON HOVER -->
+    <section class="section" id="instruments">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>01 / INSTRUMENTS</span>
+            <h2 class="h2">Four disciplines. Four <em>chromatic</em> signatures.</h2>
+            <p class="lead">
+              Hover any instrument to preview live motion inside its frame — select to inspect real footage benchmarks and installer details.
+            </p>
+          </div>
+          <a class="btn btn--secondary" href="suite.html">Full Catalog</a>
+        </div>
+
+        <div class="suite-grid stagger">
+          <!-- Laminar Speed -->
+          <a class="plugin-card reveal" href="speed.html" data-plugin="speed">
+            <video class="plugin-card__bg-video" src="assets/demos/card-speed.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="plugin-card__scrim" aria-hidden="true"></div>
+            <div class="plugin-card__content">
+              <div class="plugin-card__head">
+                <div class="plugin-medallion"><img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed emblem" width="54" height="54" /></div>
+                <div class="plugin-card__badges">
+                  <span class="pill-status">Free · v4.4</span>
+                  <span class="pill-tier">Solar Amber · Time</span>
+                </div>
+              </div>
+              <h3 class="plugin-card__title">Laminar Speed</h3>
+              <p class="plugin-card__tagline">
+                Optical flow &amp; 8× slow-motion powered by Tensor AI v11.26 FP16 — rendering 4–5× faster than Twixtor and 2–3× faster than SpeedX, with Freeze-Frame AI and native RSMB.
+              </p>
+              <ul class="plugin-card__specs">
+                <li>4–5× vs Twixtor</li>
+                <li>2–3× vs SpeedX</li>
+                <li>DirectML FP16</li>
+                <li>One-Click .EXE</li>
+              </ul>
+              <div class="plugin-card__foot">
+                <div class="host-dots">
+                  <span class="host-mini">AE</span>
+                  <span class="host-mini host-mini--soon">PR</span>
+                  <span class="host-mini host-mini--soon">DR</span>
+                </div>
+                <span class="card-link">Open Speed</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Laminar Glaze -->
+          <a class="plugin-card reveal" href="glaze.html" data-plugin="glaze">
+            <video class="plugin-card__bg-video" src="assets/demos/card-glaze.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="plugin-card__scrim" aria-hidden="true"></div>
+            <div class="plugin-card__content">
+              <div class="plugin-card__head">
+                <div class="plugin-medallion"><img src="assets/logos/laminar-glaze.jpg" alt="Laminar Glaze emblem" width="54" height="54" /></div>
+                <div class="plugin-card__badges">
+                  <span class="pill-status">In Development</span>
+                  <span class="pill-tier">Signal Crimson · Color</span>
+                </div>
+              </div>
+              <h3 class="plugin-card__title">Laminar Glaze</h3>
+              <p class="plugin-card__tagline">
+                Tactile 32-bit float color correction and filmic tone-shaping. Perceptual subtractive saturation, print density, and clean optical halation without digital clipping.
+              </p>
+              <ul class="plugin-card__specs">
+                <li>32-Bit Linear</li>
+                <li>Filmic Roll-Off</li>
+                <li>Subtractive Sat</li>
+                <li>Optical Halation</li>
+              </ul>
+              <div class="plugin-card__foot">
+                <div class="host-dots">
+                  <span class="host-mini host-mini--soon">AE</span>
+                  <span class="host-mini host-mini--soon">PR</span>
+                  <span class="host-mini host-mini--soon">DR</span>
+                </div>
+                <span class="card-link">Open Glaze</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Laminar Restyle -->
+          <a class="plugin-card reveal" href="restyle.html" data-plugin="restyle">
+            <video class="plugin-card__bg-video" src="assets/demos/card-restyle.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="plugin-card__scrim" aria-hidden="true"></div>
+            <div class="plugin-card__content">
+              <div class="plugin-card__head">
+                <div class="plugin-medallion"><img src="assets/logos/laminar-restyle.jpg" alt="Laminar Restyle emblem" width="54" height="54" /></div>
+                <div class="plugin-card__badges">
+                  <span class="pill-status">In Development</span>
+                  <span class="pill-tier">Orchid Magenta · Neural</span>
+                </div>
+              </div>
+              <h3 class="plugin-card__title">Laminar Restyle</h3>
+              <p class="plugin-card__tagline">
+                Local AI video restyling and custom Style LoRAs built directly into NLE timelines, anchored by optical-flow temporal coherence for flicker-free stylized frames.
+              </p>
+              <ul class="plugin-card__specs">
+                <li>Custom Style LoRAs</li>
+                <li>Temporal Lock</li>
+                <li>Local FP16 GPU</li>
+                <li>One-Click .EXE</li>
+              </ul>
+              <div class="plugin-card__foot">
+                <div class="host-dots">
+                  <span class="host-mini host-mini--soon">AE</span>
+                  <span class="host-mini host-mini--soon">PR</span>
+                  <span class="host-mini host-mini--soon">DR</span>
+                </div>
+                <span class="card-link">Open Restyle</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Laminar Depth -->
+          <a class="plugin-card reveal" href="depth.html" data-plugin="depth">
+            <video class="plugin-card__bg-video" src="assets/demos/card-depth.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="plugin-card__scrim" aria-hidden="true"></div>
+            <div class="plugin-card__content">
+              <div class="plugin-card__head">
+                <div class="plugin-medallion"><img src="assets/logos/laminar-depth.jpg" alt="Laminar Depth emblem" width="54" height="54" /></div>
+                <div class="plugin-card__badges">
+                  <span class="pill-status">In Development</span>
+                  <span class="pill-tier">Fjord Azure · Geometry</span>
+                </div>
+              </div>
+              <h3 class="plugin-card__title">Laminar Depth</h3>
+              <p class="plugin-card__tagline">
+                16-bit neural Z-depth maps and crisp surface normal passes extracted straight from standard 2D video — engineered for post Z-defocus, atmospheric fog, and relighting.
+              </p>
+              <ul class="plugin-card__specs">
+                <li>16-Bit Z-Depth</li>
+                <li>Surface Normals</li>
+                <li>Temporal Denoise</li>
+                <li>DirectML GPU</li>
+              </ul>
+              <div class="plugin-card__foot">
+                <div class="host-dots">
+                  <span class="host-mini host-mini--soon">AE</span>
+                  <span class="host-mini host-mini--soon">PR</span>
+                  <span class="host-mini host-mini--soon">DR</span>
+                </div>
+                <span class="card-link">Open Depth</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / STUDIO LOG — NEWS & PLUGIN UPDATES (Replaces Duplicate Chromatic Block) -->
+    <section class="section section--tight" id="news">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>02 / STUDIO LOG</span>
+            <h2 class="h2">Recent releases &amp; engineering <em>notes</em>.</h2>
+            <p class="lead">
+              Direct dispatches from our build pipeline — engine releases, host milestones, and upcoming plugin betas.
+            </p>
+          </div>
+          <a class="btn btn--secondary" href="#dispatch">Subscribe to Updates</a>
+        </div>
+
+        <div class="news-feed reveal">
+          <a class="news-item" href="speed.html#changelog">
+            <div class="news-meta">
+              <span class="news-badge"><span class="news-dot" style="background:var(--c-speed);"></span>FREE RELEASE · v4.4</span>
+              <span>NOV 2026</span>
+            </div>
+            <div class="news-body">
+              <h3>Laminar Speed v4.4 — Free Flagship Release &amp; One-Click .EXE Setup</h3>
+              <p>Free for commercial and personal projects. Ships with bundled Tensor AI FP16 models inside a single 12.86 MB Windows installer, sharper 60fps real-world motion, and improved cut snapping.</p>
+            </div>
+            <span class="news-action">Download v4.4</span>
+          </a>
+
+          <a class="news-item" href="glaze.html">
+            <div class="news-meta">
+              <span class="news-badge"><span class="news-dot" style="background:var(--c-glaze);"></span>COLOR LAB</span>
+              <span>NOV 2026</span>
+            </div>
+            <div class="news-body">
+              <h3>Laminar Glaze — 32-Bit Linear Halation &amp; Subtractive Density Tests</h3>
+              <p>Internal grading shaders for photochemical highlight roll-off and print density are now running at full real-time playback on 4K timelines.</p>
+            </div>
+            <span class="news-action">Inspect Glaze</span>
+          </a>
+
+          <a class="news-item" href="suite.html">
+            <div class="news-meta">
+              <span class="news-badge"><span class="news-dot" style="background:var(--c-brand);"></span>ROADMAP</span>
+              <span>Q1 2027</span>
+            </div>
+            <div class="news-body">
+              <h3>Premiere Pro &amp; DaVinci Resolve (OFX) Unified Runtime</h3>
+              <p>Consolidating our DirectML FP16 compute core across Adobe Premiere Pro and OpenFX so every Laminar instrument launches simultaneously across all three NLEs.</p>
+            </div>
+            <span class="news-action">Host Matrix</span>
+          </a>
+
+          <a class="news-item" href="depth.html">
+            <div class="news-meta">
+              <span class="news-badge"><span class="news-dot" style="background:var(--c-depth);"></span>NEURAL CORE</span>
+              <span>IN PROGRESS</span>
+            </div>
+            <div class="news-body">
+              <h3>Temporal Locking Shared Between Restyle &amp; 16-Bit Depth</h3>
+              <p>Motion vectors from Laminar Speed v4.4 now stabilize both custom Style LoRA rendering and 16-bit Z-depth extraction without frame-to-frame breathing.</p>
+            </div>
+            <span class="news-action">View Progress</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / DESIGN ETHOS -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>03 / PRINCIPLES</span>
+            <h2 class="h2">Restrained craft. Installed in <em>one click</em>.</h2>
+          </div>
+        </div>
+
+        <div class="principles-grid stagger">
+          <div class="principle-card reveal">
+            <div class="principle-num">01 / SETUP</div>
+            <h3 class="h3">Self-Contained .EXE</h3>
+            <p>Every plugin ships as a modern Windows installer with AI models already packed inside — zero manual folder copying.</p>
+          </div>
+          <div class="principle-card reveal">
+            <div class="principle-num">02 / COMPUTE</div>
+            <h3 class="h3">Native DirectML FP16</h3>
+            <p>Accelerated locally across NVIDIA RTX, AMD Radeon RX, and Intel Arc cards without heavy cloud dependencies.</p>
+          </div>
+          <div class="principle-card reveal">
+            <div class="principle-num">03 / PRIVACY</div>
+            <h3 class="h3">100% Offline Inference</h3>
+            <p>Client footage stays strictly on your workstation. Zero upload queues, zero per-minute render credits.</p>
+          </div>
+          <div class="principle-card reveal">
+            <div class="principle-num">04 / ECOSYSTEM</div>
+            <h3 class="h3">Multi-Host Horizon</h3>
+            <p>Shipping first for After Effects, with unified Premiere Pro and DaVinci Resolve (OFX) builds underway.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / FAQ, RELEASE DISPATCH & CLEAN SOCIAL CHANNELS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>04 / QUESTIONS &amp; DISPATCH</span>
+            <h2 class="h2">Clear answers before you <em>install</em>.</h2>
+          </div>
+        </div>
+
+        <div class="faq-list reveal" style="margin-bottom:var(--space-stack);">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>How do I install Laminar plugins? Do I need to copy files manually?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">No manual file copying at all. Every Laminar plugin comes as a standard self-contained <strong>.exe installer</strong> with all AI models bundled inside — just double-click, press Install, and open After Effects.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Which host apps and GPUs are supported?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner"><strong>Laminar Speed v4.4</strong> is 100% free and runs today inside <strong>Adobe After Effects</strong> (CC 2020–2026 on Windows 10/11) via <strong>DirectML FP16</strong> across NVIDIA RTX/GTX, AMD Radeon RX, and Intel Arc GPUs. Premiere Pro and DaVinci Resolve builds are in progress.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Will Laminar Labs offer both free and paid plugins?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">Yes — we build free community instruments alongside fairly priced flagship tools, all accessible cleanly inside your <a href="account.html" style="text-decoration:underline;">Laminar ID Account</a>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiet Release Dispatch -->
+        <div class="dispatch-band reveal" id="dispatch" style="margin-bottom:var(--space-stack);">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-bar"></span>RELEASE DISPATCH</span>
+            <h3 class="h3" style="font-size:1.35rem;">Never miss launch promos, new plugins, or updates.</h3>
+            <p style="color:var(--ink-2);font-size:14px;margin:6px 0 0;max-width:48ch;">
+              Subscribe for early-bird discounts, seasonal promotions, major engine updates, and new Laminar releases. Quiet notes — never spam.
+            </p>
+          </div>
+          <div>
+            <form class="dispatch-form" data-dispatch-form>
+              <input class="field-input" type="email" placeholder="you@studio.com" aria-label="Email address for promotions and release updates" required />
+              <button class="btn btn--primary" type="submit">Subscribe</button>
+            </form>
+            <div class="dispatch-note" data-dispatch-status>Promotions, new plugins &amp; updates · Unsubscribe in one click.</div>
+          </div>
+        </div>
+
+        <!-- Architectural Contact & Social Channels Hub -->
+        <div class="contact-hub reveal">
+          <div class="contact-hub__head">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-bar"></span>CHANNELS</span>
+              <h3 class="h2" style="margin:10px 0 0;font-size:clamp(1.6rem,2.4vw,2.15rem);">Reach Laminar Labs.</h3>
+            </div>
+            <p class="lead">
+              Technical support, bug reports, business partnerships, or Premiere / DaVinci beta requests — direct human replies.
+            </p>
+          </div>
+
+          <div class="contact-hub__body">
+            <div class="contact-hub__col contact-hub__col--left">
+              <span class="contact-hub__sub">Direct Email</span>
+              <div class="mail-grid">
+                <div class="mail-card">
+                  <span class="mail-card__icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  </span>
+                  <div class="mail-card__meta">
+                    <span class="mail-card__role">Technical Support</span>
+                    <a class="mail-card__addr" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
+                  </div>
+                  <button class="btn btn--secondary btn--sm" type="button" data-copy-text="support@laminarfx.com">Copy</button>
+                </div>
+
+                <div class="mail-card">
+                  <span class="mail-card__icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                  </span>
+                  <div class="mail-card__meta">
+                    <span class="mail-card__role">Business &amp; Partnerships</span>
+                    <a class="mail-card__addr" href="mailto:business@laminarfx.com">business@laminarfx.com</a>
+                  </div>
+                  <button class="btn btn--secondary btn--sm" type="button" data-copy-text="business@laminarfx.com">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-hub__col">
+              <span class="contact-hub__sub">Community &amp; Channels</span>
+              <div class="social-grid">
+                <a class="social-card" href="https://youtube.com/@lamilabs" target="_blank" rel="noopener">
+                  <span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+                  <span class="social-card__meta">
+                    <span class="social-card__name">YouTube</span>
+                    <span class="social-card__handle">@lamilabs</span>
+                  </span>
+                </a>
+                <a class="social-card" href="https://x.com/lamilabs" target="_blank" rel="noopener">
+                  <span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                  <span class="social-card__meta">
+                    <span class="social-card__name">X</span>
+                    <span class="social-card__handle">@lamilabs</span>
+                  </span>
+                </a>
+                <a class="social-card" href="https://t.me/lamilabs" target="_blank" rel="noopener">
+                  <span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+                  <span class="social-card__meta">
+                    <span class="social-card__name">Telegram</span>
+                    <span class="social-card__handle">@lamilabs</span>
+                  </span>
+                </a>
+                <a class="social-card" href="support.html#community">
+                  <span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></span>
+                  <span class="social-card__meta">
+                    <span class="social-card__name">Discord</span>
+                    <span class="social-card__handle">Community</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="index.html">
+            <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" /></span>
+            <span>Laminar Labs</span>
+          </a>
+          <p style="color:var(--ink-2);font-size:13.5px;max-width:34ch;margin-top:14px;">
+            Precision GPU &amp; neural visual effects instruments built for After Effects, Premiere Pro, and DaVinci Resolve.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Instruments</h4>
+          <ul>
+            <li><a href="speed.html">Laminar Speed v4.4</a></li>
+            <li><a href="glaze.html">Laminar Glaze</a></li>
+            <li><a href="restyle.html">Laminar Restyle</a></li>
+            <li><a href="depth.html">Laminar Depth</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="suite.html">Plugin Catalog</a></li>
+            <li><a href="#news">Studio Log</a></li>
+            <li><a href="support.html#install">One-Click Setup</a></li>
+            <li><a href="account.html">Laminar ID Account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Socials</h4>
+          <ul>
+            <li><a href="https://youtube.com/@lamilabs" target="_blank" rel="noopener">YouTube @lamilabs</a></li>
+            <li><a href="https://x.com/lamilabs" target="_blank" rel="noopener">X @lamilabs</a></li>
+            <li><a href="https://t.me/lamilabs" target="_blank" rel="noopener">Telegram @lamilabs</a></li>
+            <li><a href="support.html#community">Discord Community</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Laminar Labs · laminarfx.com</span>
+        <div class="footer-socials">
+          <a class="footer-social-btn" href="https://youtube.com/@lamilabs" target="_blank" rel="noopener" aria-label="YouTube"><svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a class="footer-social-btn" href="https://x.com/lamilabs" target="_blank" rel="noopener" aria-label="X"><svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="footer-social-btn" href="https://t.me/lamilabs" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a class="footer-social-btn" href="support.html#community" aria-label="Discord"><svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/plugins-data.js"></script>
+  <script src="js/demo-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

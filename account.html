@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laminar ID — Account &amp; License Vault | Laminar Labs</title>
+  <meta name="description" content="Sign in to your Laminar ID to manage plugin licenses, download installers, control workstation activations, and customize release dispatch preferences." />
+  <link rel="icon" type="image/png" href="assets/logos/favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" width="28" height="28" /></span>
+        <span>Laminar Labs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="suite.html">Plugins</a>
+        <a class="nav-link" href="support.html">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
+          <span class="theme-toggle__dot"></span>
+          <span data-theme-label>Light</span>
+        </button>
+        <a class="account-btn account-btn--outline" href="account.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span>Account</span>
+        </a>
+        <button class="mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link" href="suite.html">Plugins</a>
+      <a class="nav-link" href="support.html">Support</a>
+    </div>
+  </header>
+
+  <main class="auth-layout" data-account-portal>
+    <!-- Left Architectural Obsidian Monolith -->
+    <aside class="auth-monolith">
+      <div>
+        <div class="plugin-medallion plugin-medallion--lg" style="margin-bottom:28px;border-color:rgba(0,240,160,0.28);">
+          <img src="assets/logos/laminar-brand.jpg" alt="Laminar Labs emblem" />
+        </div>
+        <span class="eyebrow" style="color:#8E8B83;"><span class="eyebrow-bar" style="background:#00F0A0;"></span>LAMINAR ID</span>
+        <h1 class="h1" style="color:#F2F0EA;font-size:clamp(2rem,3.4vw,3.1rem);margin-top:16px;">
+          One quiet vault for your <em>instruments</em>.
+        </h1>
+        <p style="color:#9B9890;font-size:15px;max-width:42ch;margin:0;">
+          Access verified installers, manage offline machine keys, and receive early Premiere Pro &amp; DaVinci Resolve builds from a single account.
+        </p>
+      </div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.09);padding-top:24px;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-family:var(--font-mono);font-size:11px;color:#8E8B83;">
+        <div><strong style="display:block;color:#F2F0EA;font-size:13px;margin-bottom:4px;">OFFLINE</strong>Local key activation</div>
+        <div><strong style="display:block;color:#F2F0EA;font-size:13px;margin-bottom:4px;">FREE + PRO</strong>Unified studio vault</div>
+        <div><strong style="display:block;color:#F2F0EA;font-size:13px;margin-bottom:4px;">DIRECT</strong>Zero launcher bloat</div>
+      </div>
+    </aside>
+
+    <!-- Right Clean Nordic Form / Client Vault Panel -->
+    <section class="auth-panel">
+      <!-- Sign In / Register Form -->
+      <div class="auth-box" data-auth-view>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab is-active" type="button" data-auth-tab="signin">Sign In</button>
+          <button class="auth-tab" type="button" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <form data-auth-form>
+          <div class="field-group" data-register-only style="display:none;">
+            <label class="field-label" for="auth-name">Studio or Artist Name</label>
+            <input class="field-input" id="auth-name" type="text" placeholder="Alex Lindqvist" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="auth-email">Email Address</label>
+            <input class="field-input" id="auth-email" type="email" placeholder="editor@studio.com" required />
+          </div>
+
+          <div class="field-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label class="field-label" for="auth-pass">Password</label>
+              <a href="support.html#community" style="font-size:12px;color:var(--ink-3);">Forgot password?</a>
+            </div>
+            <input class="field-input" id="auth-pass" type="password" placeholder="••••••••••••" required />
+          </div>
+
+          <!-- Optional Unchecked Release Dispatch Opt-In on Register -->
+          <label class="optin-check" data-register-optin style="display:none;margin-bottom:18px;">
+            <input id="auth-dispatch-optin" type="checkbox" />
+            <span>Subscribe to launch discounts, promotions, new plugins, and major updates. (Optional)</span>
+          </label>
+
+          <button class="btn btn--primary btn--full" type="submit" data-auth-submit>Sign In to Vault</button>
+        </form>
+
+        <div class="divider-line">Or continue with</div>
+
+        <div class="oauth-row">
+          <button class="btn btn--secondary btn--sm" type="button" data-oauth-demo="Google">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.48-1.71 4.35-5.27 4.35-3.17 0-5.76-2.63-5.76-5.87s2.59-5.87 5.76-5.87c1.81 0 3.01.77 3.7 1.43l2.52-2.43C16.78 4.18 14.68 3.25 12.17 3.25 7.21 3.25 3.2 7.26 3.2 12.22s4.01 8.97 8.97 8.97c5.18 0 8.61-3.64 8.61-8.77 0-.59-.07-1.04-.15-1.32z"/></svg>
+            <span>Google</span>
+          </button>
+          <button class="btn btn--secondary btn--sm" type="button" data-oauth-demo="GitHub">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </button>
+        </div>
+
+        <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-top:22px;text-align:center;">
+          Interactive client portal preview · Enter any email to inspect the License Vault.
+        </p>
+      </div>
+
+      <!-- Signed-In Client License Vault Preview -->
+      <div class="auth-box" data-vault-view style="display:none;max-width:520px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-bar"></span>CLIENT VAULT</span>
+            <h2 class="h3" style="margin-top:6px;" data-vault-email>editor@studio.com</h2>
+          </div>
+          <button class="btn btn--secondary btn--sm" type="button" data-sign-out>Sign Out</button>
+        </div>
+
+        <div class="vault-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed" /></div>
+              <div>
+                <strong>Laminar Speed v4.4</strong>
+                <div class="mono" style="font-size:11px;color:var(--ink-3);">FREE FLAGSHIP · NO KEY REQUIRED</div>
+              </div>
+            </div>
+            <span class="pill-status" style="background:var(--c-speed-soft);color:var(--c-speed);border-color:var(--c-speed-border);">Free</span>
+          </div>
+
+          <div class="checksum-inline" style="margin:0 0 14px;">
+            <span class="checksum-inline__label">SHA-256</span>
+            <code class="checksum-inline__hash" title="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0</code>
+            <button class="checksum-inline__copy" type="button" data-copy-text="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">Copy</button>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn--primary btn--sm" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download>Download v4.4 (.exe)</a>
+            <a class="btn btn--secondary btn--sm" href="speed.html#changelog">Changelog</a>
+          </div>
+        </div>
+
+        <div class="vault-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+            <div>
+              <strong style="font-size:14px;">Release Dispatch Emails</strong>
+              <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">Notify me when Glaze, Restyle, Depth, or major updates launch.</div>
+            </div>
+            <input id="vault-dispatch-toggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--ink-1);cursor:pointer;" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/plugins-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

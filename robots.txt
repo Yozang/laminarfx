@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laminarfx.com/sitemap.xml
