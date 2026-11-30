@@ -328,14 +328,16 @@
       ...plugins.map((p) => ({
         name: p.name,
         meta: p.status === "available" ? `Free · ${p.version}` : "In Dev",
-        logo: p.logo,
-        href: p.href,
+        logo: "/" + p.logo.replace(/^\/+/, ""),
+        href: "/" + p.href.replace(/^\/+/, ""),
         group: "Effects",
         keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic" : ""} ${p.id === "restyle" ? "style lora ai neural" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
       })),
-      { name: "All Plugins Catalog", meta: "Suite", logo: "assets/logos/laminar-brand-sm.jpg", href: "suite.html", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
-      { name: "Support & Install Guide", meta: "Docs", logo: "assets/logos/laminar-brand-sm.jpg", href: "support.html", group: "Studio", keywords: "support help contact email discord install docs" },
-      { name: "Laminar ID Account", meta: "Vault", logo: "assets/logos/laminar-brand-sm.jpg", href: "account.html", group: "Studio", keywords: "account login vault laminar id" }
+      { name: "All Plugins Catalog", meta: "Suite", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/suite.html", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
+      { name: "Free Twixtor Alternative", meta: "Compare", logo: "/assets/logos/laminar-speed.jpg", href: "/twixtor-alternative.html", group: "Studio", keywords: "twixtor speedx alternative comparison benchmark free" },
+      { name: "AE Slow-Mo Tutorial", meta: "Guide", logo: "/assets/logos/laminar-speed.jpg", href: "/smooth-slow-motion-after-effects.html", group: "Studio", keywords: "tutorial smooth slow motion 60fps velocity rsmb warping" },
+      { name: "Support & Install Guide", meta: "Docs", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/support.html", group: "Studio", keywords: "support help contact email discord install docs" },
+      { name: "Laminar ID Account", meta: "Vault", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/account.html", group: "Studio", keywords: "account login vault laminar id" }
     ];
 
     const downloadUrl = window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe";
@@ -367,7 +369,7 @@
             </button>
           </div>
           <button class="fx-console__brand" type="button" data-fx-action="home" title="Laminar Labs Home" aria-label="Go to Overview">
-            <img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" />
+            <img src="/assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" />
           </button>
         </div>
         <div class="fx-console__section">
@@ -534,20 +536,20 @@
           showToast(`Switched to ${next === "dark" ? "Dark" : "Light"} mode`);
         } else if (action === "catalog") {
           close();
-          window.location.href = "suite.html";
+          window.location.href = "/suite.html";
         } else if (action === "download") {
           close();
           if (localStorage.getItem(SESSION_HINT_KEY) === "1") {
             window.location.href = downloadUrl;
           } else {
-            window.location.href = "account.html?download=speed";
+            window.location.href = "/account.html?download=speed";
           }
         } else if (action === "support") {
           close();
-          window.location.href = "support.html";
+          window.location.href = "/support.html";
         } else if (action === "home") {
           close();
-          window.location.href = "index.html";
+          window.location.href = "/";
         }
       });
     });
@@ -682,7 +684,7 @@
         if (isSignedIn()) return;
         e.preventDefault();
         const product = link.dataset.gatedDownload || "speed";
-        window.location.href = `account.html?download=${encodeURIComponent(product)}`;
+        window.location.href = `/account.html?download=${encodeURIComponent(product)}`;
       });
     });
   }

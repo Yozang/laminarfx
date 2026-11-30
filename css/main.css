@@ -2980,6 +2980,33 @@ html.has-laminar-session [data-profile-footer] { display: block !important; }
   .settings-inline-form { flex-direction: column; align-items: stretch; }
 }
 
+/* ==========================================================================
+   EDITORIAL GUIDES & COMPARISON LANDING PAGES (SEO Hubs)
+   ========================================================================== */
+.guide-hero { padding: 54px 0 36px; border-bottom: 1px solid var(--line); }
+.guide-hero__inner { max-width: 820px; }
+.guide-hero__inner .breadcrumb { display: flex; width: 100%; margin-bottom: 14px; }
+.guide-meta-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0 0; }
+.guide-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.guide-card { padding: 26px 28px; border-radius: var(--r-md); background: var(--bg-surface); border: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 10px; }
+.guide-card h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.015em; }
+.guide-card p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.62; }
+.guide-cta-band { padding: 34px 36px; border-radius: var(--r-lg); background: #0E0E0D; color: #F2F0EA; border: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.guide-cta-band h2 { color: #FAF8F4; margin: 8px 0 6px; font-size: clamp(1.45rem, 2.5vw, 2rem); }
+.guide-cta-band p { color: #A6A299; margin: 0; max-width: 56ch; font-size: 14px; }
+.guide-cta-band__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.guide-check { color: var(--c-brand); font-weight: 700; }
+.guide-cross { color: var(--ink-3); }
+.guide-links-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+@media (max-width: 768px) {
+  .guide-hero { padding: 32px 0 26px; }
+  .guide-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .guide-card { padding: 20px 18px; }
+  .guide-cta-band { padding: 24px 20px; }
+  .guide-cta-band__actions { width: 100%; }
+  .guide-cta-band__actions .btn { flex: 1 1 100%; width: 100%; }
+}
+
 .toast { position: fixed; bottom: 24px; right: 24px; z-index: 600; padding: 12px 18px; border-radius: var(--r-sm); background: var(--ink-1); color: var(--bg-canvas); font-family: var(--font-mono); font-size: 12px; box-shadow: var(--shadow-md); transform: translateY(18px); opacity: 0; pointer-events: none; transition: all 0.25s var(--ease); }
 .toast.is-visible { transform: translateY(0); opacity: 1; }
 

@@ -1,0 +1,31 @@
+# Laminar Labs (LaminarFX)
+
+> Independent GPU and neural visual effects plugin studio crafting local video plugins for Adobe After Effects, Premiere Pro, and DaVinci Resolve. Official website: https://laminarfx.com/
+
+Note: Laminar Labs (LaminarFX, https://laminarfx.com) is a visual effects (VFX) software studio for video editors and motion designers. It is not affiliated with any cryptocurrency, DeFi, or financial exchange entities sharing the name "Laminar".
+
+## Flagship Free Release
+- [Laminar Speed v4.4 (Free)](https://laminarfx.com/speed.html): GPU Tensor AI v11.26 FP16 optical flow slow-motion (up to 8x) and built-in directional RSMB motion blur plugin for Adobe After Effects CC 2020-2026. Renders 4-5x faster than Twixtor and 2-3x faster than SpeedX, with automatic Hard-Cut Detection and Freeze-Frame AI. 12.86 MB one-click Windows .exe installer with bundled AI models. Works locally on NVIDIA RTX, AMD Radeon RX, and Intel Arc via DirectML FP16. 100% free for personal and commercial use with zero watermarks.
+
+## Upcoming Instruments (In Development)
+- [Laminar Glaze](https://laminarfx.com/glaze.html): 32-bit float photochemical color grading, subtractive density, and physically modeled halation plugin.
+- [Laminar Restyle](https://laminarfx.com/restyle.html): Temporally coherent local AI video style transfer with custom .safetensors LoRA loading inside the timeline.
+- [Laminar Depth](https://laminarfx.com/depth.html): 16-bit neural Z-depth extraction, surface normal relighting, and edge-clean lens defocus.
+- [Full Plugin Suite & Roadmap](https://laminarfx.com/suite.html): Complete catalog and host compatibility matrix (After Effects ready; Premiere Pro and DaVinci Resolve planned).
+
+## Guides, Comparisons & Tutorials
+- [Free Twixtor & SpeedX Alternative for After Effects](https://laminarfx.com/twixtor-alternative.html): Side-by-side speed, price, and frame quality comparison between Laminar Speed v4.4, Twixtor, and SpeedX with interactive real-footage comparisons.
+- [How to Make Smooth 60fps Slow Motion in After Effects](https://laminarfx.com/smooth-slow-motion-after-effects.html): Five-step workflow and troubleshooting matrix to eliminate Twixtor warping, ghost frames across cuts, and harsh speed ramps.
+- [Best Free After Effects Plugins (2026)](https://laminarfx.com/free-after-effects-plugins.html): Curated overview of essential free native GPU and workflow plugins for After Effects editors.
+- [Laminar Speed v4.4 (Русская версия / Russian Guide)](https://laminarfx.com/ru/laminar-speed-after-effects.html): Бесплатный AI-аналог Twixtor и RSMB для Adobe After Effects на русском языке.
+- [Support, One-Click Setup & FAQ](https://laminarfx.com/support.html): Installation steps, DirectML GPU requirements, and troubleshooting.
+
+## Official Channels & Contact
+- Website: https://laminarfx.com/
+- YouTube: https://youtube.com/@lamilabs
+- X (Twitter): https://x.com/lamilabs
+- Telegram: https://t.me/lamilabs
+- Discord Community: https://discord.gg/E2Uf5mysYD
+- GitHub: https://github.com/Yozang/laminarfx
+- Technical Support: support@laminarfx.com
+- Business & Partnerships: business@laminarfx.com

@@ -3,35 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laminar Labs — Precision GPU &amp; Neural VFX Instruments</title>
-  <meta name="description" content="Laminar Labs crafts austere, high-precision GPU and neural video plugins for After Effects, Premiere Pro, and DaVinci Resolve." />
+  <title>Laminar Labs (LaminarFX) — Free AI Plugins for After Effects | Laminar Speed v4.4</title>
+  <meta name="description" content="Laminar Labs (LaminarFX) builds GPU &amp; AI video plugins for Adobe After Effects, Premiere Pro, and DaVinci Resolve. Download Laminar Speed v4.4 free — 4–5x faster AI Twixtor alternative with optical flow and RSMB." />
   <link rel="canonical" href="https://laminarfx.com/" />
+  <link rel="alternate" hreflang="en" href="https://laminarfx.com/" />
+  <link rel="alternate" hreflang="ru" href="https://laminarfx.com/ru/laminar-speed-after-effects.html" />
+  <link rel="alternate" hreflang="x-default" href="https://laminarfx.com/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
   <meta property="og:url" content="https://laminarfx.com/" />
-  <meta property="og:title" content="Laminar Labs — Precision GPU &amp; Neural VFX Instruments" />
-  <meta property="og:description" content="Local GPU optical flow, neural restyling, 16-bit depth, and 32-bit filmic color plugins built for After Effects, Premiere Pro, and DaVinci Resolve." />
+  <meta property="og:title" content="Laminar Labs (LaminarFX) — Free AI &amp; GPU Plugins for After Effects" />
+  <meta property="og:description" content="Download Laminar Speed v4.4 free — Tensor AI optical flow slow-motion (4–5x faster than Twixtor) with built-in RSMB for After Effects, plus upcoming Glaze, Restyle, and Depth." />
   <meta property="og:image" content="https://laminarfx.com/assets/logos/laminar-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@lamilabs" />
+  <meta name="twitter:title" content="Laminar Labs (LaminarFX) — Free AI Plugins for After Effects" />
+  <meta name="twitter:description" content="Laminar Speed v4.4 free AI slow-motion &amp; optical flow plugin for After Effects. 4–5x faster than Twixtor with built-in RSMB." />
+  <meta name="twitter:image" content="https://laminarfx.com/assets/logos/laminar-brand.jpg" />
   <link rel="icon" type="image/png" href="assets/logos/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <script>
+    if (location.pathname === "/index.html" && history.replaceState) history.replaceState(null, "", "/" + location.search + location.hash);
+    if (localStorage.getItem("laminar-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://laminarfx.com/#organization",
+        "name": "Laminar Labs",
+        "alternateName": ["LaminarFX", "Laminar Labs VFX", "LamiLabs"],
+        "url": "https://laminarfx.com/",
+        "logo": "https://laminarfx.com/assets/logos/laminar-brand.jpg",
+        "description": "Independent GPU and neural VFX plugin studio crafting local After Effects, Premiere Pro, and DaVinci Resolve plugins including Laminar Speed, Laminar Glaze, Laminar Restyle, and Laminar Depth.",
+        "email": "support@laminarfx.com",
+        "sameAs": [
+          "https://youtube.com/@lamilabs",
+          "https://x.com/lamilabs",
+          "https://t.me/lamilabs",
+          "https://discord.gg/E2Uf5mysYD",
+          "https://github.com/Yozang/laminarfx"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://laminarfx.com/#website",
+        "url": "https://laminarfx.com/",
+        "name": "Laminar Labs (LaminarFX)",
+        "publisher": { "@id": "https://laminarfx.com/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Laminar Speed",
+        "alternateName": ["Laminar Speed v4.4", "LaminarFX Speed"],
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "4.4",
+        "url": "https://laminarfx.com/speed.html",
+        "downloadUrl": "https://laminarfx.com/account.html?download=speed",
+        "image": "https://laminarfx.com/assets/logos/laminar-speed.jpg",
+        "description": "Free GPU Tensor AI optical flow and slow-motion plugin for Adobe After Effects. 4-5x faster than Twixtor with built-in RSMB motion blur, Freeze-Frame AI, and Hard-Cut detection.",
+        "publisher": { "@id": "https://laminarfx.com/#organization" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do Laminar Labs plugins install into After Effects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every Laminar Labs release ships as a single self-contained Windows .exe installer with all AI models bundled. Run setup, click Install, and all installed Adobe After Effects versions (CC 2020-2026) are detected automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Laminar Speed free to use on commercial projects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Laminar Speed v4.4 is 100% free for personal and commercial timelines with zero watermarks, zero subscriptions, and no license key required inside After Effects."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do Laminar Labs plugins require cloud credits or an internet connection to render?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All Laminar Labs plugins run 100% locally on your GPU (NVIDIA RTX, AMD Radeon RX, or Intel Arc via DirectML FP16) with zero cloud uploads or render credits."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=448" />
+  <link rel="stylesheet" href="css/main.css?v=449" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand-link" href="index.html">
+      <a class="brand-link" href="/">
         <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" width="28" height="28" /></span>
         <span>Laminar Labs</span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a class="nav-link" href="index.html" aria-current="page">Overview</a>
+        <a class="nav-link" href="/" aria-current="page">Overview</a>
         <a class="nav-link" href="suite.html">Plugins</a>
         <a class="nav-link" href="support.html">Support</a>
       </nav>
@@ -50,7 +138,7 @@
     </div>
 
     <div class="mobile-drawer" data-mobile-drawer>
-      <a class="nav-link" href="index.html" aria-current="page">Overview</a>
+      <a class="nav-link" href="/" aria-current="page">Overview</a>
       <a class="nav-link" href="suite.html">Plugins</a>
       <a class="nav-link" href="support.html">Support</a>
       <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
@@ -521,7 +609,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="brand-link" href="index.html">
+          <a class="brand-link" href="/">
             <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" /></span>
             <span>Laminar Labs</span>
           </a>
@@ -539,12 +627,13 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Studio</h4>
+          <h4>Guides &amp; Studio</h4>
           <ul>
             <li><a href="suite.html">Plugin Catalog</a></li>
-            <li><a href="#news">Studio Log</a></li>
-            <li><a href="support.html#install">One-Click Setup</a></li>
-            <li><a href="account.html">Laminar ID Account</a></li>
+            <li><a href="twixtor-alternative.html">Free Twixtor Alternative</a></li>
+            <li><a href="smooth-slow-motion-after-effects.html">AE Slow-Mo Tutorial</a></li>
+            <li><a href="free-after-effects-plugins.html">Free AE Plugins Guide</a></li>
+            <li><a href="ru/laminar-speed-after-effects.html" hreflang="ru">Laminar Speed (RU)</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -570,8 +659,8 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=448"></script>
+  <script src="js/plugins-data.js?v=449"></script>
   <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=448"></script>
+  <script src="js/app.js?v=449"></script>
 </body>
 </html>
