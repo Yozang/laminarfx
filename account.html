@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laminar ID — Account &amp; License Vault | Laminar Labs</title>
-  <meta name="description" content="Sign in to your Laminar ID to manage plugin licenses, download installers, control workstation activations, and customize release dispatch preferences." />
+  <title>Laminar ID — Studio Profile &amp; License Vault | Laminar Labs</title>
+  <meta name="description" content="Manage your Laminar ID studio profile, download verified plugin installers, control offline machine keys, and customize release dispatch preferences." />
   <link rel="icon" type="image/png" href="assets/logos/favicon-64.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=444" />
+  <link rel="stylesheet" href="css/main.css?v=445" />
 </head>
 <body>
   <header class="site-header">
@@ -48,8 +48,10 @@
     </div>
   </header>
 
+  <!-- ======================================================================
+       LOGGED-OUT AUTH PORTAL (Split Monolith + Sign In / Register / Reset)
+       ====================================================================== -->
   <main class="auth-layout" data-account-portal>
-    <!-- Left Architectural Obsidian Monolith -->
     <aside class="auth-monolith">
       <div>
         <div class="plugin-medallion plugin-medallion--lg" style="margin-bottom:28px;border-color:rgba(0,240,160,0.28);">
@@ -71,7 +73,6 @@
       </div>
     </aside>
 
-    <!-- Right Clean Nordic Form / Client Vault Panel -->
     <section class="auth-panel">
       <!-- Initial Session Check -->
       <div class="auth-box auth-loading" data-auth-loading>
@@ -110,7 +111,6 @@
             </div>
           </div>
 
-          <!-- Optional Unchecked Release Dispatch Opt-In on Register -->
           <label class="optin-check" data-register-optin style="display:none;margin-bottom:18px;">
             <input id="auth-dispatch-optin" type="checkbox" />
             <span>Subscribe to launch discounts, new plugins, and major updates. (Optional)</span>
@@ -160,77 +160,287 @@
           <button class="field-link-btn" type="button" data-reset-back>Back to Sign In</button>
         </div>
       </div>
-
-      <!-- Signed-In Real Client License Vault -->
-      <div class="auth-box auth-box--vault" data-vault-view style="display:none;">
-        <div class="vault-header">
-          <div style="min-width:0;">
-            <span class="eyebrow"><span class="eyebrow-bar"></span>CLIENT VAULT</span>
-            <h2 class="h3" style="margin:6px 0 0;" data-vault-name>Laminar Artist</h2>
-            <div class="vault-user-meta">
-              <span class="vault-email" data-vault-email>editor@studio.com</span>
-              <span class="vault-badge vault-badge--verified" data-vault-badge>Verified ID</span>
-            </div>
-          </div>
-          <button class="btn btn--secondary btn--sm" type="button" data-sign-out>Sign Out</button>
-        </div>
-
-        <!-- Email Verification Prompt (Only shown for unverified Email/Password signups) -->
-        <div class="vault-verify-banner" data-verify-banner hidden>
-          <p class="vault-verify-banner__title">Confirm your email address</p>
-          <p class="vault-verify-banner__desc">
-            We sent a verification link to your inbox. Verify your address to keep your Laminar ID secure and enable automatic license syncing.
-          </p>
-          <div class="vault-verify-banner__actions">
-            <button class="btn btn--primary btn--sm" type="button" data-refresh-verify>I Verified — Refresh</button>
-            <button class="btn btn--secondary btn--sm" type="button" data-resend-verify>Resend Email</button>
-          </div>
-        </div>
-
-        <!-- Paid Licenses (Dynamically synced from Firestore) -->
-        <div data-vault-licenses></div>
-
-        <!-- Always-Unlocked Free Flagship -->
-        <div class="vault-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed" /></div>
-              <div>
-                <strong>Laminar Speed v4.4</strong>
-                <div class="mono" style="font-size:11px;color:var(--ink-3);">FREE FLAGSHIP · NO KEY REQUIRED</div>
-              </div>
-            </div>
-            <span class="pill-status" style="background:var(--c-speed-soft);color:var(--c-speed);border-color:var(--c-speed-border);">Free</span>
-          </div>
-
-          <div class="checksum-inline" style="margin:0 0 14px;">
-            <span class="checksum-inline__label">SHA-256</span>
-            <code class="checksum-inline__hash" title="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0</code>
-            <button class="checksum-inline__copy" type="button" data-copy-text="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">Copy</button>
-          </div>
-
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="btn btn--primary btn--sm" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download>Download v4.4 (.exe)</a>
-            <a class="btn btn--secondary btn--sm" href="speed.html#changelog">Changelog</a>
-          </div>
-        </div>
-
-        <!-- Release Dispatch Preference (Synced to Firestore + Kit) -->
-        <div class="vault-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
-            <div>
-              <strong style="font-size:14px;">Release Dispatch Emails</strong>
-              <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;" data-vault-dispatch-hint>Notify me when Glaze, Restyle, Depth, or major updates launch.</div>
-            </div>
-            <input id="vault-dispatch-toggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--ink-1);cursor:pointer;flex-shrink:0;" />
-          </div>
-        </div>
-      </div>
     </section>
   </main>
 
-  <script src="js/plugins-data.js?v=444"></script>
-  <script src="js/app.js?v=444"></script>
-  <script type="module" src="js/account-firebase.js?v=444"></script>
+  <!-- ======================================================================
+       LOGGED-IN FULL-WIDTH STUDIO PROFILE DASHBOARD
+       ====================================================================== -->
+  <main class="profile-shell" data-profile-shell style="display:none;">
+    <div class="container">
+      <!-- Obsidian Identity Banner -->
+      <section class="profile-hero" aria-label="Studio Profile Header">
+        <div class="profile-hero__identity">
+          <div class="profile-avatar" data-profile-avatar>LL</div>
+          <div style="min-width:0;">
+            <span class="eyebrow" style="color:#8E8B83;"><span class="eyebrow-bar" style="background:#00F0A0;"></span>LAMINAR ID · STUDIO PROFILE</span>
+            <h1 class="profile-hero__title" data-vault-name>Laminar Artist</h1>
+            <div class="profile-hero__meta">
+              <span data-vault-email>editor@studio.com</span>
+              <span class="vault-badge vault-badge--verified" data-vault-badge>Verified ID</span>
+              <span class="profile-chip" data-profile-provider>Google</span>
+              <span data-profile-joined>Member since 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-hero__right">
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <span class="profile-stat__val">1</span>
+              <span class="profile-stat__label">Free Ready</span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat__val" data-stat-licenses>0</span>
+              <span class="profile-stat__label">Pro Licenses</span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat__val">AE</span>
+              <span class="profile-stat__label">Host Ready</span>
+            </div>
+          </div>
+
+          <button class="btn btn--ghost-dark btn--sm" type="button" data-sign-out>Sign Out</button>
+        </div>
+      </section>
+
+      <!-- Email Verification Alert (Email/Password unverified accounts only) -->
+      <div class="vault-verify-banner" data-verify-banner hidden style="margin-top:20px;">
+        <p class="vault-verify-banner__title">Confirm your email address</p>
+        <p class="vault-verify-banner__desc">
+          We sent a verification link to your inbox. Verify your address to protect your Laminar ID and enable automatic license syncing.
+        </p>
+        <div class="vault-verify-banner__actions">
+          <button class="btn btn--primary btn--sm" type="button" data-refresh-verify>I Verified — Refresh</button>
+          <button class="btn btn--secondary btn--sm" type="button" data-resend-verify>Resend Email</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Workspace Navigation Tabs -->
+      <nav class="profile-nav" role="tablist" aria-label="Profile sections">
+        <button class="profile-tab is-active" type="button" role="tab" aria-selected="true" data-profile-tab="instruments">
+          <span>My Instruments</span>
+          <span class="profile-tab__count">1</span>
+        </button>
+        <button class="profile-tab" type="button" role="tab" aria-selected="false" data-profile-tab="licenses">
+          <span>Licenses &amp; Machines</span>
+          <span class="profile-tab__count" data-tab-license-count>0</span>
+        </button>
+        <button class="profile-tab" type="button" role="tab" aria-selected="false" data-profile-tab="settings">
+          <span>Account Settings</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: MY INSTRUMENTS -->
+      <section class="profile-panel is-active" data-profile-panel="instruments">
+        <div class="profile-section-label">
+          <span class="eyebrow"><span class="eyebrow-bar" style="background:var(--c-speed);"></span>AVAILABLE IN YOUR VAULT</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-3);">DIRECT ONE-CLICK INSTALLER</span>
+        </div>
+
+        <article class="profile-featured">
+          <div>
+            <div class="profile-featured__head">
+              <div class="plugin-medallion" style="width:52px;height:52px;flex-shrink:0;"><img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed" /></div>
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <h2 class="profile-featured__title">Laminar Speed v4.4</h2>
+                  <span class="pill-status" style="background:var(--c-speed-soft);color:var(--c-speed);border-color:var(--c-speed-border);">Free Flagship</span>
+                </div>
+                <div class="profile-featured__sub">Optical Flow &amp; Frame Interpolation · No License Key Required</div>
+              </div>
+            </div>
+
+            <p class="profile-featured__desc">
+              Tensor AI v11.26 FP16 optical flow engine with 8× slow-motion, Freeze-Frame AI, and built-in RSMB motion blur. Runs 4–5× faster than Twixtor with bundled models inside a single Windows installer.
+            </p>
+
+            <div class="profile-featured__specs">
+              <span>After Effects 2020–2026</span>
+              <span>NVIDIA CUDA 11.8+</span>
+              <span>12.86 MB · .exe</span>
+              <span>Bundled AI Models</span>
+            </div>
+          </div>
+
+          <div class="profile-featured__actions">
+            <div class="checksum-inline" style="margin:0;">
+              <span class="checksum-inline__label">SHA-256</span>
+              <code class="checksum-inline__hash" title="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0</code>
+              <button class="checksum-inline__copy" type="button" data-copy-text="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">Copy</button>
+            </div>
+            <a class="btn btn--primary btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download>Download Laminar Speed v4.4 (.exe)</a>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <a class="btn btn--secondary btn--sm" href="support.html#install">Install Guide</a>
+              <a class="btn btn--secondary btn--sm" href="speed.html#changelog">Changelog</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="profile-section-label">
+          <span class="eyebrow"><span class="eyebrow-bar"></span>UPCOMING LAMINAR SUITE</span>
+          <a href="suite.html" class="mono" style="font-size:11px;color:var(--ink-2);text-decoration:underline;">View Full Catalog</a>
+        </div>
+
+        <div class="profile-upcoming-grid">
+          <a class="profile-upcoming-card" href="glaze.html">
+            <div class="profile-upcoming-card__top">
+              <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-glaze.jpg" alt="Laminar Glaze" /></div>
+              <span class="pill-status pill-status--muted">In Dev</span>
+            </div>
+            <div>
+              <h3 class="profile-upcoming-card__title">Laminar Glaze</h3>
+              <p class="profile-upcoming-card__desc">32-bit float photochemical color grading, subtractive density, and physically modeled halation.</p>
+            </div>
+            <div class="profile-upcoming-card__foot">
+              <span>Signal Crimson</span>
+              <span>Inspect</span>
+            </div>
+          </a>
+
+          <a class="profile-upcoming-card" href="restyle.html">
+            <div class="profile-upcoming-card__top">
+              <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-restyle.jpg" alt="Laminar Restyle" /></div>
+              <span class="pill-status pill-status--muted">In Dev</span>
+            </div>
+            <div>
+              <h3 class="profile-upcoming-card__title">Laminar Restyle</h3>
+              <p class="profile-upcoming-card__desc">Temporally coherent AI video stylization with local .safetensors LoRA loading right on your timeline.</p>
+            </div>
+            <div class="profile-upcoming-card__foot">
+              <span>Orchid Magenta</span>
+              <span>Inspect</span>
+            </div>
+          </a>
+
+          <a class="profile-upcoming-card" href="depth.html">
+            <div class="profile-upcoming-card__top">
+              <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-depth.jpg" alt="Laminar Depth" /></div>
+              <span class="pill-status pill-status--muted">In Dev</span>
+            </div>
+            <div>
+              <h3 class="profile-upcoming-card__title">Laminar Depth</h3>
+              <p class="profile-upcoming-card__desc">16-bit neural Z-depth extraction, surface normal relighting, and edge-clean rack defocus.</p>
+            </div>
+            <div class="profile-upcoming-card__foot">
+              <span>Fjord Azure</span>
+              <span>Inspect</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- TAB 2: LICENSES & MACHINES -->
+      <section class="profile-panel" data-profile-panel="licenses">
+        <div class="profile-licenses-grid">
+          <div data-vault-licenses></div>
+
+          <aside class="settings-card">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>LICENSING ARCHITECTURE</span>
+            <h3 class="settings-card__title" style="margin-top:10px;">Built for offline studios</h3>
+            <p class="settings-card__desc" style="margin-bottom:0;">
+              When paid Laminar instruments ship, every license is tied cleanly to your Laminar ID without invasive background software.
+            </p>
+            <ul class="profile-arch-list">
+              <li><span class="profile-arch-dot"></span><span><strong>Ed25519 offline tokens:</strong> activate once inside After Effects, then work completely offline forever.</span></li>
+              <li><span class="profile-arch-dot"></span><span><strong>Multi-machine flexibility:</strong> move seats between your home rig and studio workstation directly from this tab.</span></li>
+              <li><span class="profile-arch-dot"></span><span><strong>Zero launcher bloat:</strong> no always-running cloud daemon or telemetry tray apps.</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: ACCOUNT SETTINGS -->
+      <section class="profile-panel" data-profile-panel="settings">
+        <div class="profile-settings-grid">
+          <!-- Studio Identity -->
+          <div class="settings-card">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>IDENTITY</span>
+            <h3 class="settings-card__title" style="margin-top:10px;">Studio or Artist Name</h3>
+            <p class="settings-card__desc">Shown on your Laminar ID profile and future license receipts.</p>
+
+            <form class="settings-inline-form" data-profile-name-form>
+              <input class="field-input" id="settings-display-name" type="text" maxlength="120" placeholder="Your name or studio" required />
+              <button class="btn btn--primary btn--sm" type="submit" data-save-name-btn>Save Name</button>
+            </form>
+
+            <div style="margin-top:18px;">
+              <div class="settings-row">
+                <span class="settings-row__k">Email</span>
+                <span class="settings-row__v" data-settings-email>editor@studio.com</span>
+              </div>
+              <div class="settings-row">
+                <span class="settings-row__k">Sign-in Method</span>
+                <span class="settings-row__v" data-settings-provider>Google Account</span>
+              </div>
+              <div class="settings-row">
+                <span class="settings-row__k">Verification</span>
+                <span class="settings-row__v" data-settings-verified>Verified</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Release Dispatch & Notifications -->
+          <div class="settings-card">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>COMMUNICATIONS</span>
+            <h3 class="settings-card__title" style="margin-top:10px;">Release Dispatch Emails</h3>
+            <p class="settings-card__desc" data-vault-dispatch-hint>Notify me when Glaze, Restyle, Depth, or major updates launch.</p>
+
+            <div class="settings-row">
+              <div>
+                <div style="font-size:13.5px;font-weight:600;color:var(--ink-1);">Product Launches &amp; Updates</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">Low-frequency engineering dispatches. Zero spam.</div>
+              </div>
+              <label class="switch-toggle" aria-label="Toggle Release Dispatch Emails">
+                <input id="vault-dispatch-toggle" type="checkbox" />
+                <span class="switch-toggle__track"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="settings-card">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>SECURITY</span>
+            <h3 class="settings-card__title" style="margin-top:10px;">Session &amp; Password</h3>
+            <p class="settings-card__desc">Protected by encrypted Google Firebase Authentication and strict server-side rules.</p>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn--secondary btn--sm" type="button" data-settings-reset-pass style="display:none;">Send Password Reset Email</button>
+              <button class="btn btn--secondary btn--sm" type="button" data-sign-out>Sign Out of This Device</button>
+            </div>
+          </div>
+
+          <!-- Direct Studio Support -->
+          <div class="settings-card">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>STUDIO SUPPORT</span>
+            <h3 class="settings-card__title" style="margin-top:10px;">Need help with a build?</h3>
+            <p class="settings-card__desc">Reach the Laminar Labs team directly for install help, bug reports, or studio licensing.</p>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn--secondary btn--sm" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
+              <button class="btn btn--secondary btn--sm" type="button" data-copy-text="support@laminarfx.com">Copy Email</button>
+              <a class="btn btn--secondary btn--sm" href="https://discord.gg/E2Uf5mysYD" target="_blank" rel="noopener">Join Discord</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-profile-footer style="display:none;">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" /></span>
+          <span>Laminar Labs</span>
+        </a>
+        <span>© 2026 Laminar Labs · laminarfx.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/plugins-data.js?v=445"></script>
+  <script src="js/app.js?v=445"></script>
+  <script type="module" src="js/account-firebase.js?v=445"></script>
 </body>
 </html>

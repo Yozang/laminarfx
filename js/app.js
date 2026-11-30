@@ -606,14 +606,65 @@
     }
   }
 
+  const PROFILE_UI_KEY = "laminar-profile-ui";
+
+  function getInitials(name, email) {
+    const src = (name || email || "L").trim();
+    const parts = src.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return src.slice(0, 2).toUpperCase();
+  }
+
+  function applyNavbarProfileChip(profile) {
+    document.querySelectorAll(".account-btn").forEach((btn) => {
+      if (!btn.dataset.defaultHtml) btn.dataset.defaultHtml = btn.innerHTML;
+      if (profile && (profile.name || profile.email)) {
+        btn.classList.add("is-signed-in");
+        const initials = getInitials(profile.name, profile.email);
+        const label = (profile.name || profile.email.split("@")[0]).trim();
+        const avatarSpan = document.createElement("span");
+        avatarSpan.className = "account-btn__avatar";
+        if (profile.photo && /^https:\/\//i.test(profile.photo)) {
+          const img = document.createElement("img");
+          img.src = profile.photo;
+          img.alt = "";
+          img.referrerPolicy = "no-referrer";
+          img.onerror = () => { avatarSpan.textContent = initials; };
+          avatarSpan.appendChild(img);
+        } else {
+          avatarSpan.textContent = initials;
+        }
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "account-btn__name";
+        nameSpan.textContent = label;
+        btn.innerHTML = "";
+        btn.appendChild(avatarSpan);
+        btn.appendChild(nameSpan);
+      } else {
+        btn.classList.remove("is-signed-in");
+        if (btn.dataset.defaultHtml) btn.innerHTML = btn.dataset.defaultHtml;
+      }
+    });
+  }
+
   function initAccountSessionHint() {
     try { localStorage.removeItem("laminar-demo-user"); } catch {}
     if (localStorage.getItem(SESSION_HINT_KEY) === "1") {
-      document.querySelectorAll(".account-btn").forEach((el) => el.classList.add("is-signed-in"));
+      try {
+        const raw = localStorage.getItem(PROFILE_UI_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && (parsed.name || parsed.email)) {
+          applyNavbarProfileChip(parsed);
+        } else {
+          document.querySelectorAll(".account-btn").forEach((el) => el.classList.add("is-signed-in"));
+        }
+      } catch {
+        document.querySelectorAll(".account-btn").forEach((el) => el.classList.add("is-signed-in"));
+      }
     }
   }
 
-  window.LAMINAR_UI = { showToast, subscribeToNewsletter };
+  window.LAMINAR_UI = { showToast, subscribeToNewsletter, applyNavbarProfileChip };
 
   /* Smooth Scroll to Top When Clicking the Active Tab (No Reload); Brand Logo Reloads Home */
   function initNavSmoothTop() {

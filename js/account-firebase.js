@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LAMINAR LABS — Production Laminar ID (Firebase Auth + Firestore License Vault)
+   LAMINAR LABS — Production Laminar ID (Firebase Auth + Full Studio Profile)
    ========================================================================== */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -30,6 +30,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const SESSION_HINT_KEY = "laminar-session-active";
+const PROFILE_UI_KEY = "laminar-profile-ui";
 const DISPATCH_KEY = "laminar-dispatch-email";
 
 const PRODUCT_META = {
@@ -53,6 +54,25 @@ async function uiSubscribeNewsletter(email, opts) {
   return { ok: false };
 }
 
+function uiSyncNavbar(profile) {
+  try {
+    if (profile && (profile.name || profile.email)) {
+      localStorage.setItem(SESSION_HINT_KEY, "1");
+      localStorage.setItem(PROFILE_UI_KEY, JSON.stringify({
+        name: profile.name || "",
+        email: profile.email || "",
+        photo: profile.photo || ""
+      }));
+    } else {
+      localStorage.removeItem(SESSION_HINT_KEY);
+      localStorage.removeItem(PROFILE_UI_KEY);
+    }
+  } catch {}
+  if (window.LAMINAR_UI && typeof window.LAMINAR_UI.applyNavbarProfileChip === "function") {
+    window.LAMINAR_UI.applyNavbarProfileChip(profile || null);
+  }
+}
+
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -60,6 +80,25 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function getInitials(name, email) {
+  const src = (name || email || "LL").trim();
+  const parts = src.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return src.slice(0, 2).toUpperCase();
+}
+
+function formatJoined(creationTime) {
+  if (!creationTime) return "Member since 2026";
+  try {
+    const d = new Date(creationTime);
+    if (isNaN(d.getTime())) return "Member since 2026";
+    const fmt = d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    return `Member since ${fmt}`;
+  } catch {
+    return "Member since 2026";
+  }
 }
 
 function friendlyAuthError(err) {
@@ -100,8 +139,10 @@ function getActionContinueUrl() {
 }
 
 function initPortal() {
-  const root = document.querySelector("[data-account-portal]");
-  if (!root) return;
+  const authShell = document.querySelector("[data-account-portal]");
+  const profileShell = document.querySelector("[data-profile-shell]");
+  const profileFooter = document.querySelector("[data-profile-footer]");
+  if (!authShell || !profileShell) return;
 
   const cfg = window.LAMINAR_DATA && window.LAMINAR_DATA.firebase;
   if (!cfg || !cfg.apiKey) return;
@@ -112,55 +153,91 @@ function initPortal() {
   const googleProvider = new GoogleAuthProvider();
   googleProvider.setCustomParameters({ prompt: "select_account" });
 
-  // DOM References
-  const loadingView = root.querySelector("[data-auth-loading]");
-  const authView = root.querySelector("[data-auth-view]");
-  const resetView = root.querySelector("[data-reset-view]");
-  const vaultView = root.querySelector("[data-vault-view]");
+  // Logged-Out Auth DOM
+  const loadingView = authShell.querySelector("[data-auth-loading]");
+  const authView = authShell.querySelector("[data-auth-view]");
+  const resetView = authShell.querySelector("[data-reset-view]");
 
-  const tabBtns = root.querySelectorAll("[data-auth-tab]");
-  const nameRow = root.querySelector("[data-register-only]");
-  const optinRow = root.querySelector("[data-register-optin]");
-  const forgotRow = root.querySelector("[data-forgot-link]");
-  const submitBtn = root.querySelector("[data-auth-submit]");
-  const form = root.querySelector("[data-auth-form]");
-  const nameInput = root.querySelector("#auth-name");
-  const emailInput = root.querySelector("#auth-email");
-  const passInput = root.querySelector("#auth-pass");
-  const passToggle = root.querySelector("[data-pass-toggle]");
-  const optinCheckbox = root.querySelector("#auth-dispatch-optin");
-  const googleBtn = root.querySelector("[data-oauth-google]");
-  const authAlert = root.querySelector("[data-auth-alert]");
+  const tabBtns = authShell.querySelectorAll("[data-auth-tab]");
+  const nameRow = authShell.querySelector("[data-register-only]");
+  const optinRow = authShell.querySelector("[data-register-optin]");
+  const forgotRow = authShell.querySelector("[data-forgot-link]");
+  const submitBtn = authShell.querySelector("[data-auth-submit]");
+  const form = authShell.querySelector("[data-auth-form]");
+  const nameInput = authShell.querySelector("#auth-name");
+  const emailInput = authShell.querySelector("#auth-email");
+  const passInput = authShell.querySelector("#auth-pass");
+  const passToggle = authShell.querySelector("[data-pass-toggle]");
+  const optinCheckbox = authShell.querySelector("#auth-dispatch-optin");
+  const googleBtn = authShell.querySelector("[data-oauth-google]");
+  const authAlert = authShell.querySelector("[data-auth-alert]");
 
   // Reset Password DOM
-  const resetForm = root.querySelector("[data-reset-form]");
-  const resetEmailInput = root.querySelector("#reset-email");
-  const resetSubmitBtn = root.querySelector("[data-reset-submit]");
-  const resetBackBtn = root.querySelector("[data-reset-back]");
-  const resetAlert = root.querySelector("[data-reset-alert]");
+  const resetForm = authShell.querySelector("[data-reset-form]");
+  const resetEmailInput = authShell.querySelector("#reset-email");
+  const resetSubmitBtn = authShell.querySelector("[data-reset-submit]");
+  const resetBackBtn = authShell.querySelector("[data-reset-back]");
+  const resetAlert = authShell.querySelector("[data-reset-alert]");
 
-  // Vault DOM
-  const vaultNameEl = root.querySelector("[data-vault-name]");
-  const vaultEmailEl = root.querySelector("[data-vault-email]");
-  const vaultBadgeEl = root.querySelector("[data-vault-badge]");
-  const verifyBanner = root.querySelector("[data-verify-banner]");
-  const resendVerifyBtn = root.querySelector("[data-resend-verify]");
-  const refreshVerifyBtn = root.querySelector("[data-refresh-verify]");
-  const licensesRoot = root.querySelector("[data-vault-licenses]");
-  const dispatchToggle = root.querySelector("#vault-dispatch-toggle");
-  const dispatchHint = root.querySelector("[data-vault-dispatch-hint]");
-  const signOutBtn = root.querySelector("[data-sign-out]");
+  // Full-Width Studio Profile DOM
+  const avatarEl = profileShell.querySelector("[data-profile-avatar]");
+  const vaultNameEl = profileShell.querySelector("[data-vault-name]");
+  const vaultEmailEl = profileShell.querySelector("[data-vault-email]");
+  const vaultBadgeEl = profileShell.querySelector("[data-vault-badge]");
+  const providerChipEl = profileShell.querySelector("[data-profile-provider]");
+  const joinedEl = profileShell.querySelector("[data-profile-joined]");
+  const statLicensesEl = profileShell.querySelector("[data-stat-licenses]");
+  const tabLicenseCountEl = profileShell.querySelector("[data-tab-license-count]");
+  const verifyBanner = profileShell.querySelector("[data-verify-banner]");
+  const resendVerifyBtn = profileShell.querySelector("[data-resend-verify]");
+  const refreshVerifyBtn = profileShell.querySelector("[data-refresh-verify]");
+  const licensesRoot = profileShell.querySelector("[data-vault-licenses]");
+
+  // Profile Tabs
+  const profileTabBtns = profileShell.querySelectorAll("[data-profile-tab]");
+  const profilePanels = profileShell.querySelectorAll("[data-profile-panel]");
+
+  // Settings DOM
+  const nameForm = profileShell.querySelector("[data-profile-name-form]");
+  const settingsNameInput = profileShell.querySelector("#settings-display-name");
+  const saveNameBtn = profileShell.querySelector("[data-save-name-btn]");
+  const settingsEmailEl = profileShell.querySelector("[data-settings-email]");
+  const settingsProviderEl = profileShell.querySelector("[data-settings-provider]");
+  const settingsVerifiedEl = profileShell.querySelector("[data-settings-verified]");
+  const settingsResetPassBtn = profileShell.querySelector("[data-settings-reset-pass]");
+  const dispatchToggle = profileShell.querySelector("#vault-dispatch-toggle");
+  const dispatchHint = profileShell.querySelector("[data-vault-dispatch-hint]");
+  const signOutBtns = profileShell.querySelectorAll("[data-sign-out]");
 
   let mode = "signin";
   let lastVerifySentAt = 0;
   let currentUser = null;
   let pendingRegisterMeta = null;
 
-  function showView(which) {
+  function showSurface(which) {
+    if (which === "profile") {
+      authShell.style.display = "none";
+      profileShell.style.display = "block";
+      if (profileFooter) profileFooter.style.display = "block";
+      return;
+    }
+    profileShell.style.display = "none";
+    if (profileFooter) profileFooter.style.display = "none";
+    authShell.style.display = "";
     if (loadingView) loadingView.style.display = which === "loading" ? "flex" : "none";
     if (authView) authView.style.display = which === "auth" ? "block" : "none";
     if (resetView) resetView.style.display = which === "reset" ? "block" : "none";
-    if (vaultView) vaultView.style.display = which === "vault" ? "block" : "none";
+  }
+
+  function switchProfileTab(tabId) {
+    profileTabBtns.forEach((btn) => {
+      const active = btn.dataset.profileTab === tabId;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    profilePanels.forEach((panel) => {
+      panel.classList.toggle("is-active", panel.dataset.profilePanel === tabId);
+    });
   }
 
   function setAlert(el, type, text) {
@@ -204,6 +281,22 @@ function initPortal() {
       submitBtn.textContent = label;
     }
     setAlert(authAlert, "", "");
+  }
+
+  function renderAvatar(el, name, email, photoUrl) {
+    if (!el) return;
+    const initials = getInitials(name, email);
+    el.innerHTML = "";
+    if (photoUrl && /^https:\/\//i.test(photoUrl)) {
+      const img = document.createElement("img");
+      img.src = photoUrl;
+      img.alt = name || "Profile avatar";
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => { el.textContent = initials; };
+      el.appendChild(img);
+    } else {
+      el.textContent = initials;
+    }
   }
 
   async function syncUserProfile(user, extra = {}) {
@@ -250,19 +343,23 @@ function initPortal() {
   }
 
   function renderLicenses(items) {
+    const count = items ? items.length : 0;
+    if (statLicensesEl) statLicensesEl.textContent = String(count);
+    if (tabLicenseCountEl) tabLicenseCountEl.textContent = String(count);
+
     if (!licensesRoot) return;
-    if (!items || items.length === 0) {
+    if (count === 0) {
       licensesRoot.innerHTML = `
-        <div class="vault-card vault-card--muted">
+        <div class="vault-card vault-card--muted" style="margin-bottom:0;">
           <div class="vault-section-head">
             <span class="eyebrow"><span class="eyebrow-bar"></span>PAID LICENSES</span>
             <span class="pill-status pill-status--muted">0 Active</span>
           </div>
           <p class="vault-empty-title">No paid licenses on this account yet</p>
           <p class="vault-empty-desc">
-            Your Laminar ID is active and ready. When Laminar Glaze, Restyle, or Depth launch, your offline machine keys and workstation activations will appear here automatically.
+            Your Laminar ID is ready. As soon as Laminar Glaze, Restyle, or Depth launch, your offline machine keys and workstation slots will sync here automatically.
           </p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
             <a class="btn btn--secondary btn--sm" href="suite.html">Explore Upcoming Suite</a>
           </div>
         </div>
@@ -297,7 +394,7 @@ function initPortal() {
         <div class="vault-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-              <div class="plugin-medallion" style="width:42px;height:42px;flex-shrink:0;"><img src="${escapeHtml(meta.logo)}" alt="${title}" /></div>
+              <div class="plugin-medallion" style="width:44px;height:44px;flex-shrink:0;"><img src="${escapeHtml(meta.logo)}" alt="${title}" /></div>
               <div style="min-width:0;">
                 <strong>${title}</strong>
                 <div class="mono" style="font-size:11px;color:var(--ink-3);text-transform:uppercase;">${plan} · ${maxMachines} Machines</div>
@@ -340,7 +437,7 @@ function initPortal() {
   async function loadUserLicenses(user) {
     if (!licensesRoot) return;
     licensesRoot.innerHTML = `
-      <div class="vault-card vault-card--muted">
+      <div class="vault-card vault-card--muted" style="margin-bottom:0;">
         <div class="mono" style="font-size:11.5px;color:var(--ink-3);">Checking encrypted license vault...</div>
       </div>
     `;
@@ -365,33 +462,48 @@ function initPortal() {
     renderLicenses(Array.from(found.values()));
   }
 
-  async function renderVault(user) {
+  async function renderProfile(user) {
     currentUser = user;
-    try { localStorage.setItem(SESSION_HINT_KEY, "1"); } catch {}
-    document.querySelectorAll(".account-btn").forEach((el) => el.classList.add("is-signed-in"));
-
     const extra = pendingRegisterMeta || {};
     pendingRegisterMeta = null;
 
     const email = user.email || "";
     const initialName = extra.displayName || user.displayName || (email ? email.split("@")[0] : "Laminar Artist");
+    const providerId = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || "password";
+    const isGoogle = providerId === "google.com";
+    const providerLabel = isGoogle ? "Google Account" : "Email & Password";
+    const verified = Boolean(user.emailVerified);
+
+    uiSyncNavbar({ name: initialName, email, photo: user.photoURL || "" });
+    renderAvatar(avatarEl, initialName, email, user.photoURL || "");
 
     if (vaultNameEl) vaultNameEl.textContent = initialName;
     if (vaultEmailEl) vaultEmailEl.textContent = email;
+    if (providerChipEl) providerChipEl.textContent = isGoogle ? "Google" : "Email ID";
+    if (joinedEl) joinedEl.textContent = formatJoined(user.metadata && user.metadata.creationTime);
 
-    const verified = Boolean(user.emailVerified);
     if (vaultBadgeEl) {
       vaultBadgeEl.className = verified ? "vault-badge vault-badge--verified" : "vault-badge vault-badge--pending";
       vaultBadgeEl.textContent = verified ? "Verified ID" : "Verify Email";
     }
-    if (verifyBanner) {
-      verifyBanner.hidden = verified;
-    }
+    if (verifyBanner) verifyBanner.hidden = verified;
 
-    showView("vault");
+    // Settings fields
+    if (settingsNameInput) settingsNameInput.value = initialName;
+    if (settingsEmailEl) settingsEmailEl.textContent = email;
+    if (settingsProviderEl) settingsProviderEl.textContent = providerLabel;
+    if (settingsVerifiedEl) settingsVerifiedEl.textContent = verified ? "Verified" : "Pending Email Verification";
+    if (settingsResetPassBtn) settingsResetPassBtn.style.display = isGoogle ? "none" : "inline-flex";
+
+    showSurface("profile");
 
     const profile = await syncUserProfile(user, extra);
-    if (vaultNameEl && profile.displayName) vaultNameEl.textContent = profile.displayName;
+    const resolvedName = profile.displayName || initialName;
+    if (vaultNameEl) vaultNameEl.textContent = resolvedName;
+    if (settingsNameInput) settingsNameInput.value = resolvedName;
+    renderAvatar(avatarEl, resolvedName, email, user.photoURL || "");
+    uiSyncNavbar({ name: resolvedName, email, photo: user.photoURL || "" });
+
     if (dispatchToggle) dispatchToggle.checked = Boolean(profile.dispatchOptIn);
     if (dispatchHint) {
       dispatchHint.textContent = profile.dispatchOptIn
@@ -402,12 +514,17 @@ function initPortal() {
     await loadUserLicenses(user);
   }
 
-  // Event Listeners — Tabs
+  // Event Listeners — Logged-out Auth Tabs
   tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => setMode(btn.dataset.authTab));
   });
 
-  // Password show/hide
+  // Profile Dashboard Tabs
+  profileTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => switchProfileTab(btn.dataset.profileTab));
+  });
+
+  // Password Show/Hide
   if (passToggle && passInput) {
     passToggle.addEventListener("click", () => {
       const showing = passInput.type === "text";
@@ -416,7 +533,7 @@ function initPortal() {
     });
   }
 
-  // Forgot password switcher
+  // Forgot Password Switcher
   if (forgotRow) {
     forgotRow.addEventListener("click", (e) => {
       e.preventDefault();
@@ -424,7 +541,7 @@ function initPortal() {
         resetEmailInput.value = emailInput.value.trim();
       }
       setAlert(resetAlert, "", "");
-      showView("reset");
+      showSurface("reset");
       if (resetEmailInput) resetEmailInput.focus();
     });
   }
@@ -432,7 +549,7 @@ function initPortal() {
   if (resetBackBtn) {
     resetBackBtn.addEventListener("click", () => {
       setAlert(authAlert, "", "");
-      showView("auth");
+      showSurface("auth");
     });
   }
 
@@ -458,7 +575,7 @@ function initPortal() {
     });
   }
 
-  // Main Email/Password Sign In & Register
+  // Email/Password Sign In & Create Account
   if (form) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -500,7 +617,7 @@ function initPortal() {
           uiToast("Account created — check your email to verify");
         } else {
           await signInWithEmailAndPassword(auth, email, password);
-          uiToast("Signed in to Laminar ID");
+          uiToast("Welcome back to Laminar ID");
         }
       } catch (err) {
         pendingRegisterMeta = null;
@@ -511,7 +628,7 @@ function initPortal() {
     });
   }
 
-  // Google Sign-In (Popup with clean Redirect fallback on mobile browsers)
+  // Google Sign-In
   if (googleBtn) {
     googleBtn.addEventListener("click", async () => {
       setAlert(authAlert, "", "");
@@ -542,7 +659,52 @@ function initPortal() {
     });
   }
 
-  // Email Verification Banner Buttons
+  // Settings: Save Display / Studio Name
+  if (nameForm && settingsNameInput) {
+    nameForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const nextName = settingsNameInput.value.trim().slice(0, 120);
+      if (!nextName) {
+        uiToast("Please enter a name");
+        return;
+      }
+      setBtnBusy(saveNameBtn, true, "Saving...");
+      try {
+        await updateProfile(currentUser, { displayName: nextName });
+        await setDoc(doc(db, "users", currentUser.uid), {
+          displayName: nextName,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        if (vaultNameEl) vaultNameEl.textContent = nextName;
+        renderAvatar(avatarEl, nextName, currentUser.email || "", currentUser.photoURL || "");
+        uiSyncNavbar({ name: nextName, email: currentUser.email || "", photo: currentUser.photoURL || "" });
+        uiToast("Studio name updated");
+      } catch {
+        uiToast("Could not update name — try again");
+      } finally {
+        setBtnBusy(saveNameBtn, false);
+      }
+    });
+  }
+
+  // Settings: Password Reset for Email/Password accounts
+  if (settingsResetPassBtn) {
+    settingsResetPassBtn.addEventListener("click", async () => {
+      if (!currentUser || !currentUser.email) return;
+      setBtnBusy(settingsResetPassBtn, true, "Sending...");
+      try {
+        await sendPasswordResetEmail(auth, currentUser.email, { url: getActionContinueUrl() });
+        uiToast(`Reset link sent to ${currentUser.email}`);
+      } catch (err) {
+        uiToast(friendlyAuthError(err));
+      } finally {
+        setBtnBusy(settingsResetPassBtn, false);
+      }
+    });
+  }
+
+  // Verification Banner Actions
   if (resendVerifyBtn) {
     resendVerifyBtn.addEventListener("click", async () => {
       if (!currentUser) return;
@@ -572,7 +734,7 @@ function initPortal() {
         await currentUser.reload();
         if (auth.currentUser && auth.currentUser.emailVerified) {
           uiToast("Email verified — welcome to Laminar ID");
-          await renderVault(auth.currentUser);
+          await renderProfile(auth.currentUser);
         } else {
           uiToast("Not verified yet — click the link in your email first");
         }
@@ -584,7 +746,7 @@ function initPortal() {
     });
   }
 
-  // Release Dispatch Toggle (Firestore + Kit)
+  // Release Dispatch Toggle
   if (dispatchToggle) {
     dispatchToggle.addEventListener("change", async () => {
       if (!currentUser) return;
@@ -611,41 +773,41 @@ function initPortal() {
     });
   }
 
-  // Sign Out
-  if (signOutBtn) {
-    signOutBtn.addEventListener("click", async () => {
-      setBtnBusy(signOutBtn, true, "Signing Out...");
+  // Sign Out (handles both Hero and Settings Sign Out buttons)
+  signOutBtns.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      setBtnBusy(btn, true, "Signing Out...");
       try {
         await signOut(auth);
-        try { localStorage.removeItem(SESSION_HINT_KEY); } catch {}
-        document.querySelectorAll(".account-btn").forEach((el) => el.classList.remove("is-signed-in"));
+        uiSyncNavbar(null);
         if (passInput) passInput.value = "";
+        switchProfileTab("instruments");
         uiToast("Signed out of Laminar ID");
       } catch {
         uiToast("Sign out failed — please try again");
       } finally {
-        setBtnBusy(signOutBtn, false);
+        setBtnBusy(btn, false);
       }
     });
-  }
+  });
 
-  // Check pending mobile OAuth redirect result
+  // Handle pending mobile OAuth redirect
   getRedirectResult(auth).catch((err) => {
     if (err) setAlert(authAlert, "error", friendlyAuthError(err));
   });
 
   // Live Auth State Observer
-  showView("loading");
+  showSurface("loading");
   setMode("signin");
+  switchProfileTab("instruments");
 
   onAuthStateChanged(auth, async (user) => {
     if (user) {
-      await renderVault(user);
+      await renderProfile(user);
     } else {
       currentUser = null;
-      try { localStorage.removeItem(SESSION_HINT_KEY); } catch {}
-      document.querySelectorAll(".account-btn").forEach((el) => el.classList.remove("is-signed-in"));
-      showView("auth");
+      uiSyncNavbar(null);
+      showSurface("auth");
     }
   });
 }
