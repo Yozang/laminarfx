@@ -111,8 +111,7 @@
     try {
       const res = await fetch(`${endpoint}?isAjax=1`, {
         method: "POST",
-        body: fd,
-        headers: { Accept: "application/json" }
+        body: fd
       });
 
       let data = null;
