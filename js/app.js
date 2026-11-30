@@ -99,44 +99,126 @@
     });
   }
 
-  async function subscribeToBrevo(email) {
+  const DISPOSABLE_DOMAINS = new Set([
+    "mailinator.com", "guerrillamail.com", "guerrillamail.org", "sharklasers.com",
+    "10minutemail.com", "10minutemail.net", "tempmail.com", "temp-mail.org",
+    "yopmail.com", "trashmail.com", "throwawaymail.com", "dispostable.com",
+    "getnada.com", "fakeinbox.com", "mohmal.com", "maildrop.cc", "mintemail.com"
+  ]);
+
+  let lastDispatchAt = 0;
+
+  function openKitGuardModal(guardUrl) {
+    return new Promise((resolve) => {
+      const backdrop = document.createElement("div");
+      backdrop.className = "modal-backdrop is-open";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.setAttribute("aria-label", "Quick human verification");
+      backdrop.innerHTML = `
+        <div class="modal-card guard-modal-card">
+          <button class="modal-close" type="button" data-guard-close aria-label="Close">×</button>
+          <span class="eyebrow"><span class="eyebrow-bar"></span>VERIFICATION</span>
+          <h3 class="h3" style="margin-top:8px;">Quick human check</h3>
+          <p style="font-size:13px;color:var(--ink-2);margin:6px 0 0;">Complete the quick check below so we can send your confirmation link.</p>
+          <iframe class="guard-frame" src="${guardUrl}" title="Subscription verification"></iframe>
+          <a class="guard-fallback" href="${guardUrl}" target="_blank" rel="noopener">Having trouble? Open verification in a new tab</a>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      let settled = false;
+      const cleanup = (confirmed) => {
+        if (settled) return;
+        settled = true;
+        window.removeEventListener("message", onMsg);
+        document.removeEventListener("keydown", onKey);
+        backdrop.remove();
+        resolve(confirmed);
+      };
+
+      const onMsg = (e) => {
+        if (e.data && e.data.name === "ckjs:guard:confirmed") {
+          cleanup(true);
+        }
+      };
+      const onKey = (e) => { if (e.key === "Escape") cleanup(false); };
+
+      window.addEventListener("message", onMsg);
+      document.addEventListener("keydown", onKey);
+      backdrop.querySelector("[data-guard-close]")?.addEventListener("click", () => cleanup(false));
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) cleanup(false); });
+    });
+  }
+
+  async function subscribeToNewsletter(email, options = {}) {
     const endpoint = window.LAMINAR_DATA?.newsletter?.endpoint;
-    if (!endpoint) return { ok: true };
+    if (!endpoint) return { ok: true, doubleOptIn: true };
+
+    const domain = (email.split("@")[1] || "").toLowerCase();
+    if (DISPOSABLE_DOMAINS.has(domain)) {
+      return { ok: false, message: "Please use a real personal or studio email address." };
+    }
+
+    const now = Date.now();
+    if (!options.silent && now - lastDispatchAt < 12000) {
+      return { ok: false, message: "Please wait a few seconds before submitting again." };
+    }
 
     const fd = new FormData();
-    fd.append("EMAIL", email);
-    fd.append("email_address_check", "");
-    fd.append("locale", "en");
+    fd.append("email_address", email);
+    fd.append("host", window.location.href);
+    fd.append("referrer", document.referrer || "");
+    fd.append("search", window.location.search || "");
 
     try {
-      const res = await fetch(`${endpoint}?isAjax=1`, {
+      const res = await fetch(endpoint, {
         method: "POST",
-        body: fd
+        body: fd,
+        headers: { Accept: "application/json", "X-CKJS-Version": "6" }
       });
 
       let data = null;
       try { data = await res.json(); } catch {}
 
-      if (res.ok && (!data || data.success !== false)) {
-        return { ok: true, message: data?.message || "" };
+      if (!res.ok) {
+        const msg = data?.errors?.messages?.[0] || "Could not process subscription. Please try again.";
+        return { ok: false, message: msg };
       }
 
-      const errMsg = data?.errors?.EMAIL || data?.message || "Could not save subscription. Please check your email and try again.";
+      if (data && data.status === "quarantined" && data.url) {
+        if (options.silent) return { ok: false, message: "Verification required." };
+        const passed = await openKitGuardModal(data.url);
+        if (passed) {
+          lastDispatchAt = Date.now();
+          return { ok: true, doubleOptIn: true };
+        }
+        return { ok: false, message: "Verification was closed before completion — try again anytime." };
+      }
+
+      if (data && data.status === "success") {
+        lastDispatchAt = Date.now();
+        return { ok: true, doubleOptIn: true };
+      }
+
+      const errMsg = data?.errors?.messages?.[0] || "Please check your email address and try again.";
       return { ok: false, message: errMsg };
     } catch {
-      // Fallback for strict browsers/extensions blocking CORS preflight responses
-      try {
-        const fallbackFd = new FormData();
-        fallbackFd.append("EMAIL", email);
-        fallbackFd.append("email_address_check", "");
-        fallbackFd.append("locale", "en");
-        fallbackFd.append("html_type", "simple");
-        await fetch(endpoint, { method: "POST", body: fallbackFd, mode: "no-cors" });
-        return { ok: true };
-      } catch {
-        return { ok: false, message: "Network error — please try again in a moment." };
-      }
+      return { ok: false, message: "Connection interrupted — please try again in a moment." };
     }
+  }
+
+  function initSubscribedBanner() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("subscribed") === "1") {
+        showToast("Subscription confirmed — welcome to Laminar Labs");
+        params.delete("subscribed");
+        const clean = params.toString();
+        const nextUrl = window.location.pathname + (clean ? `?${clean}` : "") + window.location.hash;
+        if (history.replaceState) history.replaceState(null, "", nextUrl);
+      }
+    } catch {}
   }
 
   function initDispatchForms() {
@@ -159,21 +241,21 @@
         if (btn) {
           btn.dataset.origLabel = origLabel;
           btn.disabled = true;
-          btn.textContent = "Subscribing...";
+          btn.textContent = "Sending...";
         }
         if (note) note.textContent = "Connecting to Laminar Release Dispatch...";
 
-        const result = await subscribeToBrevo(email);
+        const result = await subscribeToNewsletter(email);
 
         if (result.ok) {
           localStorage.setItem(DISPATCH_KEY, email);
           if (btn) {
             btn.disabled = false;
-            btn.textContent = "Subscribed";
+            btn.textContent = "Check Inbox";
           }
           if (input) input.value = "";
-          if (note) note.textContent = `Confirmed — promos & release updates will be sent to ${email}. Unsubscribe anytime.`;
-          showToast("Subscribed to Laminar Release Dispatch");
+          if (note) note.textContent = `Almost done — open ${email} and click Confirm to activate updates.`;
+          showToast("Confirmation link sent — check your inbox");
         } else {
           if (btn) {
             btn.disabled = false;
@@ -572,7 +654,7 @@
         const regOpt = form.querySelector("#auth-dispatch-optin");
         if (mode === "register" && regOpt && regOpt.checked) {
           localStorage.setItem(DISPATCH_KEY, email);
-          subscribeToBrevo(email);
+          subscribeToNewsletter(email, { silent: true });
         }
         showToast("Signed in to Laminar ID");
         renderState();
@@ -594,7 +676,7 @@
           const email = localStorage.getItem(AUTH_KEY) || "";
           if (email) {
             localStorage.setItem(DISPATCH_KEY, email);
-            subscribeToBrevo(email);
+            subscribeToNewsletter(email);
           }
           showToast("Release Dispatch enabled");
         } else {
@@ -710,6 +792,7 @@
     initCopyButtons();
     initFaq();
     initDispatchForms();
+    initSubscribedBanner();
     initDispatchSpotlight();
     initSuiteFilters();
     initFxConsole();
