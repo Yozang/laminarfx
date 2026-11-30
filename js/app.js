@@ -99,23 +99,90 @@
     });
   }
 
+  async function subscribeToBrevo(email) {
+    const endpoint = window.LAMINAR_DATA?.newsletter?.endpoint;
+    if (!endpoint) return { ok: true };
+
+    const fd = new FormData();
+    fd.append("EMAIL", email);
+    fd.append("email_address_check", "");
+    fd.append("locale", "en");
+
+    try {
+      const res = await fetch(`${endpoint}?isAjax=1`, {
+        method: "POST",
+        body: fd,
+        headers: { Accept: "application/json" }
+      });
+
+      let data = null;
+      try { data = await res.json(); } catch {}
+
+      if (res.ok && (!data || data.success !== false)) {
+        return { ok: true, message: data?.message || "" };
+      }
+
+      const errMsg = data?.errors?.EMAIL || data?.message || "Could not save subscription. Please check your email and try again.";
+      return { ok: false, message: errMsg };
+    } catch {
+      // Fallback for strict browsers/extensions blocking CORS preflight responses
+      try {
+        const fallbackFd = new FormData();
+        fallbackFd.append("EMAIL", email);
+        fallbackFd.append("email_address_check", "");
+        fallbackFd.append("locale", "en");
+        fallbackFd.append("html_type", "simple");
+        await fetch(endpoint, { method: "POST", body: fallbackFd, mode: "no-cors" });
+        return { ok: true };
+      } catch {
+        return { ok: false, message: "Network error — please try again in a moment." };
+      }
+    }
+  }
+
   function initDispatchForms() {
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     document.querySelectorAll("[data-dispatch-form]").forEach((form) => {
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const input = form.querySelector("input[type='email']");
         const btn = form.querySelector("button[type='submit']");
         const note = form.parentElement.querySelector("[data-dispatch-status]");
         const email = input ? input.value.trim() : "";
-        if (!email || !email.includes("@")) {
+
+        if (!email || !emailRe.test(email)) {
           showToast("Please enter a valid email address.");
+          if (input) input.focus();
           return;
         }
-        localStorage.setItem(DISPATCH_KEY, email);
-        if (btn) btn.textContent = "Subscribed";
-        if (input) input.value = "";
-        if (note) note.textContent = `Confirmed — release notes will be sent to ${email}. Unsubscribe anytime.`;
-        showToast("Subscribed to Laminar Release Dispatch");
+
+        const origLabel = btn ? (btn.dataset.origLabel || btn.textContent) : "Subscribe";
+        if (btn) {
+          btn.dataset.origLabel = origLabel;
+          btn.disabled = true;
+          btn.textContent = "Subscribing...";
+        }
+        if (note) note.textContent = "Connecting to Laminar Release Dispatch...";
+
+        const result = await subscribeToBrevo(email);
+
+        if (result.ok) {
+          localStorage.setItem(DISPATCH_KEY, email);
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "Subscribed";
+          }
+          if (input) input.value = "";
+          if (note) note.textContent = `Confirmed — promos & release updates will be sent to ${email}. Unsubscribe anytime.`;
+          showToast("Subscribed to Laminar Release Dispatch");
+        } else {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = origLabel;
+          }
+          if (note) note.textContent = result.message;
+          showToast(result.message);
+        }
       });
     });
   }
@@ -504,7 +571,10 @@
         const email = form.querySelector("#auth-email")?.value.trim() || "editor@studio.io";
         localStorage.setItem(AUTH_KEY, email);
         const regOpt = form.querySelector("#auth-dispatch-optin");
-        if (mode === "register" && regOpt && regOpt.checked) localStorage.setItem(DISPATCH_KEY, email);
+        if (mode === "register" && regOpt && regOpt.checked) {
+          localStorage.setItem(DISPATCH_KEY, email);
+          subscribeToBrevo(email);
+        }
         showToast("Signed in to Laminar ID");
         renderState();
       });
@@ -522,7 +592,11 @@
     if (dispatchToggle) {
       dispatchToggle.addEventListener("change", () => {
         if (dispatchToggle.checked) {
-          localStorage.setItem(DISPATCH_KEY, localStorage.getItem(AUTH_KEY) || "member@laminar.id");
+          const email = localStorage.getItem(AUTH_KEY) || "";
+          if (email) {
+            localStorage.setItem(DISPATCH_KEY, email);
+            subscribeToBrevo(email);
+          }
           showToast("Release Dispatch enabled");
         } else {
           localStorage.removeItem(DISPATCH_KEY);

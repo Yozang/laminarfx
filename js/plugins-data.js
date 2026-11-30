@@ -11,6 +11,11 @@ window.LAMINAR_DATA = {
     year: 2026
   },
 
+  newsletter: {
+    provider: "brevo",
+    endpoint: "https://22d38c56.sibforms.com/serve/MUIFAEdL8mRXWii9gaaw2gtea6mpPHjaUl8zOiOMLM2dQxmJ-uPKMQ35dQpYPSdoxZ5TJmx6-l6u-KrQ9faHF2QpY1fKomD3M-4aADWsV5l9PrH6pl8cNNHCQ4spALZ0hwlqG5ELQGkUoO4J13HOTwTBcw40sRbg3ih5wMKmEVHDzWBchv34IjCg1X7ZKkXwu5KpRNTZpXR3vPzJFQ=="
+  },
+
   downloads: {
     speed: {
       version: "v4.4",
