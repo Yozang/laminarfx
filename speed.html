@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=445" />
+  <link rel="stylesheet" href="css/main.css?v=446" />
   <style>
     :root {
       --accent: var(--c-speed);
@@ -260,7 +260,7 @@
           <div class="section-header__copy">
             <span class="eyebrow"><span class="eyebrow-bar"></span>03 / FREE DOWNLOAD</span>
             <h2 class="h2">Free flagship release. <em>Zero</em> paywalls.</h2>
-            <p class="lead">Laminar Speed v4.4 is completely free for personal and commercial timelines — no license keys, no watermarks, and no account required.</p>
+            <p class="lead">Laminar Speed v4.4 is completely free for personal and commercial timelines — sign in with a free Laminar ID to download, with zero license keys or watermarks.</p>
           </div>
         </div>
 
@@ -288,19 +288,15 @@
               <li>100% offline execution — zero watermarks, zero subscriptions</li>
             </ul>
 
-            <a class="btn btn--accent btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download style="margin-top:auto;">Download Laminar Speed v4.4 (12.86 MB)</a>
+            <a class="btn btn--accent btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download data-gated-download="speed" style="margin-top:auto;">Download Laminar Speed v4.4 (12.86 MB)</a>
+            <p class="download-auth-hint" data-download-auth-hint>Free with Laminar ID · 1-click Google sign-in</p>
 
             <details class="verify-drawer">
               <summary class="verify-drawer__toggle">
-                <span>File verification (SHA-256) &amp; install note</span>
+                <span>Windows SmartScreen install note</span>
                 <span class="verify-drawer__plus" aria-hidden="true">+</span>
               </summary>
               <div class="verify-drawer__body">
-                <div class="checksum-inline" aria-label="Installer SHA-256 checksum">
-                  <span class="checksum-inline__label">SHA-256</span>
-                  <code class="checksum-inline__hash" title="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0</code>
-                  <button class="checksum-inline__copy" type="button" data-copy-text="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">Copy</button>
-                </div>
                 <p class="verify-drawer__note">
                   <strong>Windows SmartScreen:</strong> if Windows prompts on a newly released independent installer, choose <strong>More info</strong> / <strong>Run anyway</strong>.
                 </p>
@@ -440,8 +436,8 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=445"></script>
+  <script src="js/plugins-data.js?v=446"></script>
   <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=445"></script>
+  <script src="js/app.js?v=446"></script>
 </body>
 </html>

@@ -61,11 +61,15 @@ function uiSyncNavbar(profile) {
       localStorage.setItem(PROFILE_UI_KEY, JSON.stringify({
         name: profile.name || "",
         email: profile.email || "",
-        photo: profile.photo || ""
+        photo: profile.photo || "",
+        provider: profile.provider || "",
+        joined: profile.joined || ""
       }));
+      document.documentElement.classList.add("has-laminar-session");
     } else {
       localStorage.removeItem(SESSION_HINT_KEY);
       localStorage.removeItem(PROFILE_UI_KEY);
+      document.documentElement.classList.remove("has-laminar-session");
     }
   } catch {}
   if (window.LAMINAR_UI && typeof window.LAMINAR_UI.applyNavbarProfileChip === "function") {
@@ -138,6 +142,30 @@ function getActionContinueUrl() {
   return "https://laminarfx.com/account.html";
 }
 
+function triggerPendingDownload() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("download") !== "speed") return;
+
+    params.delete("download");
+    const clean = params.toString();
+    const nextUrl = window.location.pathname + (clean ? `?${clean}` : "") + window.location.hash;
+    if (history.replaceState) history.replaceState(null, "", nextUrl);
+
+    const url = (window.LAMINAR_DATA && window.LAMINAR_DATA.downloads && window.LAMINAR_DATA.downloads.speed && window.LAMINAR_DATA.downloads.speed.url)
+      || "https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe";
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.setAttribute("download", "");
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    uiToast("Laminar Speed v4.4 download started");
+  } catch {}
+}
+
 function initPortal() {
   const authShell = document.querySelector("[data-account-portal]");
   const profileShell = document.querySelector("[data-profile-shell]");
@@ -154,9 +182,9 @@ function initPortal() {
   googleProvider.setCustomParameters({ prompt: "select_account" });
 
   // Logged-Out Auth DOM
-  const loadingView = authShell.querySelector("[data-auth-loading]");
   const authView = authShell.querySelector("[data-auth-view]");
   const resetView = authShell.querySelector("[data-reset-view]");
+  const downloadGateBanner = authShell.querySelector("[data-download-gate-banner]");
 
   const tabBtns = authShell.querySelectorAll("[data-auth-tab]");
   const nameRow = authShell.querySelector("[data-register-only]");
@@ -216,15 +244,16 @@ function initPortal() {
 
   function showSurface(which) {
     if (which === "profile") {
+      document.documentElement.classList.add("has-laminar-session");
       authShell.style.display = "none";
       profileShell.style.display = "block";
       if (profileFooter) profileFooter.style.display = "block";
       return;
     }
+    document.documentElement.classList.remove("has-laminar-session");
     profileShell.style.display = "none";
     if (profileFooter) profileFooter.style.display = "none";
     authShell.style.display = "";
-    if (loadingView) loadingView.style.display = which === "loading" ? "flex" : "none";
     if (authView) authView.style.display = which === "auth" ? "block" : "none";
     if (resetView) resetView.style.display = which === "reset" ? "block" : "none";
   }
@@ -471,16 +500,18 @@ function initPortal() {
     const initialName = extra.displayName || user.displayName || (email ? email.split("@")[0] : "Laminar Artist");
     const providerId = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || "password";
     const isGoogle = providerId === "google.com";
+    const providerShort = isGoogle ? "Google" : "Email ID";
     const providerLabel = isGoogle ? "Google Account" : "Email & Password";
+    const joinedText = formatJoined(user.metadata && user.metadata.creationTime);
     const verified = Boolean(user.emailVerified);
 
-    uiSyncNavbar({ name: initialName, email, photo: user.photoURL || "" });
+    uiSyncNavbar({ name: initialName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText });
     renderAvatar(avatarEl, initialName, email, user.photoURL || "");
 
     if (vaultNameEl) vaultNameEl.textContent = initialName;
     if (vaultEmailEl) vaultEmailEl.textContent = email;
-    if (providerChipEl) providerChipEl.textContent = isGoogle ? "Google" : "Email ID";
-    if (joinedEl) joinedEl.textContent = formatJoined(user.metadata && user.metadata.creationTime);
+    if (providerChipEl) providerChipEl.textContent = providerShort;
+    if (joinedEl) joinedEl.textContent = joinedText;
 
     if (vaultBadgeEl) {
       vaultBadgeEl.className = verified ? "vault-badge vault-badge--verified" : "vault-badge vault-badge--pending";
@@ -497,12 +528,15 @@ function initPortal() {
 
     showSurface("profile");
 
+    // Auto-start Laminar Speed download if user came from Download gate
+    triggerPendingDownload();
+
     const profile = await syncUserProfile(user, extra);
     const resolvedName = profile.displayName || initialName;
     if (vaultNameEl) vaultNameEl.textContent = resolvedName;
     if (settingsNameInput) settingsNameInput.value = resolvedName;
     renderAvatar(avatarEl, resolvedName, email, user.photoURL || "");
-    uiSyncNavbar({ name: resolvedName, email, photo: user.photoURL || "" });
+    uiSyncNavbar({ name: resolvedName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText });
 
     if (dispatchToggle) dispatchToggle.checked = Boolean(profile.dispatchOptIn);
     if (dispatchHint) {
@@ -678,7 +712,9 @@ function initPortal() {
         }, { merge: true });
         if (vaultNameEl) vaultNameEl.textContent = nextName;
         renderAvatar(avatarEl, nextName, currentUser.email || "", currentUser.photoURL || "");
-        uiSyncNavbar({ name: nextName, email: currentUser.email || "", photo: currentUser.photoURL || "" });
+        const providerShort = providerChipEl ? providerChipEl.textContent : "";
+        const joinedText = joinedEl ? joinedEl.textContent : "";
+        uiSyncNavbar({ name: nextName, email: currentUser.email || "", photo: currentUser.photoURL || "", provider: providerShort, joined: joinedText });
         uiToast("Studio name updated");
       } catch {
         uiToast("Could not update name — try again");
@@ -773,7 +809,7 @@ function initPortal() {
     });
   }
 
-  // Sign Out (handles both Hero and Settings Sign Out buttons)
+  // Sign Out
   signOutBtns.forEach((btn) => {
     btn.addEventListener("click", async () => {
       setBtnBusy(btn, true, "Signing Out...");
@@ -796,10 +832,17 @@ function initPortal() {
     if (err) setAlert(authAlert, "error", friendlyAuthError(err));
   });
 
-  // Live Auth State Observer
-  showSurface("loading");
+  // Initialize tabs cleanly without flashing a spinner
   setMode("signin");
   switchProfileTab("instruments");
+
+  // Show download gate banner if redirected while logged out
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (downloadGateBanner && params.get("download") === "speed") {
+      downloadGateBanner.hidden = false;
+    }
+  } catch {}
 
   onAuthStateChanged(auth, async (user) => {
     if (user) {

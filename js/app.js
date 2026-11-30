@@ -537,7 +537,11 @@
           window.location.href = "suite.html";
         } else if (action === "download") {
           close();
-          window.location.href = downloadUrl;
+          if (localStorage.getItem(SESSION_HINT_KEY) === "1") {
+            window.location.href = downloadUrl;
+          } else {
+            window.location.href = "account.html?download=speed";
+          }
         } else if (action === "support") {
           close();
           window.location.href = "support.html";
@@ -664,6 +668,25 @@
     }
   }
 
+  function initGatedDownloads() {
+    const isSignedIn = () => localStorage.getItem(SESSION_HINT_KEY) === "1";
+
+    document.querySelectorAll("[data-download-auth-hint]").forEach((el) => {
+      el.textContent = isSignedIn()
+        ? "Signed in to Laminar ID · Direct download ready"
+        : "Free with Laminar ID · 1-click Google sign-in";
+    });
+
+    document.querySelectorAll("[data-gated-download]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (isSignedIn()) return;
+        e.preventDefault();
+        const product = link.dataset.gatedDownload || "speed";
+        window.location.href = `account.html?download=${encodeURIComponent(product)}`;
+      });
+    });
+  }
+
   window.LAMINAR_UI = { showToast, subscribeToNewsletter, applyNavbarProfileChip };
 
   /* Smooth Scroll to Top When Clicking the Active Tab (No Reload); Brand Logo Reloads Home */
@@ -767,6 +790,7 @@
     initFxConsole();
     initOrderModal();
     initAccountSessionHint();
+    initGatedDownloads();
     initReveal();
     if (window.initLaminarMonitors) window.initLaminarMonitors();
   });

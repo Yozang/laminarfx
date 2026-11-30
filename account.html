@@ -9,9 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <script>
+    if (localStorage.getItem("laminar-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    if (localStorage.getItem("laminar-session-active") === "1") document.documentElement.classList.add("has-laminar-session");
+  </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=445" />
+  <link rel="stylesheet" href="css/main.css?v=446" />
 </head>
 <body>
   <header class="site-header">
@@ -74,14 +77,19 @@
     </aside>
 
     <section class="auth-panel">
-      <!-- Initial Session Check -->
-      <div class="auth-box auth-loading" data-auth-loading>
-        <span class="auth-spinner" aria-hidden="true"></span>
-        <span>Checking Laminar ID session...</span>
-      </div>
+      <!-- Sign In / Register Form (Visible at 0ms when logged out) -->
+      <div class="auth-box" data-auth-view>
+        <!-- Conditional Banner when redirected from Download button -->
+        <div class="download-gate-banner" data-download-gate-banner hidden>
+          <div class="download-gate-banner__icon">
+            <img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed" />
+          </div>
+          <div>
+            <p class="download-gate-banner__title">Sign in to download Laminar Speed v4.4 (Free)</p>
+            <p class="download-gate-banner__desc">Continue with Google in 1 click or create a free Laminar ID — your installer starts automatically.</p>
+          </div>
+        </div>
 
-      <!-- Sign In / Register Form -->
-      <div class="auth-box" data-auth-view style="display:none;">
         <div class="auth-tabs" role="tablist">
           <button class="auth-tab is-active" type="button" data-auth-tab="signin">Sign In</button>
           <button class="auth-tab" type="button" data-auth-tab="register">Create Account</button>
@@ -134,7 +142,7 @@
         </div>
 
         <p class="auth-foot-note">
-          Secured with encrypted credentials · Free Laminar Speed v4.4 requires no account to download.
+          Secured with encrypted credentials · Free Laminar ID unlocks Laminar Speed v4.4 and future studio licenses.
         </p>
       </div>
 
@@ -264,11 +272,7 @@
           </div>
 
           <div class="profile-featured__actions">
-            <div class="checksum-inline" style="margin:0;">
-              <span class="checksum-inline__label">SHA-256</span>
-              <code class="checksum-inline__hash" title="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0</code>
-              <button class="checksum-inline__copy" type="button" data-copy-text="22888E4B055EA252D7FC857A98D29CE66B55CBF7BE49AFAE2D3F40EADCAED0A0">Copy</button>
-            </div>
+            <span class="mono" style="font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);">Windows 10 / 11 (64-bit) · 12.86 MB</span>
             <a class="btn btn--primary btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download>Download Laminar Speed v4.4 (.exe)</a>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
               <a class="btn btn--secondary btn--sm" href="support.html#install">Install Guide</a>
@@ -350,10 +354,10 @@
         </div>
       </section>
 
-      <!-- TAB 3: ACCOUNT SETTINGS -->
+      <!-- TAB 3: ACCOUNT SETTINGS (Balanced 2-Column Stack + Full-Width Support Strip) -->
       <section class="profile-panel" data-profile-panel="settings">
-        <div class="profile-settings-grid">
-          <!-- Studio Identity -->
+        <div class="profile-settings-top">
+          <!-- Left: Studio Identity -->
           <div class="settings-card">
             <span class="eyebrow"><span class="eyebrow-bar"></span>IDENTITY</span>
             <h3 class="settings-card__title" style="margin-top:10px;">Studio or Artist Name</h3>
@@ -364,7 +368,7 @@
               <button class="btn btn--primary btn--sm" type="submit" data-save-name-btn>Save Name</button>
             </form>
 
-            <div style="margin-top:18px;">
+            <div style="margin-top:20px;">
               <div class="settings-row">
                 <span class="settings-row__k">Email</span>
                 <span class="settings-row__v" data-settings-email>editor@studio.com</span>
@@ -380,47 +384,51 @@
             </div>
           </div>
 
-          <!-- Release Dispatch & Notifications -->
-          <div class="settings-card">
-            <span class="eyebrow"><span class="eyebrow-bar"></span>COMMUNICATIONS</span>
-            <h3 class="settings-card__title" style="margin-top:10px;">Release Dispatch Emails</h3>
-            <p class="settings-card__desc" data-vault-dispatch-hint>Notify me when Glaze, Restyle, Depth, or major updates launch.</p>
-
-            <div class="settings-row">
+          <!-- Right: Communications + Security (Zero empty gap, matched height!) -->
+          <div class="profile-settings-stack">
+            <div class="settings-card">
               <div>
-                <div style="font-size:13.5px;font-weight:600;color:var(--ink-1);">Product Launches &amp; Updates</div>
-                <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">Low-frequency engineering dispatches. Zero spam.</div>
+                <span class="eyebrow"><span class="eyebrow-bar"></span>COMMUNICATIONS</span>
+                <h3 class="settings-card__title" style="margin-top:10px;">Release Dispatch Emails</h3>
+                <p class="settings-card__desc" style="margin-bottom:14px;" data-vault-dispatch-hint>Notify me when Glaze, Restyle, Depth, or major updates launch.</p>
               </div>
-              <label class="switch-toggle" aria-label="Toggle Release Dispatch Emails">
-                <input id="vault-dispatch-toggle" type="checkbox" />
-                <span class="switch-toggle__track"></span>
-              </label>
+              <div class="settings-row" style="border-top:1px solid var(--line);padding:12px 0 0;">
+                <div>
+                  <div style="font-size:13.5px;font-weight:600;color:var(--ink-1);">Product Launches &amp; Updates</div>
+                  <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">Low-frequency engineering dispatches. Zero spam.</div>
+                </div>
+                <label class="switch-toggle" aria-label="Toggle Release Dispatch Emails">
+                  <input id="vault-dispatch-toggle" type="checkbox" />
+                  <span class="switch-toggle__track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div>
+                <span class="eyebrow"><span class="eyebrow-bar"></span>SECURITY</span>
+                <h3 class="settings-card__title" style="margin-top:10px;">Session &amp; Password</h3>
+                <p class="settings-card__desc" style="margin-bottom:14px;">Protected by encrypted Google Firebase Authentication and strict server-side rules.</p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn--secondary btn--sm" type="button" data-settings-reset-pass style="display:none;">Send Password Reset Email</button>
+                <button class="btn btn--secondary btn--sm" type="button" data-sign-out>Sign Out of This Device</button>
+              </div>
             </div>
           </div>
+        </div>
 
-          <!-- Security -->
-          <div class="settings-card">
-            <span class="eyebrow"><span class="eyebrow-bar"></span>SECURITY</span>
-            <h3 class="settings-card__title" style="margin-top:10px;">Session &amp; Password</h3>
-            <p class="settings-card__desc">Protected by encrypted Google Firebase Authentication and strict server-side rules.</p>
-
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn--secondary btn--sm" type="button" data-settings-reset-pass style="display:none;">Send Password Reset Email</button>
-              <button class="btn btn--secondary btn--sm" type="button" data-sign-out>Sign Out of This Device</button>
-            </div>
-          </div>
-
-          <!-- Direct Studio Support -->
-          <div class="settings-card">
+        <!-- Bottom Full-Width Studio Support Strip -->
+        <div class="settings-support-bar">
+          <div>
             <span class="eyebrow"><span class="eyebrow-bar"></span>STUDIO SUPPORT</span>
-            <h3 class="settings-card__title" style="margin-top:10px;">Need help with a build?</h3>
-            <p class="settings-card__desc">Reach the Laminar Labs team directly for install help, bug reports, or studio licensing.</p>
-
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn btn--secondary btn--sm" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
-              <button class="btn btn--secondary btn--sm" type="button" data-copy-text="support@laminarfx.com">Copy Email</button>
-              <a class="btn btn--secondary btn--sm" href="https://discord.gg/E2Uf5mysYD" target="_blank" rel="noopener">Join Discord</a>
-            </div>
+            <h3 class="settings-card__title" style="margin-top:8px;">Need help with a build?</h3>
+            <p class="settings-card__desc" style="margin:0;">Reach the Laminar Labs team directly for install help, bug reports, or studio licensing.</p>
+          </div>
+          <div class="settings-support-bar__actions">
+            <a class="btn btn--secondary btn--sm" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
+            <button class="btn btn--secondary btn--sm" type="button" data-copy-text="support@laminarfx.com">Copy Email</button>
+            <a class="btn btn--secondary btn--sm" href="https://discord.gg/E2Uf5mysYD" target="_blank" rel="noopener">Join Discord</a>
           </div>
         </div>
       </section>
@@ -439,8 +447,51 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=445"></script>
-  <script src="js/app.js?v=445"></script>
-  <script type="module" src="js/account-firebase.js?v=445"></script>
+  <!-- Synchronous 0ms Pre-Hydration from Cached Profile Display Data (Zero Placeholder Flash) -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("download") === "speed") {
+          var b = document.querySelector("[data-download-gate-banner]");
+          if (b) b.hidden = false;
+        }
+        if (localStorage.getItem("laminar-session-active") !== "1") return;
+        var raw = localStorage.getItem("laminar-profile-ui");
+        if (!raw) return;
+        var p = JSON.parse(raw);
+        if (!p || (!p.name && !p.email)) return;
+        var name = p.name || (p.email ? p.email.split("@")[0] : "Laminar Artist");
+        var initials = name.trim().split(/\s+/).filter(Boolean);
+        initials = initials.length >= 2 ? (initials[0][0] + initials[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+        var setText = function (sel, val) { var el = document.querySelector(sel); if (el && val) el.textContent = val; };
+        setText("[data-vault-name]", name);
+        setText("[data-vault-email]", p.email);
+        setText("[data-settings-email]", p.email);
+        if (p.provider) setText("[data-profile-provider]", p.provider);
+        if (p.joined) setText("[data-profile-joined]", p.joined);
+        var inp = document.getElementById("settings-display-name");
+        if (inp) inp.value = name;
+        var av = document.querySelector("[data-profile-avatar]");
+        if (av) {
+          if (p.photo && /^https:\/\//i.test(p.photo)) {
+            av.innerHTML = "";
+            var img = document.createElement("img");
+            img.src = p.photo;
+            img.alt = name;
+            img.referrerPolicy = "no-referrer";
+            img.onerror = function () { av.textContent = initials; };
+            av.appendChild(img);
+          } else {
+            av.textContent = initials;
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/plugins-data.js?v=446"></script>
+  <script src="js/app.js?v=446"></script>
+  <script type="module" src="js/account-firebase.js?v=446"></script>
 </body>
 </html>
