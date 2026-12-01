@@ -9,8 +9,25 @@
     (function(){
       var p = location.pathname || "/";
       var target = null;
-      if (p.indexOf("/&") === 0) {
-        target = "/";
+      var validPages = {
+        "/": "/",
+        "/index.html": "/",
+        "/speed.html": "/speed.html",
+        "/suite.html": "/suite.html",
+        "/glaze.html": "/glaze.html",
+        "/restyle.html": "/restyle.html",
+        "/depth.html": "/depth.html",
+        "/support.html": "/support.html",
+        "/account.html": "/account.html",
+        "/twixtor-alternative.html": "/twixtor-alternative.html",
+        "/smooth-slow-motion-after-effects.html": "/smooth-slow-motion-after-effects.html",
+        "/free-after-effects-plugins.html": "/free-after-effects-plugins.html",
+        "/ru/laminar-speed-after-effects.html": "/ru/laminar-speed-after-effects.html"
+      };
+      var ampIdx = p.indexOf("&");
+      if (ampIdx !== -1) {
+        var base = p.slice(0, ampIdx).toLowerCase() || "/";
+        target = validPages[base] || "/";
       } else {
         var clean = p.toLowerCase().replace(/\/+$/, "");
         var map = {
