@@ -97,8 +97,8 @@
                 <img src="assets/logos/laminar-glaze.jpg" alt="Laminar Glaze crimson emblem" />
               </div>
               <div>
-                <span class="pill-status">Coming Soon</span>
-                <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:6px;">SIGNAL CRIMSON · COLOR FINISHING STUDIO</div>
+                <span class="pill-status">v1.0 · $29 Early Bird</span>
+                <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:6px;">SIGNAL CRIMSON · COLOR FINISHING STUDIO · REGULAR $49 USD</div>
               </div>
             </div>
 
@@ -107,11 +107,12 @@
             </h1>
 
             <p class="lead">
-              Sculpt perceptual density, organic highlight roll-off, subtractive saturation, and physically modeled optical halation in a single lightweight native plugin — zero launcher bloat, zero subscriptions.
+              Sculpt perceptual density, organic highlight roll-off, subtractive saturation, and physically modeled optical halation in a single lightweight native After Effects plugin — perpetual 2-PC license ($29 USD Early Bird / $49 regular), zero subscriptions, and a free watermarked trial.
             </p>
 
             <div class="hero-actions">
-              <a class="btn btn--accent" href="#release-notify">Notify Me at Launch</a>
+              <button class="btn btn--accent" type="button" data-buy-glaze>Buy License — $29 USD</button>
+              <a class="btn btn--secondary" href="pricing.html">Pricing &amp; Licensing</a>
               <a class="btn btn--secondary" href="#workflow-reel">Workflow Demo Slots</a>
             </div>
 
@@ -220,6 +221,39 @@
       </div>
     </section>
   </main>
+
+  <!-- Paddle-Ready Checkout Modal -->
+  <div class="modal-backdrop" id="glaze-checkout-modal" role="dialog" aria-modal="true" aria-label="Laminar Glaze Checkout">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <span class="eyebrow"><span class="eyebrow-bar" style="background:var(--c-glaze);"></span>PADDLE SECURE CHECKOUT</span>
+      <h3 class="h3" style="margin-top:10px;">Laminar Glaze v1.0</h3>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:6px 0 0;">Perpetual v1.x license · 2 Windows PCs · 12 months of v1.x updates · Instant key delivery.</p>
+
+      <div class="checkout-summary">
+        <div>
+          <strong style="font-size:14px;color:var(--ink-1);">Early Bird Launch License</strong>
+          <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:2px;">ONE-TIME · 14-DAY REFUND VIA PADDLE</div>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:22px;font-weight:700;color:var(--ink-1);">$29</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-3);margin-left:4px;text-decoration:line-through;">$49</span>
+        </div>
+      </div>
+
+      <form data-glaze-checkout-form>
+        <div class="field-group">
+          <label class="field-label" for="glaze-buyer-email">Delivery Email (License Key &amp; Laminar ID)</label>
+          <input class="field-input" id="glaze-buyer-email" type="email" placeholder="you@studio.com" required />
+        </div>
+        <button class="btn btn--accent btn--full" type="submit" data-glaze-checkout-submit>Continue to Paddle Checkout — $29 USD</button>
+      </form>
+
+      <div class="checkout-meta" data-glaze-checkout-note>
+        Payments are processed securely by <strong>Paddle.com</strong> (Merchant of Record). Applicable local VAT/sales tax is calculated at checkout. By purchasing, you agree to our <a href="terms.html">Terms of Service</a>, <a href="privacy.html">Privacy Policy</a>, and <a href="refund.html">14-Day Refund Policy</a>.
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">

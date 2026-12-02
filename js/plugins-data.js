@@ -34,7 +34,7 @@ window.LAMINAR_DATA = {
     enabled: false,
     environment: "production",
     clientToken: "",
-    glazePriceId: ""
+    glazePriceId: "pri_01m8vdt0rgqfbx1eq4084497fb"
   },
 
   firebase: {
