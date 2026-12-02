@@ -350,7 +350,7 @@
         keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic" : ""} ${p.id === "restyle" ? "style lora ai neural" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
       })),
       { name: "All Plugins Catalog", meta: "Suite", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/suite.html", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
-      { name: "Pricing & Licensing", meta: "$29 · Free", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing.html", group: "Studio", keywords: "pricing buy purchase glaze license paddle refund terms" },
+      { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing.html", group: "Studio", keywords: "pricing buy purchase glaze license paddle refund terms" },
       { name: "Free Twixtor Alternative", meta: "Compare", logo: "/assets/logos/laminar-speed.jpg", href: "/twixtor-alternative.html", group: "Studio", keywords: "twixtor speedx alternative comparison benchmark free" },
       { name: "AE Slow-Mo Tutorial", meta: "Guide", logo: "/assets/logos/laminar-speed.jpg", href: "/smooth-slow-motion-after-effects.html", group: "Studio", keywords: "tutorial smooth slow motion 60fps velocity rsmb warping" },
       { name: "Support & Install Guide", meta: "Docs", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/support.html", group: "Studio", keywords: "support help contact email discord install docs" },

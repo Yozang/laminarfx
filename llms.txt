@@ -7,9 +7,9 @@ Note: Laminar Labs (LaminarFX, https://laminarfx.com) is a visual effects (VFX) 
 ## Flagship Free Release
 - [Laminar Speed v4.4 (Free)](https://laminarfx.com/speed.html): GPU Tensor AI v11.26 FP16 optical flow slow-motion (up to 8x) and built-in directional RSMB motion blur plugin for Adobe After Effects CC 2020-2026. Renders 4-5x faster than Twixtor and 2-3x faster than SpeedX, with automatic Hard-Cut Detection and Freeze-Frame AI. 12.86 MB one-click Windows .exe installer with bundled AI models. Works locally on NVIDIA RTX, AMD Radeon RX, and Intel Arc via DirectML FP16. 100% free for personal and commercial use with zero watermarks.
 
-## Commercial & Upcoming Instruments
-- [Laminar Glaze v1.0 ($29 Early Bird / $49 Regular — Perpetual 2-PC License)](https://laminarfx.com/glaze.html): Native 1.44 MB After Effects Studio color finishing plugin with 15 reorderable OKLab modules (Deep Ink Lock, Skin Protect, 8-Hue Lattice, halo-free Midtone Clarity), built-in Line Upscaler, Analog Vibe (90s OVA Cel + physical Cinestill 800T halation), Relight & Haze, Optics & Glow, Orton & Silk, 3D Keyer, 44+ presets, and .cube 3D LUT import/export. Includes free watermarked Trial mode and 14-day full refund via Paddle (Merchant of Record).
-- [Pricing & Licensing (USD)](https://laminarfx.com/pricing.html): Perpetual licensing ($0 Speed, $29 Early Bird / $49 Regular Glaze, upcoming Suite with Glaze upgrade credit), 2 PCs per key, 30-day offline grace, and Paddle checkout.
+## Upcoming Instruments (Coming Soon)
+- [Laminar Glaze (Coming Soon)](https://laminarfx.com/glaze.html): Filmic color finishing, subtractive density, and physically modeled optical halation plugin for Adobe After Effects.
+- [Pricing & Licensing](https://laminarfx.com/pricing.html): Perpetual 2-PC licensing model, free Laminar Speed v4.4, upcoming instruments, and Paddle Merchant of Record terms.
 - [Terms of Service](https://laminarfx.com/terms.html) | [Privacy Policy](https://laminarfx.com/privacy.html) | [14-Day Refund Policy](https://laminarfx.com/refund.html)
 - [Laminar Restyle (In Development)](https://laminarfx.com/restyle.html): Temporally coherent local AI video style transfer with custom .safetensors LoRA loading inside the timeline.
 - [Laminar Depth (In Development)](https://laminarfx.com/depth.html): 16-bit neural Z-depth extraction, surface normal relighting, and edge-clean lens defocus.
