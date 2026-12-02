@@ -30,6 +30,13 @@ window.LAMINAR_DATA = {
     ymId: 114784198
   },
 
+  paddle: {
+    enabled: false,
+    environment: "production",
+    clientToken: "",
+    glazePriceId: ""
+  },
+
   firebase: {
     apiKey: "AIzaSyB4v1IO3tJ9BARklfZU06FyfJ6kbLJjPhc",
     authDomain: "laminar-labs.firebaseapp.com",

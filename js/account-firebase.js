@@ -415,26 +415,32 @@ function initPortal() {
     }
 
     licensesRoot.innerHTML = items.map((lic) => {
-      const pid = String(lic.productId || lic.product || "suite").toLowerCase();
+      const rawPid = String(lic.productId || lic.product || "suite").toLowerCase();
+      const pid = rawPid.includes("glaze") ? "glaze"
+        : rawPid.includes("speed") ? "speed"
+        : rawPid.includes("restyle") ? "restyle"
+        : rawPid.includes("depth") ? "depth"
+        : "suite";
       const meta = PRODUCT_META[pid] || PRODUCT_META.suite;
       const title = escapeHtml(lic.productName || meta.name);
-      const plan = escapeHtml(lic.plan || "Perpetual License");
+      const plan = escapeHtml(lic.plan || "Perpetual v1.x");
       const status = String(lic.status || "active").toLowerCase();
       const isActive = status === "active";
       const key = String(lic.licenseKey || "");
-      const maxMachines = Number(lic.maxMachines || 2);
-      const machines = Array.isArray(lic.machines) ? lic.machines : [];
+      const maskedKey = !key && lic.keyLast4 ? `LMNR-••••-••••-••••-${String(lic.keyLast4).toUpperCase()}` : "";
+      const maxMachines = Number(lic.maxSeats || lic.maxMachines || 2);
+      const seatsArr = Array.isArray(lic.seats) ? lic.seats : (Array.isArray(lic.machines) ? lic.machines : []);
       const downloadUrl = typeof lic.downloadUrl === "string" && /^https:\/\//i.test(lic.downloadUrl) ? lic.downloadUrl : "";
 
-      const machinesHtml = machines.length > 0
+      const machinesHtml = seatsArr.length > 0
         ? `<div class="vault-machines">
-             <span class="vault-machines__label">Activated Workstations (${machines.length} / ${maxMachines})</span>
+             <span class="vault-machines__label">Activated Workstations (${seatsArr.length} / ${maxMachines})</span>
              <ul class="vault-machines__list">
-               ${machines.map((m) => `<li>${escapeHtml(typeof m === "string" ? m : (m.name || "Workstation"))}</li>`).join("")}
+               ${seatsArr.map((m, i) => `<li>${escapeHtml(typeof m === "string" ? m : (m.pcLabel || m.name || `Workstation ${i + 1}`))}</li>`).join("")}
              </ul>
            </div>`
         : `<div class="vault-machines">
-             <span class="vault-machines__label">Workstation Activations: 0 / ${maxMachines} used · Ready for offline activation</span>
+             <span class="vault-machines__label">Workstation Activations: 0 / ${maxMachines} used · Ready for activation inside After Effects</span>
            </div>`;
 
       return `
@@ -444,7 +450,7 @@ function initPortal() {
               <div class="plugin-medallion" style="width:44px;height:44px;flex-shrink:0;"><img src="${escapeHtml(meta.logo)}" alt="${title}" /></div>
               <div style="min-width:0;">
                 <strong>${title}</strong>
-                <div class="mono" style="font-size:11px;color:var(--ink-3);text-transform:uppercase;">${plan} · ${maxMachines} Machines</div>
+                <div class="mono" style="font-size:11px;color:var(--ink-3);text-transform:uppercase;">${plan} · ${maxMachines} PCs</div>
               </div>
             </div>
             <span class="pill-status" style="background:${isActive ? meta.soft : "var(--bg-subtle)"};color:${isActive ? meta.accent : "var(--ink-3)"};border-color:${isActive ? meta.border : "var(--line-strong)"};">${isActive ? "Active" : escapeHtml(status)}</span>
@@ -454,7 +460,11 @@ function initPortal() {
               <span class="checksum-inline__label">LICENSE KEY</span>
               <code class="checksum-inline__hash" title="${escapeHtml(key)}">${escapeHtml(key)}</code>
               <button class="checksum-inline__copy" type="button" data-copy-dynamic="${escapeHtml(key)}">Copy</button>
-            </div>` : ""}
+            </div>` : (maskedKey ? `
+            <div class="checksum-inline" style="margin:0 0 12px;">
+              <span class="checksum-inline__label">LICENSE KEY</span>
+              <code class="checksum-inline__hash">${escapeHtml(maskedKey)}</code>
+            </div>` : "")}
           ${machinesHtml}
           ${downloadUrl ? `
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">

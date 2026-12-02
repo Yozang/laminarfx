@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — GDPR &amp; CCPA Data Notice | Laminar Labs (LaminarFX)</title>
+  <meta name="description" content="How Laminar Labs collects, uses, and protects personal data across laminarfx.com, Laminar ID accounts, plugin licensing (HWID), Paddle payments, and website analytics." />
+  <link rel="canonical" href="https://laminarfx.com/privacy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
+  <meta property="og:url" content="https://laminarfx.com/privacy.html" />
+  <meta property="og:title" content="Privacy Policy — Laminar Labs" />
+  <meta property="og:description" content="Transparent data handling for Laminar Labs websites and After Effects plugins. Zero payment card storage, zero footage uploads, and GDPR/CCPA deletion rights." />
+  <meta property="og:image" content="https://laminarfx.com/assets/logos/laminar-brand.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/logos/favicon-192.png" />
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/logos/favicon-120.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/logos/favicon-64.png" />
+  <link rel="apple-touch-icon" href="/assets/logos/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css?v=451" />
+  <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (!/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
+      gtag("js", new Date());
+      gtag("config", "G-WH359144XV");
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+      })(window, document,"script","https://mc.yandex.ru/metrika/tag.js?id=114784198", "ym");
+      ym(114784198, "init", {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <span class="brand-mark"><img src="assets/logos/laminar-brand-sm.jpg" alt="Laminar Labs" width="28" height="28" /></span>
+        <span>Laminar Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="suite.html">Plugins</a>
+        <a class="nav-link" href="support.html">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
+          <span class="theme-toggle__dot"></span><span data-theme-label>Light</span>
+        </button>
+        <a class="account-btn" href="account.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span>Account</span>
+        </a>
+        <button class="mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a class="nav-link" href="/">Overview</a>
+      <a class="nav-link" href="suite.html">Plugins</a>
+      <a class="nav-link" href="support.html">Support</a>
+      <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
+    </div>
+  </header>
+  <script data-nav-hydrate>(function(){try{if(localStorage.getItem("laminar-session-active")!=="1")return;var p=JSON.parse(localStorage.getItem("laminar-profile-ui")||"null");if(!p||(!p.name&&!p.email))return;var n=(p.name||p.email.split("@")[0]).trim(),t=n.split(/\s+/).filter(Boolean),i=t.length>=2?(t[0][0]+t[1][0]).toUpperCase():n.slice(0,2).toUpperCase();document.querySelectorAll(".account-btn").forEach(function(b){b.dataset.defaultHtml=b.innerHTML;b.classList.add("is-signed-in");var a=document.createElement("span");a.className="account-btn__avatar";if(p.photo&&/^https:\/\//i.test(p.photo)){var m=document.createElement("img");m.src=p.photo;m.alt="";m.referrerPolicy="no-referrer";m.onerror=function(){a.textContent=i};a.appendChild(m)}else{a.textContent=i}var s=document.createElement("span");s.className="account-btn__name";s.textContent=n;b.innerHTML="";b.appendChild(a);b.appendChild(s)})}catch(e){}})();</script>
+
+  <main>
+    <section class="legal-hero">
+      <div class="container">
+        <div class="legal-hero__inner">
+          <span class="eyebrow"><span class="eyebrow-bar"></span>LEGAL · PRIVACY</span>
+          <h1 class="h1" style="margin-top:14px;">Privacy <em>Policy</em></h1>
+          <p class="lead">
+            Laminar Labs respects your privacy. We collect only the minimum data needed to deliver software downloads, verify plugin licenses, improve our website, and respond to support inquiries.
+          </p>
+          <div class="legal-meta-bar">
+            <span><strong>EFFECTIVE DATE:</strong> December 2, 2026</span>
+            <span><strong>CONTROLLER:</strong> Laminar Labs (laminarfx.com)</span>
+            <span><strong>PRIVACY REQUESTS:</strong> support@laminarfx.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="legal-layout">
+        <aside class="legal-toc" aria-label="Table of contents">
+          <div class="legal-toc__title">Contents</div>
+          <ul>
+            <li><a href="#collect">1. Data We Collect</a></li>
+            <li><a href="#payments">2. Payment Data (Paddle)</a></li>
+            <li><a href="#local">3. Local-Only Media Guarantee</a></li>
+            <li><a href="#processors">4. Service Providers</a></li>
+            <li><a href="#cookies">5. Cookies &amp; Analytics</a></li>
+            <li><a href="#retention">6. Data Retention &amp; Security</a></li>
+            <li><a href="#rights">7. Your GDPR &amp; CCPA Rights</a></li>
+            <li><a href="#contact">8. Contact Us</a></li>
+          </ul>
+        </aside>
+
+        <article class="legal-body">
+          <div class="legal-summary-box">
+            <h2>Key Privacy Guarantees</h2>
+            <p>
+              <strong>1)</strong> We never see or store your credit card or bank details — all payment information is handled strictly by <strong>Paddle</strong>. <strong>2)</strong> Our plugins run 100% locally on your computer and never upload your video footage or After Effects projects. <strong>3)</strong> You can request full export or deletion of your personal data anytime by emailing <a href="mailto:support@laminarfx.com">support@laminarfx.com</a>.
+            </p>
+          </div>
+
+          <section class="legal-section" id="collect">
+            <h2>1. Information We Collect</h2>
+            <ul>
+              <li><strong>Laminar ID Account Data:</strong> When you sign up on <a href="account.html">laminarfx.com/account.html</a> (via Email/Password or Google Sign-In), we store your email address, chosen display name, authentication provider, email verification status, and optional Release Dispatch subscription preference.</li>
+              <li><strong>Plugin Licensing &amp; Anti-Piracy Data:</strong> When you activate a paid plugin (such as Laminar Glaze), our licensing API (<code>api.laminarfx.com</code>) receives your license key, a one-way cryptographic <code>SHA-256</code> Hardware ID (<code>HWID</code> computed locally from OS/volume/CPU identifiers so raw serials never leave your PC), an optional computer label, activation/refresh timestamps, and a hashed IP address used strictly for temporary brute-force rate limiting (15-minute sliding window).</li>
+              <li><strong>Opt-In Release Updates:</strong> If you explicitly subscribe to Release Dispatch (Double Opt-In), we store your email address solely to notify you about new plugin launches and major updates. Every email contains a one-click unsubscribe link.</li>
+              <li><strong>Support Communications:</strong> Messages and attachments you voluntarily send to <a href="mailto:support@laminarfx.com">support@laminarfx.com</a> or <a href="mailto:business@laminarfx.com">business@laminarfx.com</a>.</li>
+            </ul>
+          </section>
+
+          <section class="legal-section" id="payments">
+            <h2>2. Payment &amp; Billing Information</h2>
+            <p>
+              <strong>Laminar Labs does not collect, process, or store credit card numbers, CVV codes, or PayPal credentials.</strong> All paid checkouts are executed directly by our Merchant of Record, <strong>Paddle.com</strong> (<a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">Paddle Privacy Policy</a>).
+            </p>
+            <p>
+              Upon purchase confirmation, Paddle shares only your order reference ID, product purchased, refund status, and delivery email address with us so we can issue, deliver, and manage your software license key.
+            </p>
+          </section>
+
+          <section class="legal-section" id="local">
+            <h2>3. Zero Footage Uploads (Local-Only Processing)</h2>
+            <p>
+              All video frame interpolation, optical flow, color grading, and neural inference inside Laminar Speed, Laminar Glaze, and future Laminar Labs plugins execute <strong>100% locally on your own workstation</strong>. Our plugins never upload, inspect, or transmit your video files, compositions, LUTs, or client media to our servers or any third-party cloud.
+            </p>
+          </section>
+
+          <section class="legal-section" id="processors">
+            <h2>4. Third-Party Service Providers (Sub-Processors)</h2>
+            <p>We do not sell your personal information. We share limited operational data only with trusted infrastructure providers necessary to run our services:</p>
+            <div class="legal-table-wrap">
+              <table class="legal-table">
+                <thead>
+                  <tr>
+                    <th>Provider</th>
+                    <th>Purpose</th>
+                    <th>Data Shared</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Paddle.com</td>
+                    <td>Merchant of Record, checkout, global tax, invoicing &amp; refunds</td>
+                    <td>Billing details (collected directly by Paddle), email, order ID</td>
+                  </tr>
+                  <tr>
+                    <td>Google Firebase (EU eur3)</td>
+                    <td>Laminar ID authentication, user profiles &amp; license vault storage</td>
+                    <td>Email, display name, auth UID, license key &amp; HWID hash</td>
+                  </tr>
+                  <tr>
+                    <td>Resend</td>
+                    <td>Transactional delivery of purchased license keys</td>
+                    <td>Recipient email address &amp; license key message</td>
+                  </tr>
+                  <tr>
+                    <td>Kit (ConvertKit)</td>
+                    <td>Optional Double Opt-In release notifications</td>
+                    <td>Email address (only if you opt in)</td>
+                  </tr>
+                  <tr>
+                    <td>Google Analytics 4 &amp; Yandex.Metrika</td>
+                    <td>Aggregated website traffic, performance &amp; conversion analytics</td>
+                    <td>Pseudonymized page views, referrers, device info &amp; interaction events</td>
+                  </tr>
+                  <tr>
+                    <td>Zoho Mail</td>
+                    <td>Customer support &amp; business email hosting</td>
+                    <td>Email correspondence you send to @laminarfx.com</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="legal-section" id="cookies">
+            <h2>5. Cookies, Local Storage &amp; Analytics</h2>
+            <p>
+              We use browser <code>localStorage</code> to remember your Light/Dark theme preference and keep your Laminar ID navbar state fast without loading flicker. Third-party analytics services (Google Analytics 4 and Yandex.Metrika) use cookies or equivalent identifiers to measure traffic sources, popular pages, and download button conversions. You can block or clear cookies anytime in your browser settings or via standard content blockers without breaking plugin downloads.
+            </p>
+          </section>
+
+          <section class="legal-section" id="retention">
+            <h2>6. Data Retention &amp; Security</h2>
+            <p>
+              All communication between your browser, our plugins, and our infrastructure is encrypted via HTTPS/TLS. Offline plugin license tickets stored on your PC (<code>%APPDATA%\LaminarLabs\Glaze\lic.bin</code>) are encrypted locally using Windows DPAPI. We retain account and license records for as long as your account or perpetual license remains active, and as needed to prevent license fraud or comply with legal obligations.
+            </p>
+          </section>
+
+          <section class="legal-section" id="rights">
+            <h2>7. Your Privacy Rights (GDPR, UK GDPR &amp; CCPA)</h2>
+            <p>
+              Depending on your jurisdiction (including the European Economic Area, United Kingdom, and California), you have the right to:
+            </p>
+            <ul>
+              <li>Request access to a copy of the personal data we hold about you;</li>
+              <li>Request correction of inaccurate profile information (you can also edit your display name directly in <a href="account.html">Account Settings</a>);</li>
+              <li>Request deletion of your Laminar ID account and associated personal data;</li>
+              <li>Withdraw consent for marketing emails at any time via the unsubscribe link or Account Settings toggle;</li>
+              <li>Opt out of any sale of personal information (Laminar Labs does not sell personal data).</li>
+            </ul>
+            <p>
+              To exercise any of these rights, email <a href="mailto:support@laminarfx.com">support@laminarfx.com</a> from your account email address. We respond to all verified requests within 30 days. Note that deleting a license record permanently disables future activations of that key, and Paddle independently retains statutory tax and transaction records as required by financial regulations.
+            </p>
+          </section>
+
+          <section class="legal-section" id="contact">
+            <h2>8. Contact Information</h2>
+            <p>
+              If you have any questions about this Privacy Policy or how your data is handled, email us at <a href="mailto:support@laminarfx.com">support@laminarfx.com</a>.
+            </p>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 Laminar Labs · laminarfx.com</span>
+        <nav class="footer-legal" aria-label="Legal and Pricing">
+          <a href="pricing.html">Pricing</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="refund.html">Refund Policy</a>
+          <a class="footer-legal__email" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/plugins-data.js?v=451"></script>
+  <script src="js/app.js?v=451"></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</body>
+</html>
