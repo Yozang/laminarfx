@@ -37,7 +37,6 @@ const DISPATCH_KEY = "laminar-dispatch-email";
 const PRODUCT_META = {
   speed: { name: "Laminar Speed", logo: "assets/logos/laminar-speed.jpg", accent: "var(--c-speed)", soft: "var(--c-speed-soft)", border: "var(--c-speed-border)" },
   glaze: { name: "Laminar Glaze", logo: "assets/logos/laminar-glaze.jpg", accent: "var(--c-glaze)", soft: "var(--c-glaze-soft)", border: "var(--c-glaze-border)" },
-  restyle: { name: "Laminar Restyle", logo: "assets/logos/laminar-restyle.jpg", accent: "var(--c-restyle)", soft: "var(--c-restyle-soft)", border: "var(--c-restyle-border)" },
   depth: { name: "Laminar Depth", logo: "assets/logos/laminar-depth.jpg", accent: "var(--c-depth)", soft: "var(--c-depth-soft)", border: "var(--c-depth-border)" },
   suite: { name: "Laminar Full Suite", logo: "assets/logos/laminar-brand.jpg", accent: "var(--accent)", soft: "var(--accent-soft)", border: "var(--accent-border)" }
 };
@@ -404,7 +403,7 @@ function initPortal() {
           </div>
           <p class="vault-empty-title">No paid licenses on this account yet</p>
           <p class="vault-empty-desc">
-            Your Laminar ID is ready. As soon as Laminar Glaze, Restyle, or Depth launch, your offline machine keys and workstation slots will sync here automatically.
+            Your Laminar ID is ready. Purchased Laminar Glaze and upcoming Laminar Depth machine keys and workstation slots will sync here automatically.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
             <a class="btn btn--secondary btn--sm" href="suite.html">Explore Upcoming Suite</a>
@@ -418,7 +417,6 @@ function initPortal() {
       const rawPid = String(lic.productId || lic.product || "suite").toLowerCase();
       const pid = rawPid.includes("glaze") ? "glaze"
         : rawPid.includes("speed") ? "speed"
-        : rawPid.includes("restyle") ? "restyle"
         : rawPid.includes("depth") ? "depth"
         : "suite";
       const meta = PRODUCT_META[pid] || PRODUCT_META.suite;
@@ -576,8 +574,8 @@ function initPortal() {
     if (dispatchToggle) dispatchToggle.checked = Boolean(profile.dispatchOptIn);
     if (dispatchHint) {
       dispatchHint.textContent = profile.dispatchOptIn
-        ? "Subscribed to release dispatches for Glaze, Restyle, Depth, and updates."
-        : "Notify me when Glaze, Restyle, Depth, or major updates launch.";
+        ? "Subscribed to release dispatches for Glaze, Depth, and updates."
+        : "Notify me when Glaze, Depth, or major updates launch.";
     }
 
     await loadUserLicenses(user);
@@ -837,12 +835,12 @@ function initPortal() {
 
       if (enabled && email) {
         try { localStorage.setItem(DISPATCH_KEY, email); } catch {}
-        if (dispatchHint) dispatchHint.textContent = "Subscribed to release dispatches for Glaze, Restyle, Depth, and updates.";
+        if (dispatchHint) dispatchHint.textContent = "Subscribed to release dispatches for Glaze, Depth, and updates.";
         uiSubscribeNewsletter(email, { silent: true });
         uiToast("Release Dispatch enabled");
       } else {
         try { localStorage.removeItem(DISPATCH_KEY); } catch {}
-        if (dispatchHint) dispatchHint.textContent = "Notify me when Glaze, Restyle, Depth, or major updates launch.";
+        if (dispatchHint) dispatchHint.textContent = "Notify me when Glaze, Depth, or major updates launch.";
         uiToast("Release Dispatch preference updated");
       }
     });

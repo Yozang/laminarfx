@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
   <meta property="og:url" content="https://laminarfx.com/smooth-slow-motion-after-effects.html" />
   <meta property="og:title" content="How to Make Smooth 60fps Slow Motion in After Effects Without Warping" />
-  <meta property="og:description" content="Step-by-step velocity &amp; optical flow guide for After Effects editors: fix ghosting on hard cuts, enable Freeze-Frame AI, and dial natural directional RSMB motion blur." />
+  <meta property="og:description" content="Step-by-step velocity &amp; optical flow guide for After Effects editors: fix ghosting on hard cuts, enable Freeze-Frame Hold, and dial natural directional RSMB motion blur." />
   <meta property="og:image" content="https://laminarfx.com/assets/logos/laminar-speed.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@lamilabs" />
@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css?v=451" />
+  <link rel="stylesheet" href="/css/main.css?v=453" />
   <style>
     :root {
       --accent: var(--c-speed);
@@ -41,12 +41,12 @@
       {
         "@type": "HowTo",
         "name": "How to Make Smooth 60fps Slow Motion in Adobe After Effects Without Warping",
-        "description": "Step-by-step workflow to interpolate 24fps or 30fps clips to smooth 60fps and 8x slow motion inside After Effects using Tensor AI optical flow and directional RSMB.",
+        "description": "Step-by-step workflow to interpolate 24fps or 30fps clips to smooth 60fps and 8x slow motion inside After Effects using DirectML FP16 optical flow and directional RSMB.",
         "step": [
           { "@type": "HowToStep", "name": "Match your composition to 60fps", "text": "Set your After Effects composition frame rate to 59.94 or 60 fps and pre-compose your source footage cleanly before applying optical flow." },
-          { "@type": "HowToStep", "name": "Apply Laminar Speed v4.4", "text": "Go to Effects / Laminar Labs / Laminar Speed. Tensor AI v11.26 FP16 runs automatically on your GPU via DirectML." },
+          { "@type": "HowToStep", "name": "Apply Laminar Speed v4.4", "text": "Go to Effects / Laminar Labs / Laminar Speed. DirectML FP16 v11.26 optical flow runs automatically on your GPU." },
           { "@type": "HowToStep", "name": "Enable Hard-Cut Detection for edits and anime", "text": "Turn on Hard-Cut Detection so scene cuts never morph or bleed into the next shot during velocity ramps." },
-          { "@type": "HowToStep", "name": "Keyframe Speed % or Manual Source Frame", "text": "Animate Speed % down to 12.5% (8x slow-mo) or drive velocity peaks smoothly with Graph Editor Bezier curves and Freeze-Frame AI." },
+          { "@type": "HowToStep", "name": "Keyframe Speed % or Manual Source Frame", "text": "Animate Speed % down to 12.5% (8x slow-mo) or drive velocity peaks smoothly with Graph Editor Bezier curves and Freeze-Frame Hold." },
           { "@type": "HowToStep", "name": "Dial in built-in RSMB Motion Blur", "text": "Enable the native Motion Blur pass right inside Laminar Speed (180 to 240 degree equivalent) so fast ramps feel cinematic without needing a paid RSMB plugin." }
         ]
       }
@@ -139,7 +139,7 @@
               <span class="step-card__kicker"><strong>STEP 01</strong> · COMP SETUP</span>
             </div>
             <h3 class="h3">Set composition to 60 fps</h3>
-            <p class="step-card__desc">Keep your source clip untouched (no Time Remapping yet), place it inside a <strong>60 fps</strong> composition, and disable After Effects' legacy Frame Blending switch so only GPU Tensor AI synthesizes intermediate frames.</p>
+            <p class="step-card__desc">Keep your source clip untouched (no Time Remapping yet), place it inside a <strong>60 fps</strong> composition, and disable After Effects' legacy Frame Blending switch so only GPU DirectML optical flow interpolates intermediate frames.</p>
           </article>
 
           <article class="step-card">
@@ -147,7 +147,7 @@
               <span class="step-card__kicker"><strong>STEP 02</strong> · OPTICAL FLOW</span>
             </div>
             <h3 class="h3">Apply Laminar Speed v4.4</h3>
-            <p class="step-card__desc">Apply <strong>Effects / Laminar Labs / Laminar Speed</strong>. Confirm your GPU is detected inside the effect HUD. Tensor AI v11.26 FP16 runs directly on NVIDIA RTX, AMD RX, or Intel Arc without cloud uploads.</p>
+            <p class="step-card__desc">Apply <strong>Effects / Laminar Labs / Laminar Speed</strong>. Confirm your GPU is detected inside the effect HUD. DirectML FP16 v11.26 runs directly on NVIDIA RTX, AMD RX, or Intel Arc without cloud uploads.</p>
           </article>
 
           <article class="step-card">
@@ -183,7 +183,7 @@
               <tr>
                 <td><strong>Warping / "Jelly" Background</strong></td>
                 <td>Old pixel-block matching blends subject and backdrop vectors together.</td>
-                <td>Tensor AI v11.26 separates foreground motion from static backgrounds automatically.</td>
+                <td>DirectML FP16 v11.26 separates foreground motion from static backgrounds automatically.</td>
               </tr>
               <tr>
                 <td><strong>Ghost Morph on Scene Cuts</strong></td>
@@ -193,7 +193,7 @@
               <tr>
                 <td><strong>Choppy 12fps / 24fps Anime</strong></td>
                 <td>Duplicate frames in animation confuse linear time-stretchers.</td>
-                <td>Use <strong>Freeze-Frame AI</strong> + <strong>Manual Source Frame</strong> curves to generate clean unique frames.</td>
+                <td>Use <strong>Freeze-Frame Hold</strong> + <strong>Manual Source Frame</strong> curves to interpolate clean unique frames.</td>
               </tr>
               <tr>
                 <td><strong>Harsh Strobe on Fast Ramps</strong></td>
@@ -208,7 +208,7 @@
           <div>
             <span class="eyebrow" style="color:#8E8B83;"><span class="eyebrow-bar" style="background:var(--c-speed-glow);"></span>ONE-CLICK INSTALLER</span>
             <h2>Try the workflow on your own footage today.</h2>
-            <p>Laminar Speed v4.4 is 100% free with bundled AI models. One 12.86 MB installer auto-detects Adobe After Effects CC 2020–2026.</p>
+            <p>Laminar Speed v4.4 is 100% free with a self-contained GPU runtime. One 12.86 MB installer auto-detects Adobe After Effects CC 2020–2026.</p>
           </div>
           <div class="guide-cta-band__actions">
             <a class="btn btn--accent" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download data-gated-download="speed">Download Free (.exe)</a>
@@ -238,8 +238,8 @@
     </div>
   </footer>
 
-  <script src="/js/plugins-data.js?v=451"></script>
-  <script src="/js/app.js?v=451"></script>
+  <script src="/js/plugins-data.js?v=453"></script>
+  <script src="/js/app.js?v=453"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

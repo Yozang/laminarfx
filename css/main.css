@@ -3821,9 +3821,20 @@ html.has-laminar-session [data-profile-footer] { display: block !important; }
 
 @media (max-width: 960px) {
   .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+  .suite-grid--three { grid-template-columns: minmax(0, 1fr); }
+  .profile-upcoming-grid--two { grid-template-columns: minmax(0, 1fr); }
   .legal-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .legal-toc { position: static; }
   .glaze-buy-card { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px; }
+}
+
+.suite-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.profile-upcoming-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1080px) {
+  .suite-grid--three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 960px) {
+  .profile-upcoming-grid--two { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 768px) {

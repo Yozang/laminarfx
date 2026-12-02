@@ -315,7 +315,7 @@
     requestAnimationFrame(syncLoop);
   }
 
-  /* 4. INSTRUMENT MONITORS (GLAZE / RESTYLE / DEPTH) & REELS */
+  /* 4. INSTRUMENT MONITORS (GLAZE / DEPTH) & REELS */
   class InstrumentMonitor {
     constructor(root) {
       this.root = root;
@@ -383,20 +383,6 @@
       ctx.beginPath(); ctx.arc(cx, cy, 38, 0, Math.PI * 2); ctx.fill();
     }
 
-    drawRestyle(ctx, w, h, isProcessed) {
-      ctx.fillStyle = isProcessed ? "#120814" : "#151514"; ctx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 14; i++) {
-        const y = 36 + i * ((h - 72) / 13);
-        ctx.beginPath();
-        for (let x = 30; x < w - 30; x += 12) {
-          const wave = Math.sin(x * 0.02 + this.t * 1.4 + i * 0.4) * (isProcessed ? 16 : 6);
-          if (x === 30) ctx.moveTo(x, y + wave); else ctx.lineTo(x, y + wave);
-        }
-        ctx.strokeStyle = isProcessed ? (i % 2 === 0 ? "rgba(240,0,255,0.65)" : "rgba(255,165,245,0.42)") : "rgba(190,188,182,0.28)";
-        ctx.lineWidth = isProcessed ? 3.5 : 1.2; ctx.stroke();
-      }
-    }
-
     drawDepth(ctx, w, h, isProcessed) {
       ctx.fillStyle = "#080B10"; ctx.fillRect(0, 0, w, h);
       const planes = [
@@ -427,13 +413,11 @@
       const splitX = Math.round(this.w * this.split);
       this.ctx.save(); this.ctx.beginPath(); this.ctx.rect(0, 0, splitX, this.h); this.ctx.clip();
       if (this.kind === "glaze") this.drawGlaze(this.ctx, this.w, this.h, false);
-      else if (this.kind === "restyle") this.drawRestyle(this.ctx, this.w, this.h, false);
       else this.drawDepth(this.ctx, this.w, this.h, false);
       this.ctx.restore();
 
       this.ctx.save(); this.ctx.beginPath(); this.ctx.rect(splitX, 0, this.w - splitX, this.h); this.ctx.clip();
       if (this.kind === "glaze") this.drawGlaze(this.ctx, this.w, this.h, true);
-      else if (this.kind === "restyle") this.drawRestyle(this.ctx, this.w, this.h, true);
       else this.drawDepth(this.ctx, this.w, this.h, true);
       this.ctx.restore();
       requestAnimationFrame(() => this.loop());

@@ -19,7 +19,7 @@
     if (localStorage.getItem("laminar-session-active") === "1") document.documentElement.classList.add("has-laminar-session");
   </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=451" />
+  <link rel="stylesheet" href="css/main.css?v=453" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -283,14 +283,14 @@
             </div>
 
             <p class="profile-featured__desc">
-              Tensor AI v11.26 FP16 optical flow engine with 8× slow-motion, Freeze-Frame AI, and built-in RSMB motion blur. Runs 4–5× faster than Twixtor with bundled models inside a single Windows installer.
+              DirectML FP16 v11.26 optical flow engine with 8× slow-motion, Freeze-Frame hold, and built-in RSMB motion blur. Runs 4–5× faster than Twixtor with self-contained GPU runtimes inside a single Windows installer.
             </p>
 
             <div class="profile-featured__specs">
               <span>After Effects 2020–2026</span>
-              <span>NVIDIA CUDA 11.8+</span>
+              <span>DirectML FP16</span>
               <span>12.86 MB · .exe</span>
-              <span>Bundled AI Models</span>
+              <span>Bundled GPU Runtime</span>
             </div>
           </div>
 
@@ -305,37 +305,22 @@
         </article>
 
         <div class="profile-section-label">
-          <span class="eyebrow"><span class="eyebrow-bar"></span>UPCOMING LAMINAR SUITE</span>
+          <span class="eyebrow"><span class="eyebrow-bar"></span>LAMINAR SUITE INSTRUMENTS</span>
           <a href="suite.html" class="mono" style="font-size:11px;color:var(--ink-2);text-decoration:underline;">View Full Catalog</a>
         </div>
 
-        <div class="profile-upcoming-grid">
+        <div class="profile-upcoming-grid profile-upcoming-grid--two">
           <a class="profile-upcoming-card" href="glaze.html">
             <div class="profile-upcoming-card__top">
               <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-glaze.jpg" alt="Laminar Glaze" /></div>
-              <span class="pill-status pill-status--muted">In Dev</span>
+              <span class="pill-status" style="background:var(--c-glaze-soft);color:var(--c-glaze);border-color:var(--c-glaze-border);">$29 Early Bird</span>
             </div>
             <div>
-              <h3 class="profile-upcoming-card__title">Laminar Glaze</h3>
-              <p class="profile-upcoming-card__desc">32-bit float photochemical color grading, subtractive density, and physically modeled halation.</p>
+              <h3 class="profile-upcoming-card__title">Laminar Glaze v1.0</h3>
+              <p class="profile-upcoming-card__desc">Deterministic filmic color finishing, subtractive density, and physically modeled optical halation for After Effects.</p>
             </div>
             <div class="profile-upcoming-card__foot">
               <span>Signal Crimson</span>
-              <span>Inspect</span>
-            </div>
-          </a>
-
-          <a class="profile-upcoming-card" href="restyle.html">
-            <div class="profile-upcoming-card__top">
-              <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-restyle.jpg" alt="Laminar Restyle" /></div>
-              <span class="pill-status pill-status--muted">In Dev</span>
-            </div>
-            <div>
-              <h3 class="profile-upcoming-card__title">Laminar Restyle</h3>
-              <p class="profile-upcoming-card__desc">Temporally coherent AI video stylization with local .safetensors LoRA loading right on your timeline.</p>
-            </div>
-            <div class="profile-upcoming-card__foot">
-              <span>Orchid Magenta</span>
               <span>Inspect</span>
             </div>
           </a>
@@ -347,7 +332,7 @@
             </div>
             <div>
               <h3 class="profile-upcoming-card__title">Laminar Depth</h3>
-              <p class="profile-upcoming-card__desc">16-bit neural Z-depth extraction, surface normal relighting, and edge-clean rack defocus.</p>
+              <p class="profile-upcoming-card__desc">16-bit GPU Z-depth extraction, surface normal relighting, and edge-clean rack defocus.</p>
             </div>
             <div class="profile-upcoming-card__foot">
               <span>Fjord Azure</span>
@@ -413,7 +398,7 @@
               <div>
                 <span class="eyebrow"><span class="eyebrow-bar"></span>COMMUNICATIONS</span>
                 <h3 class="settings-card__title" style="margin-top:10px;">Release Dispatch Emails</h3>
-                <p class="settings-card__desc" style="margin-bottom:14px;" data-vault-dispatch-hint>Notify me when Glaze, Restyle, Depth, or major updates launch.</p>
+                <p class="settings-card__desc" style="margin-bottom:14px;" data-vault-dispatch-hint>Notify me when Glaze, Depth, or major updates launch.</p>
               </div>
               <div class="settings-row" style="border-top:1px solid var(--line);padding:12px 0 0;">
                 <div>
@@ -525,9 +510,9 @@
     })();
   </script>
 
-  <script src="js/plugins-data.js?v=451"></script>
-  <script src="js/app.js?v=451"></script>
-  <script type="module" src="js/account-firebase.js?v=451"></script>
+  <script src="js/plugins-data.js?v=453"></script>
+  <script src="js/app.js?v=453"></script>
+  <script type="module" src="js/account-firebase.js?v=453"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

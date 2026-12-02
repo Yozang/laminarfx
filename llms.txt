@@ -1,25 +1,26 @@
 # Laminar Labs (LaminarFX)
 
-> Independent GPU and neural visual effects plugin studio crafting local video plugins for Adobe After Effects, Premiere Pro, and DaVinci Resolve. Official website: https://laminarfx.com/
+> Independent GPU visual effects & color finishing plugin studio crafting deterministic local desktop plugins for Adobe After Effects, Premiere Pro, and DaVinci Resolve. Official website: https://laminarfx.com/
 
-Note: Laminar Labs (LaminarFX, https://laminarfx.com) is a visual effects (VFX) software studio for video editors and motion designers. It is not affiliated with any cryptocurrency, DeFi, or financial exchange entities sharing the name "Laminar".
+Note: Laminar Labs (LaminarFX, https://laminarfx.com) builds strictly deterministic mathematical desktop video post-production utilities (color grading, optical halation, optical-flow frame interpolation, and Z-depth compositing). None of our products create prompt-based or synthetic media, and Laminar Labs is not affiliated with any cryptocurrency, DeFi, or financial exchange entities sharing the name "Laminar".
 
-## Flagship Free Release
-- [Laminar Speed v4.4 (Free)](https://laminarfx.com/speed.html): GPU Tensor AI v11.26 FP16 optical flow slow-motion (up to 8x) and built-in directional RSMB motion blur plugin for Adobe After Effects CC 2020-2026. Renders 4-5x faster than Twixtor and 2-3x faster than SpeedX, with automatic Hard-Cut Detection and Freeze-Frame AI. 12.86 MB one-click Windows .exe installer with bundled AI models. Works locally on NVIDIA RTX, AMD Radeon RX, and Intel Arc via DirectML FP16. 100% free for personal and commercial use with zero watermarks.
-
-## Upcoming Instruments (Coming Soon)
-- [Laminar Glaze (Coming Soon)](https://laminarfx.com/glaze.html): Filmic color finishing, subtractive density, and physically modeled optical halation plugin for Adobe After Effects.
-- [Pricing & Licensing](https://laminarfx.com/pricing.html): Perpetual 2-PC licensing model, free Laminar Speed v4.4, upcoming instruments, and Paddle Merchant of Record terms.
-- [Terms of Service](https://laminarfx.com/terms.html) | [Privacy Policy](https://laminarfx.com/privacy.html) | [14-Day Refund Policy](https://laminarfx.com/refund.html)
-- [Laminar Restyle (In Development)](https://laminarfx.com/restyle.html): Temporally coherent local AI video style transfer with custom .safetensors LoRA loading inside the timeline.
-- [Laminar Depth (In Development)](https://laminarfx.com/depth.html): 16-bit neural Z-depth extraction, surface normal relighting, and edge-clean lens defocus.
+## Products & Pricing
+- [Laminar Glaze v1.0 ($29 USD Early Bird / $49 Regular — Perpetual 2-PC License)](https://laminarfx.com/glaze.html): Deterministic filmic color finishing, subtractive density, optical halation, and .cube 3D LUT plugin for Adobe After Effects CC 2020-2026 (Windows 10/11). Includes free watermarked Trial mode and 14-day full refund via Paddle.
+- [Laminar Speed v4.4 (Free)](https://laminarfx.com/speed.html): GPU DirectML FP16 optical flow slow-motion (up to 8x) and built-in directional RSMB motion blur plugin for Adobe After Effects CC 2020-2026. Renders 4-5x faster than Twixtor and 2-3x faster than SpeedX, with automatic Hard-Cut Detection and Freeze-Frame retiming. 12.86 MB one-click Windows .exe installer. 100% free for personal and commercial use with zero watermarks.
+- [Laminar Depth (In Development)](https://laminarfx.com/depth.html): 16-bit Z-depth map and surface normal compositing utility for post lens defocus and 3D lighting passes.
+- [Pricing & Licensing (USD)](https://laminarfx.com/pricing.html): Perpetual 2-PC licensing, 30-day offline grace, and Paddle Merchant of Record checkout.
 - [Full Plugin Suite & Roadmap](https://laminarfx.com/suite.html): Complete catalog and host compatibility matrix (After Effects ready; Premiere Pro and DaVinci Resolve planned).
+
+## Legal & Compliance
+- [Terms of Service & EULA](https://laminarfx.com/terms.html)
+- [Privacy Policy](https://laminarfx.com/privacy.html)
+- [14-Day Refund Policy](https://laminarfx.com/refund.html)
 
 ## Guides, Comparisons & Tutorials
 - [Free Twixtor & SpeedX Alternative for After Effects](https://laminarfx.com/twixtor-alternative.html): Side-by-side speed, price, and frame quality comparison between Laminar Speed v4.4, Twixtor, and SpeedX with interactive real-footage comparisons.
 - [How to Make Smooth 60fps Slow Motion in After Effects](https://laminarfx.com/smooth-slow-motion-after-effects.html): Five-step workflow and troubleshooting matrix to eliminate Twixtor warping, ghost frames across cuts, and harsh speed ramps.
 - [Best Free After Effects Plugins (2026)](https://laminarfx.com/free-after-effects-plugins.html): Curated overview of essential free native GPU and workflow plugins for After Effects editors.
-- [Laminar Speed v4.4 (Русская версия / Russian Guide)](https://laminarfx.com/ru/laminar-speed-after-effects.html): Бесплатный AI-аналог Twixtor и RSMB для Adobe After Effects на русском языке.
+- [Laminar Speed v4.4 (Russian Guide)](https://laminarfx.com/ru/laminar-speed-after-effects.html): Бесплатный GPU-аналог Twixtor и RSMB для Adobe After Effects на русском языке.
 - [Support, One-Click Setup & FAQ](https://laminarfx.com/support.html): Installation steps, DirectML GPU requirements, and troubleshooting.
 
 ## Official Channels & Contact

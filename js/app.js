@@ -335,19 +335,18 @@
   function initFxConsole() {
     const plugins = (window.LAMINAR_DATA && window.LAMINAR_DATA.plugins) || [
       { id: "speed", name: "Laminar Speed", version: "v4.4", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "speed.html" },
-      { id: "glaze", name: "Laminar Glaze", version: "In Dev", status: "development", logo: "assets/logos/laminar-glaze.jpg", href: "glaze.html" },
-      { id: "restyle", name: "Laminar Restyle", version: "In Dev", status: "development", logo: "assets/logos/laminar-restyle.jpg", href: "restyle.html" },
+      { id: "glaze", name: "Laminar Glaze", version: "v1.0", status: "available", logo: "assets/logos/laminar-glaze.jpg", href: "glaze.html" },
       { id: "depth", name: "Laminar Depth", version: "In Dev", status: "development", logo: "assets/logos/laminar-depth.jpg", href: "depth.html" }
     ];
 
     const entries = [
       ...plugins.map((p) => ({
         name: p.name,
-        meta: p.status === "available" ? `Free · ${p.version}` : "In Dev",
+        meta: p.status === "available" ? (p.id === "glaze" ? `$29 · ${p.version}` : `Free · ${p.version}`) : "In Dev",
         logo: "/" + p.logo.replace(/^\/+/, ""),
         href: "/" + p.href.replace(/^\/+/, ""),
         group: "Effects",
-        keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic" : ""} ${p.id === "restyle" ? "style lora ai neural" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
+        keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic lut" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
       })),
       { name: "All Plugins Catalog", meta: "Suite", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/suite.html", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
       { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing.html", group: "Studio", keywords: "pricing buy purchase glaze license paddle refund terms" },

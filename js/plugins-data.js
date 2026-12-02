@@ -146,8 +146,8 @@ window.LAMINAR_DATA = {
     {
       id: "glaze",
       name: "Laminar Glaze",
-      version: "In Dev",
-      status: "development",
+      version: "v1.0",
+      status: "available",
       colorName: "Signal Crimson",
       accentHex: "#B81F1F",
       glowHex: "#FF1F1F",
@@ -158,23 +158,6 @@ window.LAMINAR_DATA = {
         { id: "01", title: "Log-to-Filmic Grade Pass", desc: "Natural highlight roll-off and tonal contrast in 32-bit float.", file: "/assets/demos/glaze-01.mp4" },
         { id: "02", title: "Subtractive Density & Hues", desc: "Photochemical color saturation without harsh digital clipping.", file: "/assets/demos/glaze-02.mp4" },
         { id: "03", title: "Optical Halation & Bloom", desc: "Physically modeled highlight scatter tuned for live-action footage.", file: "/assets/demos/glaze-03.mp4" }
-      ]
-    },
-    {
-      id: "restyle",
-      name: "Laminar Restyle",
-      version: "In Dev",
-      status: "development",
-      colorName: "Orchid Magenta",
-      accentHex: "#A11888",
-      glowHex: "#F000FF",
-      logo: "/assets/logos/laminar-restyle.jpg",
-      cardVideo: "/assets/demos/card-restyle.mp4",
-      href: "restyle.html",
-      reels: [
-        { id: "01", title: "Custom LoRA Style Transfer", desc: "Loading a local .safetensors LoRA directly inside your timeline.", file: "/assets/demos/restyle-01.mp4" },
-        { id: "02", title: "Temporal Flicker Comparison", desc: "Raw per-frame inference vs Laminar optical-flow temporal coherence.", file: "/assets/demos/restyle-02.mp4" },
-        { id: "03", title: "Masked Foreground Stylization", desc: "Isolating subjects cleanly with native alpha preservation.", file: "/assets/demos/restyle-03.mp4" }
       ]
     },
     {
