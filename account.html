@@ -6,7 +6,7 @@
   <title>Laminar ID — Studio Profile &amp; License Vault | Laminar Labs</title>
   <meta name="description" content="Manage your Laminar ID studio profile, download verified plugin installers, control offline machine keys, and customize release dispatch preferences." />
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://laminarfx.com/account.html" />
+  <link rel="canonical" href="https://laminarfx.com/account" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/logos/favicon-192.png" />
   <link rel="icon" type="image/png" sizes="120x120" href="/assets/logos/favicon-120.png" />
@@ -19,7 +19,7 @@
     if (localStorage.getItem("laminar-session-active") === "1") document.documentElement.classList.add("has-laminar-session");
   </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=453" />
+  <link rel="stylesheet" href="css/main.css?v=454" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -48,8 +48,8 @@
 
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="/">Overview</a>
-        <a class="nav-link" href="suite.html">Plugins</a>
-        <a class="nav-link" href="support.html">Support</a>
+        <a class="nav-link" href="/suite">Plugins</a>
+        <a class="nav-link" href="/support">Support</a>
       </nav>
 
       <div class="nav-actions">
@@ -57,7 +57,7 @@
           <span class="theme-toggle__dot"></span>
           <span data-theme-label>Light</span>
         </button>
-        <a class="account-btn account-btn--outline" href="account.html" aria-current="page">
+        <a class="account-btn account-btn--outline" href="/account" aria-current="page">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span>Account</span>
         </a>
@@ -67,9 +67,9 @@
 
     <div class="mobile-drawer" data-mobile-drawer>
       <a class="nav-link" href="/">Overview</a>
-      <a class="nav-link" href="suite.html">Plugins</a>
-      <a class="nav-link" href="support.html">Support</a>
-      <a class="nav-link" href="account.html" aria-current="page">Account</a>
+      <a class="nav-link" href="/suite">Plugins</a>
+      <a class="nav-link" href="/support">Support</a>
+      <a class="nav-link" href="/account" aria-current="page">Account</a>
     </div>
   </header>
   <script data-nav-hydrate>(function(){try{if(localStorage.getItem("laminar-session-active")!=="1")return;var p=JSON.parse(localStorage.getItem("laminar-profile-ui")||"null");if(!p||(!p.name&&!p.email))return;var n=(p.name||p.email.split("@")[0]).trim(),t=n.split(/\s+/).filter(Boolean),i=t.length>=2?(t[0][0]+t[1][0]).toUpperCase():n.slice(0,2).toUpperCase();document.querySelectorAll(".account-btn").forEach(function(b){b.dataset.defaultHtml=b.innerHTML;b.classList.add("is-signed-in");var a=document.createElement("span");a.className="account-btn__avatar";if(p.photo&&/^https:\/\//i.test(p.photo)){var m=document.createElement("img");m.src=p.photo;m.alt="";m.referrerPolicy="no-referrer";m.onerror=function(){a.textContent=i};a.appendChild(m)}else{a.textContent=i}var s=document.createElement("span");s.className="account-btn__name";s.textContent=n;b.innerHTML="";b.appendChild(a);b.appendChild(s)})}catch(e){}})();</script>
@@ -298,19 +298,19 @@
             <span class="mono" style="font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);">Windows 10 / 11 (64-bit) · 12.86 MB</span>
             <a class="btn btn--primary btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download>Download Laminar Speed v4.4 (.exe)</a>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <a class="btn btn--secondary btn--sm" href="support.html#install">Install Guide</a>
-              <a class="btn btn--secondary btn--sm" href="speed.html#changelog">Changelog</a>
+              <a class="btn btn--secondary btn--sm" href="/support#install">Install Guide</a>
+              <a class="btn btn--secondary btn--sm" href="/speed#changelog">Changelog</a>
             </div>
           </div>
         </article>
 
         <div class="profile-section-label">
           <span class="eyebrow"><span class="eyebrow-bar"></span>LAMINAR SUITE INSTRUMENTS</span>
-          <a href="suite.html" class="mono" style="font-size:11px;color:var(--ink-2);text-decoration:underline;">View Full Catalog</a>
+          <a href="/suite" class="mono" style="font-size:11px;color:var(--ink-2);text-decoration:underline;">View Full Catalog</a>
         </div>
 
         <div class="profile-upcoming-grid profile-upcoming-grid--two">
-          <a class="profile-upcoming-card" href="glaze.html">
+          <a class="profile-upcoming-card" href="/glaze">
             <div class="profile-upcoming-card__top">
               <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-glaze.jpg" alt="Laminar Glaze" /></div>
               <span class="pill-status" style="background:var(--c-glaze-soft);color:var(--c-glaze);border-color:var(--c-glaze-border);">$29 Early Bird</span>
@@ -325,7 +325,7 @@
             </div>
           </a>
 
-          <a class="profile-upcoming-card" href="depth.html">
+          <a class="profile-upcoming-card" href="/depth">
             <div class="profile-upcoming-card__top">
               <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-depth.jpg" alt="Laminar Depth" /></div>
               <span class="pill-status pill-status--muted">In Dev</span>
@@ -451,10 +451,10 @@
           <span>Laminar Labs</span>
         </a>
         <nav class="footer-legal" aria-label="Legal and Pricing">
-          <a href="/pricing.html">Pricing</a>
-          <a href="/terms.html">Terms of Service</a>
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/refund.html">Refund Policy</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/refund">Refund Policy</a>
           <a class="footer-legal__email" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
         </nav>
         <span>© 2026 Laminar Labs · laminarfx.com</span>
@@ -510,9 +510,9 @@
     })();
   </script>
 
-  <script src="js/plugins-data.js?v=453"></script>
-  <script src="js/app.js?v=453"></script>
-  <script type="module" src="js/account-firebase.js?v=453"></script>
+  <script src="js/plugins-data.js?v=454"></script>
+  <script src="js/app.js?v=454"></script>
+  <script type="module" src="js/account-firebase.js?v=454"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

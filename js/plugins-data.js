@@ -141,7 +141,7 @@ window.LAMINAR_DATA = {
       glowHex: "#FFE600",
       logo: "/assets/logos/laminar-speed.jpg",
       cardVideo: "/assets/demos/card-speed.mp4",
-      href: "speed.html"
+      href: "/speed"
     },
     {
       id: "glaze",
@@ -153,7 +153,7 @@ window.LAMINAR_DATA = {
       glowHex: "#FF1F1F",
       logo: "/assets/logos/laminar-glaze.jpg",
       cardVideo: "/assets/demos/card-glaze.mp4",
-      href: "glaze.html",
+      href: "/glaze",
       reels: [
         { id: "01", title: "Log-to-Filmic Grade Pass", desc: "Natural highlight roll-off and tonal contrast in 32-bit float.", file: "/assets/demos/glaze-01.mp4" },
         { id: "02", title: "Subtractive Density & Hues", desc: "Photochemical color saturation without harsh digital clipping.", file: "/assets/demos/glaze-02.mp4" },
@@ -170,7 +170,7 @@ window.LAMINAR_DATA = {
       glowHex: "#0099FF",
       logo: "/assets/logos/laminar-depth.jpg",
       cardVideo: "/assets/demos/card-depth.mp4",
-      href: "depth.html",
+      href: "/depth",
       reels: [
         { id: "01", title: "16-Bit Z-Depth Extraction", desc: "Smooth foreground-to-background depth from handheld footage.", file: "/assets/demos/depth-01.mp4" },
         { id: "02", title: "Surface Normal Relighting", desc: "Driving directional 3D key lights in composite space.", file: "/assets/demos/depth-02.mp4" },

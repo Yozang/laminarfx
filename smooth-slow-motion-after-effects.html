@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smooth 60fps Slow Motion in After Effects | Laminar Labs</title>
   <meta name="description" content="After Effects slow-motion tutorial: create silky 60fps and 8x slow-mo without Twixtor warping or extra RSMB plugins using free Laminar Speed v4.4." />
-  <link rel="canonical" href="https://laminarfx.com/smooth-slow-motion-after-effects.html" />
-  <link rel="alternate" hreflang="en" href="https://laminarfx.com/smooth-slow-motion-after-effects.html" />
-  <link rel="alternate" hreflang="ru" href="https://laminarfx.com/ru/laminar-speed-after-effects.html" />
+  <link rel="canonical" href="https://laminarfx.com/smooth-slow-motion-after-effects" />
+  <link rel="alternate" hreflang="en" href="https://laminarfx.com/smooth-slow-motion-after-effects" />
+  <link rel="alternate" hreflang="ru" href="https://laminarfx.com/ru/laminar-speed-after-effects" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
-  <meta property="og:url" content="https://laminarfx.com/smooth-slow-motion-after-effects.html" />
+  <meta property="og:url" content="https://laminarfx.com/smooth-slow-motion-after-effects" />
   <meta property="og:title" content="How to Make Smooth 60fps Slow Motion in After Effects Without Warping" />
   <meta property="og:description" content="Step-by-step velocity &amp; optical flow guide for After Effects editors: fix ghosting on hard cuts, enable Freeze-Frame Hold, and dial natural directional RSMB motion blur." />
   <meta property="og:image" content="https://laminarfx.com/assets/logos/laminar-speed.jpg" />
@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css?v=453" />
+  <link rel="stylesheet" href="/css/main.css?v=454" />
   <style>
     :root {
       --accent: var(--c-speed);
@@ -80,15 +80,15 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="/">Overview</a>
-        <a class="nav-link" href="/suite.html" aria-current="page">Plugins</a>
-        <a class="nav-link" href="/support.html">Support</a>
+        <a class="nav-link" href="/suite" aria-current="page">Plugins</a>
+        <a class="nav-link" href="/support">Support</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
           <span class="theme-toggle__dot"></span>
           <span data-theme-label>Light</span>
         </button>
-        <a class="account-btn" href="/account.html">
+        <a class="account-btn" href="/account">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span>Account</span>
         </a>
@@ -97,9 +97,9 @@
     </div>
     <div class="mobile-drawer" data-mobile-drawer>
       <a class="nav-link" href="/">Overview</a>
-      <a class="nav-link" href="/suite.html">Plugins</a>
-      <a class="nav-link" href="/support.html">Support</a>
-      <a class="nav-link" href="/account.html">Account</a>
+      <a class="nav-link" href="/suite">Plugins</a>
+      <a class="nav-link" href="/support">Support</a>
+      <a class="nav-link" href="/account">Account</a>
     </div>
   </header>
   <script data-nav-hydrate>(function(){try{if(localStorage.getItem("laminar-session-active")!=="1")return;var p=JSON.parse(localStorage.getItem("laminar-profile-ui")||"null");if(!p||(!p.name&&!p.email))return;var n=(p.name||p.email.split("@")[0]).trim(),t=n.split(/\s+/).filter(Boolean),i=t.length>=2?(t[0][0]+t[1][0]).toUpperCase():n.slice(0,2).toUpperCase();document.querySelectorAll(".account-btn").forEach(function(b){b.dataset.defaultHtml=b.innerHTML;b.classList.add("is-signed-in");var a=document.createElement("span");a.className="account-btn__avatar";if(p.photo&&/^https:\/\//i.test(p.photo)){var m=document.createElement("img");m.src=p.photo;m.alt="";m.referrerPolicy="no-referrer";m.onerror=function(){a.textContent=i};a.appendChild(m)}else{a.textContent=i}var s=document.createElement("span");s.className="account-btn__name";s.textContent=n;b.innerHTML="";b.appendChild(a);b.appendChild(s)})}catch(e){}})();</script>
@@ -109,7 +109,7 @@
       <div class="container">
         <div class="guide-hero__inner">
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Laminar Labs</a><span>/</span><a href="/speed.html">Laminar Speed</a><span>/</span><span style="color:var(--accent);">Slow-Motion Tutorial</span>
+            <a href="/">Laminar Labs</a><span>/</span><a href="/speed">Laminar Speed</a><span>/</span><span style="color:var(--accent);">Slow-Motion Tutorial</span>
           </nav>
           <span class="eyebrow"><span class="eyebrow-bar"></span>TUTORIAL · AFTER EFFECTS WORKFLOW</span>
           <h1 class="h1" style="margin-top:12px;">How to make <em>silky 60fps</em> slow motion in After Effects without warping.</h1>
@@ -118,7 +118,7 @@
           </p>
           <div class="hero-actions" style="margin-top:24px;">
             <a class="btn btn--accent" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download data-gated-download="speed">Get Free Laminar Speed v4.4</a>
-            <a class="btn btn--secondary" href="/twixtor-alternative.html">See Twixtor Comparison</a>
+            <a class="btn btn--secondary" href="/twixtor-alternative">See Twixtor Comparison</a>
           </div>
         </div>
       </div>
@@ -212,7 +212,7 @@
           </div>
           <div class="guide-cta-band__actions">
             <a class="btn btn--accent" href="https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe" download data-gated-download="speed">Download Free (.exe)</a>
-            <a class="btn btn--ghost-dark" href="/free-after-effects-plugins.html">Free AE Plugins List</a>
+            <a class="btn btn--ghost-dark" href="/free-after-effects-plugins">Free AE Plugins List</a>
           </div>
         </div>
       </div>
@@ -227,10 +227,10 @@
           <span>Laminar Labs</span>
         </a>
         <nav class="footer-legal" aria-label="Legal and Pricing">
-          <a href="/pricing.html">Pricing</a>
-          <a href="/terms.html">Terms of Service</a>
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/refund.html">Refund Policy</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/refund">Refund Policy</a>
           <a class="footer-legal__email" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
         </nav>
         <span>© 2026 Laminar Labs · laminarfx.com</span>
@@ -238,8 +238,8 @@
     </div>
   </footer>
 
-  <script src="/js/plugins-data.js?v=453"></script>
-  <script src="/js/app.js?v=453"></script>
+  <script src="/js/plugins-data.js?v=454"></script>
+  <script src="/js/app.js?v=454"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

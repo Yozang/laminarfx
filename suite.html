@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>After Effects GPU Plugins Catalog — Laminar Labs</title>
   <meta name="description" content="Explore every Laminar Labs GPU plugin for Adobe After Effects: Laminar Speed v4.4 (Free optical flow &amp; RSMB), Laminar Glaze ($29), Laminar Depth." />
-  <link rel="canonical" href="https://laminarfx.com/suite.html" />
+  <link rel="canonical" href="https://laminarfx.com/suite" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
-  <meta property="og:url" content="https://laminarfx.com/suite.html" />
+  <meta property="og:url" content="https://laminarfx.com/suite" />
   <meta property="og:title" content="After Effects GPU VFX &amp; Color Plugins Catalog — Laminar Labs" />
   <meta property="og:description" content="Browse Laminar Speed (Free), Laminar Glaze ($29), and Laminar Depth — native GPU VFX plugins with one-click installers." />
   <meta property="og:image" content="https://laminarfx.com/assets/logos/laminar-brand.jpg" />
@@ -23,13 +23,13 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Laminar Labs Plugin Suite",
-    "url": "https://laminarfx.com/suite.html",
+    "url": "https://laminarfx.com/suite",
     "mainEntity": {
       "@type": "ItemList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Laminar Speed v4.4 (Free GPU Optical Flow & RSMB)", "url": "https://laminarfx.com/speed.html" },
-        { "@type": "ListItem", "position": 2, "name": "Laminar Glaze v1.0 (Filmic Color & Optical Halation)", "url": "https://laminarfx.com/glaze.html" },
-        { "@type": "ListItem", "position": 3, "name": "Laminar Depth (16-bit Z-Depth & Surface Normals)", "url": "https://laminarfx.com/depth.html" }
+        { "@type": "ListItem", "position": 1, "name": "Laminar Speed v4.4 (Free GPU Optical Flow & RSMB)", "url": "https://laminarfx.com/speed" },
+        { "@type": "ListItem", "position": 2, "name": "Laminar Glaze v1.0 (Filmic Color & Optical Halation)", "url": "https://laminarfx.com/glaze" },
+        { "@type": "ListItem", "position": 3, "name": "Laminar Depth (16-bit Z-Depth & Surface Normals)", "url": "https://laminarfx.com/depth" }
       ]
     }
   }
@@ -39,7 +39,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=453" />
+  <link rel="stylesheet" href="css/main.css?v=454" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -67,14 +67,14 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="/">Overview</a>
-        <a class="nav-link" href="suite.html" aria-current="page">Plugins</a>
-        <a class="nav-link" href="support.html">Support</a>
+        <a class="nav-link" href="/suite" aria-current="page">Plugins</a>
+        <a class="nav-link" href="/support">Support</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
           <span class="theme-toggle__dot"></span><span data-theme-label>Light</span>
         </button>
-        <a class="account-btn" href="account.html">
+        <a class="account-btn" href="/account">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span>Account</span>
         </a>
@@ -83,9 +83,9 @@
     </div>
     <div class="mobile-drawer" data-mobile-drawer>
       <a class="nav-link" href="/">Overview</a>
-      <a class="nav-link" href="suite.html" aria-current="page">Plugins</a>
-      <a class="nav-link" href="support.html">Support</a>
-      <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
+      <a class="nav-link" href="/suite" aria-current="page">Plugins</a>
+      <a class="nav-link" href="/support">Support</a>
+      <a class="btn btn--primary btn--sm" href="/account" style="margin-top:8px;">Sign In / Account</a>
     </div>
   </header>
   <script data-nav-hydrate>(function(){try{if(localStorage.getItem("laminar-session-active")!=="1")return;var p=JSON.parse(localStorage.getItem("laminar-profile-ui")||"null");if(!p||(!p.name&&!p.email))return;var n=(p.name||p.email.split("@")[0]).trim(),t=n.split(/\s+/).filter(Boolean),i=t.length>=2?(t[0][0]+t[1][0]).toUpperCase():n.slice(0,2).toUpperCase();document.querySelectorAll(".account-btn").forEach(function(b){b.dataset.defaultHtml=b.innerHTML;b.classList.add("is-signed-in");var a=document.createElement("span");a.className="account-btn__avatar";if(p.photo&&/^https:\/\//i.test(p.photo)){var m=document.createElement("img");m.src=p.photo;m.alt="";m.referrerPolicy="no-referrer";m.onerror=function(){a.textContent=i};a.appendChild(m)}else{a.textContent=i}var s=document.createElement("span");s.className="account-btn__name";s.textContent=n;b.innerHTML="";b.appendChild(a);b.appendChild(s)})}catch(e){}})();</script>
@@ -121,7 +121,7 @@
         </div>
 
         <div class="catalog-list">
-          <a class="catalog-row" href="speed.html" data-plugin="speed" data-suite-item data-tags="available ae flow gpu speed slow-mo twixtor speedx interpolation rsmb optical flow free">
+          <a class="catalog-row" href="/speed" data-plugin="speed" data-suite-item data-tags="available ae flow gpu speed slow-mo twixtor speedx interpolation rsmb optical flow free">
             <video class="catalog-row__bg-video" src="assets/demos/card-speed.mp4" loop muted playsinline preload="metadata"></video>
             <div class="catalog-row__scrim" aria-hidden="true"></div>
             <div class="catalog-row__icon"><img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed emblem" /></div>
@@ -143,7 +143,7 @@
             </div>
           </a>
 
-          <a class="catalog-row" href="glaze.html" data-plugin="glaze" data-suite-item data-tags="available ae color grading filmic halation density glaze 32-bit">
+          <a class="catalog-row" href="/glaze" data-plugin="glaze" data-suite-item data-tags="available ae color grading filmic halation density glaze 32-bit">
             <video class="catalog-row__bg-video" src="assets/demos/card-glaze.mp4" loop muted playsinline preload="metadata"></video>
             <div class="catalog-row__scrim" aria-hidden="true"></div>
             <div class="catalog-row__icon"><img src="assets/logos/laminar-glaze.jpg" alt="Laminar Glaze emblem" /></div>
@@ -165,7 +165,7 @@
             </div>
           </a>
 
-          <a class="catalog-row" href="depth.html" data-plugin="depth" data-suite-item data-tags="development ae depth z-depth normal relighting geometry 16-bit">
+          <a class="catalog-row" href="/depth" data-plugin="depth" data-suite-item data-tags="development ae depth z-depth normal relighting geometry 16-bit">
             <video class="catalog-row__bg-video" src="assets/demos/card-depth.mp4" loop muted playsinline preload="metadata"></video>
             <div class="catalog-row__scrim" aria-hidden="true"></div>
             <div class="catalog-row__icon"><img src="assets/logos/laminar-depth.jpg" alt="Laminar Depth emblem" /></div>
@@ -240,10 +240,10 @@
           <span>Laminar Labs</span>
         </a>
         <nav class="footer-legal" aria-label="Legal and Pricing">
-          <a href="/pricing.html">Pricing</a>
-          <a href="/terms.html">Terms of Service</a>
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/refund.html">Refund Policy</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/refund">Refund Policy</a>
           <a class="footer-legal__email" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
         </nav>
         <span>© 2026 Laminar Labs · laminarfx.com</span>
@@ -251,9 +251,9 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=453"></script>
+  <script src="js/plugins-data.js?v=454"></script>
   <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=453"></script>
+  <script src="js/app.js?v=454"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

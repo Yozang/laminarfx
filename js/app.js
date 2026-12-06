@@ -7,6 +7,18 @@
   const SESSION_HINT_KEY = "laminar-session-active";
   const DISPATCH_KEY = "laminar-dispatch-email";
 
+  /* Strip .html and trailing slashes on subpages in production address bar */
+  if (typeof history !== "undefined" && typeof history.replaceState === "function" &&
+      !/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) && window.location.protocol !== "file:") {
+    const rawPath = window.location.pathname || "/";
+    let cleanPath = rawPath.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
+    if (cleanPath.length > 1) cleanPath = cleanPath.replace(/\/+$/, "");
+    if (!cleanPath) cleanPath = "/";
+    if (cleanPath !== rawPath) {
+      history.replaceState(null, "", cleanPath + window.location.search + window.location.hash);
+    }
+  }
+
   function trackEvent(name, params = {}) {
     if (!name || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) return;
     try {
@@ -334,9 +346,9 @@
   /* CTRL + SPACE — LAMINAR FX CONSOLE EASTER EGG (AE FX Console Homage) */
   function initFxConsole() {
     const plugins = (window.LAMINAR_DATA && window.LAMINAR_DATA.plugins) || [
-      { id: "speed", name: "Laminar Speed", version: "v4.4", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "speed.html" },
-      { id: "glaze", name: "Laminar Glaze", version: "v1.0", status: "available", logo: "assets/logos/laminar-glaze.jpg", href: "glaze.html" },
-      { id: "depth", name: "Laminar Depth", version: "In Dev", status: "development", logo: "assets/logos/laminar-depth.jpg", href: "depth.html" }
+      { id: "speed", name: "Laminar Speed", version: "v4.4", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "/speed" },
+      { id: "glaze", name: "Laminar Glaze", version: "v1.0", status: "available", logo: "assets/logos/laminar-glaze.jpg", href: "/glaze" },
+      { id: "depth", name: "Laminar Depth", version: "In Dev", status: "development", logo: "assets/logos/laminar-depth.jpg", href: "/depth" }
     ];
 
     const entries = [
@@ -348,12 +360,12 @@
         group: "Effects",
         keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic lut" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
       })),
-      { name: "All Plugins Catalog", meta: "Suite", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/suite.html", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
-      { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing.html", group: "Studio", keywords: "pricing buy purchase glaze license paddle refund terms" },
-      { name: "Free Twixtor Alternative", meta: "Compare", logo: "/assets/logos/laminar-speed.jpg", href: "/twixtor-alternative.html", group: "Studio", keywords: "twixtor speedx alternative comparison benchmark free" },
-      { name: "AE Slow-Mo Tutorial", meta: "Guide", logo: "/assets/logos/laminar-speed.jpg", href: "/smooth-slow-motion-after-effects.html", group: "Studio", keywords: "tutorial smooth slow motion 60fps velocity rsmb warping" },
-      { name: "Support & Install Guide", meta: "Docs", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/support.html", group: "Studio", keywords: "support help contact email discord install docs" },
-      { name: "Laminar ID Account", meta: "Vault", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/account.html", group: "Studio", keywords: "account login vault laminar id" }
+      { name: "All Plugins Catalog", meta: "Suite", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/suite", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
+      { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing", group: "Studio", keywords: "pricing buy purchase glaze license paddle refund terms" },
+      { name: "Free Twixtor Alternative", meta: "Compare", logo: "/assets/logos/laminar-speed.jpg", href: "/twixtor-alternative", group: "Studio", keywords: "twixtor speedx alternative comparison benchmark free" },
+      { name: "AE Slow-Mo Tutorial", meta: "Guide", logo: "/assets/logos/laminar-speed.jpg", href: "/smooth-slow-motion-after-effects", group: "Studio", keywords: "tutorial smooth slow motion 60fps velocity rsmb warping" },
+      { name: "Support & Install Guide", meta: "Docs", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/support", group: "Studio", keywords: "support help contact email discord install docs" },
+      { name: "Laminar ID Account", meta: "Vault", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/account", group: "Studio", keywords: "account login vault laminar id" }
     ];
 
     const downloadUrl = window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe";
@@ -552,7 +564,7 @@
           showToast(`Switched to ${next === "dark" ? "Dark" : "Light"} mode`);
         } else if (action === "catalog") {
           close();
-          window.location.href = "/suite.html";
+          window.location.href = "/suite";
         } else if (action === "download") {
           close();
           if (localStorage.getItem(SESSION_HINT_KEY) === "1") {
@@ -560,11 +572,11 @@
             window.location.href = downloadUrl;
           } else {
             trackEvent("download_gate_redirect", { source: "fx_console", product: "speed", page: window.location.pathname });
-            window.location.href = "/account.html?download=speed";
+            window.location.href = "/account?download=speed";
           }
         } else if (action === "support") {
           close();
-          window.location.href = "/support.html";
+          window.location.href = "/support";
         } else if (action === "home") {
           close();
           window.location.href = "/";
@@ -783,7 +795,7 @@
         }
         e.preventDefault();
         trackEvent("download_gate_redirect", { source: "direct_button", product, page: window.location.pathname });
-        window.location.href = `/account.html?download=${encodeURIComponent(product)}`;
+        window.location.href = `/account?download=${encodeURIComponent(product)}`;
       });
     });
   }
@@ -824,7 +836,7 @@
   function initNavSmoothTop() {
     const normalizePage = (pathname) => {
       let p = (pathname || "/").toLowerCase().replace(/\/+$/, "");
-      if (!p || p === "/index.html" || p === "/index") return "/";
+      if (!p || p === "/" || p === "/index") return "/";
       return p.replace(/\.html$/, "");
     };
 

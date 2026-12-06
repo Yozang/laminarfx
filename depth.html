@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Laminar Depth — 16-Bit Z-Depth &amp; Normals for AE</title>
   <meta name="description" content="Laminar Depth extracts flicker-free 16-bit Z-depth maps and surface normal passes from 2D footage inside Adobe After Effects, Premiere &amp; Resolve." />
-  <link rel="canonical" href="https://laminarfx.com/depth.html" />
+  <link rel="canonical" href="https://laminarfx.com/depth" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
-  <meta property="og:url" content="https://laminarfx.com/depth.html" />
+  <meta property="og:url" content="https://laminarfx.com/depth" />
   <meta property="og:title" content="Laminar Depth — 16-Bit Z-Depth &amp; Surface Normals in After Effects" />
   <meta property="og:description" content="Extract clean 16-bit depth maps, 3D relighting normal passes, and lens rack-defocus locally on your GPU." />
   <meta property="og:image" content="https://laminarfx.com/assets/logos/laminar-depth.jpg" />
@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=453" />
+  <link rel="stylesheet" href="css/main.css?v=454" />
   <style>
     :root {
       --accent: var(--c-depth);
@@ -59,14 +59,14 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="/">Overview</a>
-        <a class="nav-link" href="suite.html" aria-current="page">Plugins</a>
-        <a class="nav-link" href="support.html">Support</a>
+        <a class="nav-link" href="/suite" aria-current="page">Plugins</a>
+        <a class="nav-link" href="/support">Support</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
           <span class="theme-toggle__dot"></span><span data-theme-label>Light</span>
         </button>
-        <a class="account-btn" href="account.html">
+        <a class="account-btn" href="/account">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span>Account</span>
         </a>
@@ -75,9 +75,9 @@
     </div>
     <div class="mobile-drawer" data-mobile-drawer>
       <a class="nav-link" href="/">Overview</a>
-      <a class="nav-link" href="suite.html" aria-current="page">Plugins</a>
-      <a class="nav-link" href="support.html">Support</a>
-      <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
+      <a class="nav-link" href="/suite" aria-current="page">Plugins</a>
+      <a class="nav-link" href="/support">Support</a>
+      <a class="btn btn--primary btn--sm" href="/account" style="margin-top:8px;">Sign In / Account</a>
     </div>
   </header>
   <script data-nav-hydrate>(function(){try{if(localStorage.getItem("laminar-session-active")!=="1")return;var p=JSON.parse(localStorage.getItem("laminar-profile-ui")||"null");if(!p||(!p.name&&!p.email))return;var n=(p.name||p.email.split("@")[0]).trim(),t=n.split(/\s+/).filter(Boolean),i=t.length>=2?(t[0][0]+t[1][0]).toUpperCase():n.slice(0,2).toUpperCase();document.querySelectorAll(".account-btn").forEach(function(b){b.dataset.defaultHtml=b.innerHTML;b.classList.add("is-signed-in");var a=document.createElement("span");a.className="account-btn__avatar";if(p.photo&&/^https:\/\//i.test(p.photo)){var m=document.createElement("img");m.src=p.photo;m.alt="";m.referrerPolicy="no-referrer";m.onerror=function(){a.textContent=i};a.appendChild(m)}else{a.textContent=i}var s=document.createElement("span");s.className="account-btn__name";s.textContent=n;b.innerHTML="";b.appendChild(a);b.appendChild(s)})}catch(e){}})();</script>
@@ -86,7 +86,7 @@
     <section class="hero" style="padding-top:40px;">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="suite.html">Plugins</a><span>/</span><span style="color:var(--accent);">Laminar Depth</span>
+          <a href="/suite">Plugins</a><span>/</span><span style="color:var(--accent);">Laminar Depth</span>
         </nav>
 
         <div class="hero-grid">
@@ -227,23 +227,23 @@
           <span>Laminar Labs</span>
         </a>
         <nav class="footer-legal" aria-label="Legal and Pricing">
-          <a href="/pricing.html">Pricing</a>
-          <a href="/terms.html">Terms of Service</a>
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/refund.html">Refund Policy</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/refund">Refund Policy</a>
           <a class="footer-legal__email" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
         </nav>
         <div style="display:flex;gap:18px;font-size:13px;">
-          <a href="glaze.html">Laminar Glaze</a>
-          <a href="speed.html">Laminar Speed</a>
+          <a href="/glaze">Laminar Glaze</a>
+          <a href="/speed">Laminar Speed</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=453"></script>
+  <script src="js/plugins-data.js?v=454"></script>
   <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=453"></script>
+  <script src="js/app.js?v=454"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

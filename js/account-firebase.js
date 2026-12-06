@@ -153,9 +153,9 @@ function friendlyAuthError(err) {
 
 function getActionContinueUrl() {
   if (window.location.origin && /^https?:/i.test(window.location.origin)) {
-    return window.location.origin + "/account.html";
+    return window.location.origin + "/account";
   }
-  return "https://laminarfx.com/account.html";
+  return "https://laminarfx.com/account";
 }
 
 function triggerPendingDownload() {
@@ -406,7 +406,7 @@ function initPortal() {
             Your Laminar ID is ready. Purchased Laminar Glaze and upcoming Laminar Depth machine keys and workstation slots will sync here automatically.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-            <a class="btn btn--secondary btn--sm" href="suite.html">Explore Upcoming Suite</a>
+            <a class="btn btn--secondary btn--sm" href="/suite">Explore Upcoming Suite</a>
           </div>
         </div>
       `;

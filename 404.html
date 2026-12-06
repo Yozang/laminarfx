@@ -12,49 +12,56 @@
       var validPages = {
         "/": "/",
         "/index.html": "/",
-        "/speed.html": "/speed.html",
-        "/suite.html": "/suite.html",
-        "/glaze.html": "/glaze.html",
-        "/restyle.html": "/suite.html",
-        "/depth.html": "/depth.html",
-        "/support.html": "/support.html",
-        "/account.html": "/account.html",
-        "/pricing.html": "/pricing.html",
-        "/terms.html": "/terms.html",
-        "/privacy.html": "/privacy.html",
-        "/refund.html": "/refund.html",
-        "/twixtor-alternative.html": "/twixtor-alternative.html",
-        "/smooth-slow-motion-after-effects.html": "/smooth-slow-motion-after-effects.html",
-        "/free-after-effects-plugins.html": "/free-after-effects-plugins.html",
-        "/ru/laminar-speed-after-effects.html": "/ru/laminar-speed-after-effects.html"
+        "/speed": "/speed",
+        "/speed.html": "/speed",
+        "/suite": "/suite",
+        "/suite.html": "/suite",
+        "/glaze": "/glaze",
+        "/glaze.html": "/glaze",
+        "/restyle": "/suite",
+        "/restyle.html": "/suite",
+        "/depth": "/depth",
+        "/depth.html": "/depth",
+        "/support": "/support",
+        "/support.html": "/support",
+        "/account": "/account",
+        "/account.html": "/account",
+        "/pricing": "/pricing",
+        "/pricing.html": "/pricing",
+        "/terms": "/terms",
+        "/terms.html": "/terms",
+        "/privacy": "/privacy",
+        "/privacy.html": "/privacy",
+        "/refund": "/refund",
+        "/refund.html": "/refund",
+        "/twixtor-alternative": "/twixtor-alternative",
+        "/twixtor-alternative.html": "/twixtor-alternative",
+        "/smooth-slow-motion-after-effects": "/smooth-slow-motion-after-effects",
+        "/smooth-slow-motion-after-effects.html": "/smooth-slow-motion-after-effects",
+        "/free-after-effects-plugins": "/free-after-effects-plugins",
+        "/free-after-effects-plugins.html": "/free-after-effects-plugins",
+        "/ru/laminar-speed-after-effects": "/ru/laminar-speed-after-effects",
+        "/ru/laminar-speed-after-effects.html": "/ru/laminar-speed-after-effects"
       };
       var ampIdx = p.indexOf("&");
       if (ampIdx !== -1) {
-        var base = p.slice(0, ampIdx).toLowerCase() || "/";
+        var base = p.slice(0, ampIdx).toLowerCase().replace(/\/+$/, "") || "/";
         target = validPages[base] || "/";
       } else {
         var clean = p.toLowerCase().replace(/\/+$/, "");
         var map = {
-          "/speed": "/speed.html",
-          "/suite": "/suite.html",
-          "/plugins": "/suite.html",
-          "/glaze": "/glaze.html",
-          "/restyle": "/suite.html",
-          "/depth": "/depth.html",
-          "/support": "/support.html",
-          "/account": "/account.html",
-          "/login": "/account.html",
-          "/pricing": "/pricing.html",
-          "/terms": "/terms.html",
-          "/privacy": "/privacy.html",
-          "/refund": "/refund.html",
-          "/ru": "/ru/laminar-speed-after-effects.html",
-          "/twixtor": "/twixtor-alternative.html",
-          "/twixtor-alternative": "/twixtor-alternative.html",
-          "/smooth-slow-motion-after-effects": "/smooth-slow-motion-after-effects.html",
-          "/free-after-effects-plugins": "/free-after-effects-plugins.html"
+          "/plugins": "/suite",
+          "/restyle": "/suite",
+          "/restyle.html": "/suite",
+          "/login": "/account",
+          "/ru": "/ru/laminar-speed-after-effects",
+          "/twixtor": "/twixtor-alternative"
         };
-        if (map[clean]) target = map[clean] + location.search + location.hash;
+        if (map[clean]) {
+          target = map[clean] + location.search + location.hash;
+        } else if (clean !== p.toLowerCase() && validPages[clean]) {
+          target = validPages[clean] + location.search + location.hash;
+        }
       }
       if (target) {
         window.__laminar404Redirect = true;
@@ -71,7 +78,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css?v=453" />
+  <link rel="stylesheet" href="/css/main.css?v=454" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -99,14 +106,14 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="/">Overview</a>
-        <a class="nav-link" href="/suite.html">Plugins</a>
-        <a class="nav-link" href="/support.html">Support</a>
+        <a class="nav-link" href="/suite">Plugins</a>
+        <a class="nav-link" href="/support">Support</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light or Dark theme">
           <span class="theme-toggle__dot"></span><span data-theme-label>Light</span>
         </button>
-        <a class="account-btn" href="/account.html">
+        <a class="account-btn" href="/account">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span>Account</span>
         </a>
@@ -125,13 +132,13 @@
         </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
           <a class="btn btn--primary" href="/">Return to Overview</a>
-          <a class="btn btn--secondary" href="/suite.html">Browse Plugins</a>
+          <a class="btn btn--secondary" href="/suite">Browse Plugins</a>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="/js/app.js?v=453"></script>
+  <script src="/js/app.js?v=454"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="Native GPU plugins for Adobe After Effects by Laminar Labs: Laminar Glaze filmic color &amp; halation ($29) and Laminar Speed v4.4 free optical flow RSMB." />
   <link rel="canonical" href="https://laminarfx.com/" />
   <link rel="alternate" hreflang="en" href="https://laminarfx.com/" />
-  <link rel="alternate" hreflang="ru" href="https://laminarfx.com/ru/laminar-speed-after-effects.html" />
+  <link rel="alternate" hreflang="ru" href="https://laminarfx.com/ru/laminar-speed-after-effects" />
   <link rel="alternate" hreflang="x-default" href="https://laminarfx.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    if (location.pathname === "/index.html" && history.replaceState) history.replaceState(null, "", "/" + location.search + location.hash);
+    if (location.pathname === "/" && history.replaceState) history.replaceState(null, "", "/" + location.search + location.hash);
     if (localStorage.getItem("laminar-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
   </script>
   <script type="application/ld+json">
@@ -67,8 +67,8 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10, Windows 11",
         "softwareVersion": "4.4",
-        "url": "https://laminarfx.com/speed.html",
-        "downloadUrl": "https://laminarfx.com/account.html?download=speed",
+        "url": "https://laminarfx.com/speed",
+        "downloadUrl": "https://laminarfx.com/account?download=speed",
         "image": "https://laminarfx.com/assets/logos/laminar-speed.jpg",
         "description": "Free GPU DirectML FP16 optical flow and slow-motion plugin for Adobe After Effects. 4-5x faster than Twixtor with built-in RSMB motion blur, Freeze-Frame recovery, and Hard-Cut detection.",
         "publisher": { "@id": "https://laminarfx.com/#organization" },
@@ -111,7 +111,7 @@
   }
   </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=453" />
+  <link rel="stylesheet" href="css/main.css?v=454" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -140,8 +140,8 @@
 
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="/" aria-current="page">Overview</a>
-        <a class="nav-link" href="suite.html">Plugins</a>
-        <a class="nav-link" href="support.html">Support</a>
+        <a class="nav-link" href="/suite">Plugins</a>
+        <a class="nav-link" href="/support">Support</a>
       </nav>
 
       <div class="nav-actions">
@@ -149,7 +149,7 @@
           <span class="theme-toggle__dot"></span>
           <span data-theme-label>Light</span>
         </button>
-        <a class="account-btn" href="account.html">
+        <a class="account-btn" href="/account">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span>Account</span>
         </a>
@@ -159,9 +159,9 @@
 
     <div class="mobile-drawer" data-mobile-drawer>
       <a class="nav-link" href="/" aria-current="page">Overview</a>
-      <a class="nav-link" href="suite.html">Plugins</a>
-      <a class="nav-link" href="support.html">Support</a>
-      <a class="btn btn--primary btn--sm" href="account.html" style="margin-top:8px;">Sign In / Account</a>
+      <a class="nav-link" href="/suite">Plugins</a>
+      <a class="nav-link" href="/support">Support</a>
+      <a class="btn btn--primary btn--sm" href="/account" style="margin-top:8px;">Sign In / Account</a>
     </div>
   </header>
   <script data-nav-hydrate>(function(){try{if(localStorage.getItem("laminar-session-active")!=="1")return;var p=JSON.parse(localStorage.getItem("laminar-profile-ui")||"null");if(!p||(!p.name&&!p.email))return;var n=(p.name||p.email.split("@")[0]).trim(),t=n.split(/\s+/).filter(Boolean),i=t.length>=2?(t[0][0]+t[1][0]).toUpperCase():n.slice(0,2).toUpperCase();document.querySelectorAll(".account-btn").forEach(function(b){b.dataset.defaultHtml=b.innerHTML;b.classList.add("is-signed-in");var a=document.createElement("span");a.className="account-btn__avatar";if(p.photo&&/^https:\/\//i.test(p.photo)){var m=document.createElement("img");m.src=p.photo;m.alt="";m.referrerPolicy="no-referrer";m.onerror=function(){a.textContent=i};a.appendChild(m)}else{a.textContent=i}var s=document.createElement("span");s.className="account-btn__name";s.textContent=n;b.innerHTML="";b.appendChild(a);b.appendChild(s)})}catch(e){}})();</script>
@@ -170,7 +170,7 @@
     <!-- MONUMENTAL CENTERED HERO OVER LIQUID SLOW-MO VIDEO (REAL FOOTAGE FIRST) -->
     <section class="cinema-hero" data-hero-reel style="--accent: var(--c-speed); --accent-glow: var(--c-speed-glow); --accent-soft: var(--c-speed-soft); --accent-border: var(--c-speed-border);">
       <div class="container cinema-hero__copy">
-        <a class="hero-kicker" href="speed.html">
+        <a class="hero-kicker" href="/speed">
           <span class="hero-kicker__tag">
             <span class="hero-kicker__dot" aria-hidden="true"></span>
             <span>FREE · v4.4</span>
@@ -189,7 +189,7 @@
 
         <div class="hero-actions hero-actions--centered">
           <a class="btn btn--primary" href="#instruments">Explore Instruments</a>
-          <a class="btn btn--secondary" href="speed.html#benchmarks">Watch Real Benchmarks</a>
+          <a class="btn btn--secondary" href="/speed#benchmarks">Watch Real Benchmarks</a>
         </div>
 
         <div class="host-strip host-strip--centered">
@@ -248,12 +248,12 @@
               Hover any instrument to preview live motion inside its frame — select to inspect real footage benchmarks, pricing, and installer details.
             </p>
           </div>
-          <a class="btn btn--secondary" href="suite.html">Full Catalog</a>
+          <a class="btn btn--secondary" href="/suite">Full Catalog</a>
         </div>
 
         <div class="suite-grid suite-grid--three stagger">
           <!-- Laminar Speed -->
-          <a class="plugin-card reveal" href="speed.html" data-plugin="speed">
+          <a class="plugin-card reveal" href="/speed" data-plugin="speed">
             <video class="plugin-card__bg-video" src="assets/demos/card-speed.mp4" loop muted playsinline preload="metadata"></video>
             <div class="plugin-card__scrim" aria-hidden="true"></div>
             <div class="plugin-card__content">
@@ -286,7 +286,7 @@
           </a>
 
           <!-- Laminar Glaze -->
-          <a class="plugin-card reveal" href="glaze.html" data-plugin="glaze">
+          <a class="plugin-card reveal" href="/glaze" data-plugin="glaze">
             <video class="plugin-card__bg-video" src="assets/demos/card-glaze.mp4" loop muted playsinline preload="metadata"></video>
             <div class="plugin-card__scrim" aria-hidden="true"></div>
             <div class="plugin-card__content">
@@ -319,7 +319,7 @@
           </a>
 
           <!-- Laminar Depth -->
-          <a class="plugin-card reveal" href="depth.html" data-plugin="depth">
+          <a class="plugin-card reveal" href="/depth" data-plugin="depth">
             <video class="plugin-card__bg-video" src="assets/demos/card-depth.mp4" loop muted playsinline preload="metadata"></video>
             <div class="plugin-card__scrim" aria-hidden="true"></div>
             <div class="plugin-card__content">
@@ -369,7 +369,7 @@
         </div>
 
         <div class="news-feed reveal">
-          <a class="news-item" href="speed.html#changelog">
+          <a class="news-item" href="/speed#changelog">
             <div class="news-meta">
               <span class="news-badge"><span class="news-dot" style="background:var(--c-speed);"></span>FREE RELEASE · v4.4</span>
               <span>NOV 2026</span>
@@ -381,7 +381,7 @@
             <span class="news-action">Download v4.4</span>
           </a>
 
-          <a class="news-item" href="glaze.html">
+          <a class="news-item" href="/glaze">
             <div class="news-meta">
               <span class="news-badge"><span class="news-dot" style="background:var(--c-glaze);"></span>COLOR LAB</span>
               <span>NOV 2026</span>
@@ -393,7 +393,7 @@
             <span class="news-action">Inspect Glaze</span>
           </a>
 
-          <a class="news-item" href="suite.html">
+          <a class="news-item" href="/suite">
             <div class="news-meta">
               <span class="news-badge"><span class="news-dot" style="background:var(--c-brand);"></span>ROADMAP</span>
               <span>Q1 2027</span>
@@ -405,7 +405,7 @@
             <span class="news-action">Host Matrix</span>
           </a>
 
-          <a class="news-item" href="depth.html">
+          <a class="news-item" href="/depth">
             <div class="news-meta">
               <span class="news-badge"><span class="news-dot" style="background:var(--c-depth);"></span>DEPTH PASS</span>
               <span>IN PROGRESS</span>
@@ -490,7 +490,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              <div class="faq-panel__inner">Yes — we build free community instruments alongside fairly priced flagship tools, all accessible cleanly inside your <a href="account.html" style="text-decoration:underline;">Laminar ID Account</a>.</div>
+              <div class="faq-panel__inner">Yes — we build free community instruments alongside fairly priced flagship tools, all accessible cleanly inside your <a href="/account" style="text-decoration:underline;">Laminar ID Account</a>.</div>
             </div>
           </div>
         </div>
@@ -607,20 +607,20 @@
         <div class="footer-col">
           <h4>Instruments</h4>
           <ul>
-            <li><a href="speed.html">Laminar Speed v4.4</a></li>
-            <li><a href="glaze.html">Laminar Glaze v1.0</a></li>
-            <li><a href="depth.html">Laminar Depth</a></li>
-            <li><a href="pricing.html">Pricing &amp; Licensing</a></li>
+            <li><a href="/speed">Laminar Speed v4.4</a></li>
+            <li><a href="/glaze">Laminar Glaze v1.0</a></li>
+            <li><a href="/depth">Laminar Depth</a></li>
+            <li><a href="/pricing">Pricing &amp; Licensing</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Guides &amp; Studio</h4>
           <ul>
-            <li><a href="suite.html">Plugin Catalog</a></li>
-            <li><a href="twixtor-alternative.html">Free Twixtor Alternative</a></li>
-            <li><a href="smooth-slow-motion-after-effects.html">AE Slow-Mo Tutorial</a></li>
-            <li><a href="free-after-effects-plugins.html">Free AE Plugins Guide</a></li>
-            <li><a href="ru/laminar-speed-after-effects.html" hreflang="ru">Laminar Speed (RU)</a></li>
+            <li><a href="/suite">Plugin Catalog</a></li>
+            <li><a href="/twixtor-alternative">Free Twixtor Alternative</a></li>
+            <li><a href="/smooth-slow-motion-after-effects">AE Slow-Mo Tutorial</a></li>
+            <li><a href="/free-after-effects-plugins">Free AE Plugins Guide</a></li>
+            <li><a href="/ru/laminar-speed-after-effects" hreflang="ru">Laminar Speed (RU)</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -637,10 +637,10 @@
       <div class="footer-bottom">
         <span>© 2026 Laminar Labs · laminarfx.com</span>
         <nav class="footer-legal" aria-label="Legal and Pricing">
-          <a href="/pricing.html">Pricing</a>
-          <a href="/terms.html">Terms of Service</a>
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/refund.html">Refund Policy</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/refund">Refund Policy</a>
           <a class="footer-legal__email" href="mailto:support@laminarfx.com">support@laminarfx.com</a>
         </nav>
         <div class="footer-socials">
@@ -653,9 +653,9 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=453"></script>
+  <script src="js/plugins-data.js?v=454"></script>
   <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=453"></script>
+  <script src="js/app.js?v=454"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>
