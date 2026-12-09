@@ -132,6 +132,31 @@ window.LAMINAR_DATA = {
     }
   ],
 
+  /* Laminar Glaze Live Grading Demos (Extensible: add Live-Action & more Anime scenes here) */
+  glazeDemos: [
+    {
+      id: "anime-01",
+      num: "01",
+      name: "Anime Scene I",
+      category: "Anime",
+      sub: "11 Presets · 1080p Source",
+      raw: { label: "Raw Source", src: "/assets/demos/glaze/anime-01/raw.mp4" },
+      presets: [
+        { id: "p01", num: "01", label: "Preset 01", swatch: "#9A865B", src: "/assets/demos/glaze/anime-01/p01.mp4" },
+        { id: "p02", num: "02", label: "Preset 02", swatch: "#C2973E", src: "/assets/demos/glaze/anime-01/p02.mp4" },
+        { id: "p03", num: "03", label: "Preset 03", swatch: "#4E54A8", src: "/assets/demos/glaze/anime-01/p03.mp4" },
+        { id: "p04", num: "04", label: "Preset 04", swatch: "#9E8255", src: "/assets/demos/glaze/anime-01/p04.mp4" },
+        { id: "p05", num: "05", label: "Preset 05", swatch: "#9C8FA8", src: "/assets/demos/glaze/anime-01/p05.mp4" },
+        { id: "p06", num: "06", label: "Preset 06", swatch: "#78B852", src: "/assets/demos/glaze/anime-01/p06.mp4" },
+        { id: "p07", num: "07", label: "Preset 07", swatch: "#4DB8D8", src: "/assets/demos/glaze/anime-01/p07.mp4" },
+        { id: "p08", num: "08", label: "Preset 08", swatch: "#3FA8A2", src: "/assets/demos/glaze/anime-01/p08.mp4" },
+        { id: "p09", num: "09", label: "Preset 09", swatch: "#A94DF0", src: "/assets/demos/glaze/anime-01/p09.mp4" },
+        { id: "p10", num: "10", label: "Preset 10", swatch: "#C87A52", src: "/assets/demos/glaze/anime-01/p10.mp4" },
+        { id: "p11", num: "11", label: "Preset 11", swatch: "#E08C7E", src: "/assets/demos/glaze/anime-01/p11.mp4" }
+      ]
+    }
+  ],
+
   plugins: [
     {
       id: "speed",

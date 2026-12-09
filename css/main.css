@@ -3855,3 +3855,233 @@ html.has-laminar-session [data-profile-footer] { display: block !important; }
   .legal-table td:nth-child(3) { font-size: 12px; color: var(--ink-3); font-family: var(--font-mono); }
   .footer-legal { gap: 8px 14px; font-size: 12px; }
 }
+
+/* ==========================================================================
+   LAMINAR GLAZE — Live Studio Grading Lab & Hero Split Video Monitor
+   ========================================================================== */
+.compare-lab--glaze .compare-tab.is-active {
+  box-shadow: inset 0 -2px 0 var(--c-glaze-glow) !important;
+}
+.compare-lab--glaze .compare-tab__num { color: #FF5B5B !important; }
+.compare-lab--glaze .compare-tag--right { border-color: rgba(255, 56, 56, 0.36); color: #FAF8F4; }
+.compare-lab--glaze .compare-tag--right::before { background: var(--c-glaze-glow); box-shadow: 0 0 9px var(--c-glaze-glow); }
+.compare-lab--glaze .compare-track__fill { background: var(--c-glaze-glow); }
+.compare-lab--glaze .compare-track__thumb { border-color: var(--c-glaze-glow); }
+.compare-lab--glaze .compare-curtain-handle {
+  border-color: rgba(255, 86, 86, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.56), 0 0 18px rgba(255, 31, 31, 0.22);
+}
+
+.glaze-scene-bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--hardware-line);
+  background: #0D0D0C;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.glaze-scene-bar::-webkit-scrollbar { display: none; }
+.glaze-scene-tabs {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+.glaze-scene-tabs .compare-tab {
+  min-width: 190px;
+  border-right: 1px solid var(--hardware-line);
+}
+.glaze-scene-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7D7A72;
+  white-space: nowrap;
+}
+
+.glaze-preset-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hardware-line);
+  background: #121210;
+  flex-wrap: wrap;
+}
+.glaze-preset-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1 1 560px;
+  min-width: 0;
+}
+.glaze-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+  color: #ABA79E;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  transition: all 0.18s var(--ease);
+  white-space: nowrap;
+}
+.glaze-preset-btn:hover {
+  color: #FAF8F4;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.glaze-preset-btn.is-active {
+  color: #FAF8F4;
+  background: rgba(255, 31, 31, 0.16);
+  border-color: rgba(255, 68, 68, 0.56);
+  box-shadow: inset 0 0 0 1px rgba(255, 68, 68, 0.18);
+}
+.glaze-preset-btn--raw.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: none;
+}
+.glaze-preset-btn.is-loading {
+  opacity: 0.72;
+}
+.glaze-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+.glaze-swatch--raw {
+  background: linear-gradient(135deg, #D5D2CA 50%, #55534E 50%);
+}
+
+/* Raw-Only & Full-Grade Stage Modes inside CompareLab */
+.compare-stage[data-view="raw"] .compare-split-wrap { cursor: default; }
+.compare-stage[data-view="raw"] .compare-vid-left { clip-path: inset(0 0% 0 0) !important; }
+.compare-stage[data-view="raw"] .compare-curtain-line,
+.compare-stage[data-view="raw"] .compare-tag--right { opacity: 0; pointer-events: none; }
+
+.compare-stage[data-view="full"] .compare-split-wrap { cursor: default; }
+.compare-stage[data-view="full"] .compare-vid-left { clip-path: inset(0 100% 0 0) !important; }
+.compare-stage[data-view="full"] .compare-curtain-line,
+.compare-stage[data-view="full"] .compare-tag--left { opacity: 0; pointer-events: none; }
+
+.compare-lab--glaze .compare-split-wrap,
+.compare-lab--glaze .compare-dual-wrap {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 600px;
+}
+.compare-lab--glaze .compare-dual-wrap {
+  aspect-ratio: 32 / 9;
+  min-height: 280px;
+}
+
+.compare-raw-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(11, 11, 10, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 68, 68, 0.36);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #F4F1EA;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+.compare-raw-hint__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-glaze-glow);
+  box-shadow: 0 0 8px var(--c-glaze-glow);
+}
+.compare-stage:not([data-view="raw"]) .compare-raw-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hero Live Video Monitor (Replaces Canvas Placeholder on Glaze Page) */
+.monitor-stage--video {
+  aspect-ratio: 16 / 9;
+}
+.monitor-stage--video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.monitor-vid-left { z-index: 2; clip-path: inset(0 0% 0 0); }
+.monitor-vid-right { z-index: 1; }
+.monitor-stage--video .monitor-divider { z-index: 4; transition: opacity 0.2s var(--ease); }
+.monitor-stage--video .monitor-badge { z-index: 5; transition: opacity 0.2s var(--ease); }
+.monitor-stage--video.is-raw-only { cursor: default; }
+.monitor-stage--video.is-raw-only .monitor-vid-left { clip-path: inset(0 0% 0 0) !important; }
+.monitor-stage--video.is-raw-only .monitor-divider,
+.monitor-stage--video.is-raw-only .monitor-badge--right { opacity: 0; }
+.monitor-hero-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 9, 0.80);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 68, 68, 0.34);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #EAE6DE;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+.monitor-stage--video:not(.is-raw-only) .monitor-hero-hint { opacity: 0; }
+.monitor-preset-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.monitor-preset-strip .glaze-preset-btn {
+  padding: 5px 8px;
+  font-size: 10.5px;
+}
+
+@media (max-width: 768px) {
+  .glaze-scene-note { display: none; }
+  .glaze-preset-dock { padding: 10px 12px; gap: 10px; flex-direction: column; align-items: stretch; }
+  .glaze-preset-list { flex: none; width: 100%; }
+  .glaze-preset-dock .seg-group { align-self: flex-start; }
+  .glaze-preset-btn { padding: 6px 9px; font-size: 10.5px; }
+  .compare-lab--glaze .compare-dual-wrap { aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .compare-lab--glaze .compare-dual-pane { aspect-ratio: 16 / 9; }
+  .compare-raw-hint { font-size: 10px; padding: 6px 11px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+  .monitor-hero-hint { font-size: 9.5px; }
+}

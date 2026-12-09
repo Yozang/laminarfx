@@ -424,6 +424,420 @@
     }
   }
 
+  /* 4B. LAMINAR GLAZE LIVE STUDIO GRADING LAB (Raw -> Preset Split Curtain, Multi-Scene Ready) */
+  function initGlazeLab() {
+    const lab = document.querySelector("[data-glaze-lab]");
+    if (!lab || !window.LAMINAR_DATA?.glazeDemos?.length) return;
+
+    const scenes = window.LAMINAR_DATA.glazeDemos;
+    const scenesWrap = lab.querySelector("[data-glaze-scenes]");
+    const presetsWrap = lab.querySelector("[data-glaze-presets]");
+    const viewBtns = lab.querySelectorAll("[data-glaze-view]");
+    const rateBtns = lab.querySelectorAll("[data-glaze-rate]");
+    const playBtn = lab.querySelector("[data-glaze-play]");
+    const track = lab.querySelector("[data-glaze-track]");
+    const fill = lab.querySelector("[data-glaze-fill]");
+    const thumb = lab.querySelector("[data-glaze-thumb]");
+    const timeLabel = lab.querySelector("[data-glaze-time]");
+
+    const stage = lab.querySelector("[data-glaze-stage]");
+    const splitWrap = lab.querySelector("[data-glaze-split-wrap]");
+    const line = lab.querySelector("[data-glaze-line]");
+    const splitLeftVid = lab.querySelector("[data-glaze-left]");
+    const splitRightVid = lab.querySelector("[data-glaze-right]");
+    const splitLeftTag = lab.querySelector("[data-glaze-left-tag]");
+    const splitRightTag = lab.querySelector("[data-glaze-right-tag]");
+
+    const dualLeftVid = lab.querySelector("[data-glaze-dual-left]");
+    const dualRightVid = lab.querySelector("[data-glaze-dual-right]");
+    const dualLeftTag = lab.querySelector("[data-glaze-dual-left-tag]");
+    const dualRightTag = lab.querySelector("[data-glaze-dual-right-tag]");
+
+    let activeScene = scenes[0];
+    let activePreset = null; // null = pure Raw Source on initial load!
+    let preferredPresetView = "split";
+    let viewMode = "raw";
+    let playbackRate = 1.0;
+    let isPlaying = true;
+    let splitPct = 50;
+    let draggingSplit = false;
+    let draggingSeek = false;
+    let loadToken = 0;
+
+    const getPrimaryVid = () => (viewMode === "dual" ? dualLeftVid : splitLeftVid);
+    const getSecondaryVid = () => (viewMode === "dual" ? dualRightVid : splitRightVid);
+
+    function applySplit(pct) {
+      splitPct = Math.max(4, Math.min(96, pct));
+      if (splitLeftVid && viewMode === "split") {
+        splitLeftVid.style.clipPath = `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`;
+      }
+      if (line) line.style.left = `${splitPct.toFixed(2)}%`;
+      if (splitWrap) splitWrap.setAttribute("aria-valuenow", String(Math.round(splitPct)));
+    }
+
+    function updateProgressUI(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (fill) fill.style.width = `${clamped.toFixed(2)}%`;
+      if (thumb) thumb.style.left = `${clamped.toFixed(2)}%`;
+    }
+
+    function syncPlayState() {
+      const inactive = viewMode === "dual" ? [splitLeftVid, splitRightVid] : [dualLeftVid, dualRightVid];
+      inactive.forEach((v) => v && v.pause());
+
+      const vL = getPrimaryVid();
+      const vR = getSecondaryVid();
+      if (vL) {
+        vL.playbackRate = playbackRate;
+        if (isPlaying) vL.play().catch(() => {});
+        else vL.pause();
+      }
+      if (vR) {
+        if (activePreset) {
+          vR.playbackRate = playbackRate;
+          if (isPlaying) vR.play().catch(() => {});
+          else vR.pause();
+        } else {
+          vR.pause();
+        }
+      }
+      if (playBtn) {
+        playBtn.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
+        playBtn.setAttribute("aria-label", isPlaying ? "Pause grading preview" : "Play grading preview");
+      }
+    }
+
+    function updateViewButtons() {
+      viewBtns.forEach((b) => {
+        const disabled = !activePreset;
+        b.disabled = disabled;
+        b.style.opacity = disabled ? "0.34" : "1";
+        b.classList.toggle("is-active", !disabled && b.dataset.glazeView === viewMode);
+      });
+    }
+
+    function applyViewMode(nextMode) {
+      viewMode = activePreset ? nextMode : "raw";
+      if (stage) stage.dataset.view = viewMode;
+      if (viewMode === "split") {
+        applySplit(splitPct);
+      } else if (splitLeftVid) {
+        splitLeftVid.style.clipPath = "";
+      }
+      updateViewButtons();
+      syncPlayState();
+    }
+
+    function renderPresetButtons() {
+      if (!presetsWrap) return;
+      const rawBtn = `
+        <button class="glaze-preset-btn glaze-preset-btn--raw ${!activePreset ? "is-active" : ""}" type="button" data-pick-preset="raw">
+          <span class="glaze-swatch glaze-swatch--raw" aria-hidden="true"></span>
+          <span>Raw</span>
+        </button>`;
+      const presetBtns = activeScene.presets
+        .map((p) => `
+          <button class="glaze-preset-btn ${activePreset && activePreset.id === p.id ? "is-active" : ""}" type="button" data-pick-preset="${p.id}" title="Laminar Glaze ${p.label}">
+            <span class="glaze-swatch" style="background:${p.swatch};" aria-hidden="true"></span>
+            <span>${p.num}</span>
+          </button>`)
+        .join("");
+
+      presetsWrap.innerHTML = rawBtn + presetBtns;
+      presetsWrap.querySelectorAll("[data-pick-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.pickPreset;
+          if (val === "raw") selectPreset(null);
+          else {
+            const found = activeScene.presets.find((p) => p.id === val);
+            if (found) selectPreset(found);
+          }
+        });
+      });
+    }
+
+    function selectPreset(preset) {
+      const token = ++loadToken;
+      const wasRaw = !activePreset;
+      activePreset = preset;
+      renderPresetButtons();
+
+      if (!preset) {
+        applyViewMode("raw");
+        if (splitRightTag) splitRightTag.textContent = "Laminar Glaze";
+        if (dualRightTag) dualRightTag.textContent = "Laminar Glaze";
+        return;
+      }
+
+      const label = `Glaze · ${preset.label}`;
+      if (splitRightTag) splitRightTag.textContent = label;
+      if (dualRightTag) dualRightTag.textContent = label;
+
+      const clickedBtn = presetsWrap?.querySelector(`[data-pick-preset="${preset.id}"]`);
+      if (clickedBtn) clickedBtn.classList.add("is-loading");
+
+      const vPrimary = getPrimaryVid();
+      const targetTime = vPrimary && isFinite(vPrimary.currentTime) ? vPrimary.currentTime : 0;
+
+      const readyHandler = () => {
+        if (token !== loadToken) return;
+        if (clickedBtn) clickedBtn.classList.remove("is-loading");
+        const nowT = getPrimaryVid()?.currentTime ?? targetTime;
+        [splitRightVid, dualRightVid].forEach((v) => {
+          if (v && isFinite(nowT) && v.readyState >= 1) {
+            try { v.currentTime = Math.min(v.duration || nowT, nowT); } catch {}
+          }
+        });
+        if (wasRaw) {
+          splitPct = 50;
+          preferredPresetView = "split";
+        }
+        applyViewMode(preferredPresetView);
+        if (typeof window.laminarTrack === "function") {
+          window.laminarTrack("glaze_preset_select", { scene: activeScene.id, preset: preset.id });
+        }
+      };
+
+      if (splitRightVid) {
+        splitRightVid.onloadeddata = readyHandler;
+        splitRightVid.src = preset.src;
+        splitRightVid.load();
+      }
+      if (dualRightVid) {
+        dualRightVid.src = preset.src;
+        dualRightVid.load();
+      }
+    }
+
+    function selectScene(sceneId) {
+      activeScene = scenes.find((s) => s.id === sceneId) || scenes[0];
+      activePreset = null;
+      loadToken++;
+
+      if (scenesWrap) {
+        scenesWrap.querySelectorAll(".compare-tab").forEach((t) => {
+          t.classList.toggle("is-active", t.dataset.sceneId === activeScene.id);
+        });
+      }
+      if (splitLeftTag) splitLeftTag.textContent = activeScene.raw.label;
+      if (dualLeftTag) dualLeftTag.textContent = activeScene.raw.label;
+
+      [splitLeftVid, dualLeftVid].forEach((v) => {
+        if (!v) return;
+        v.src = activeScene.raw.src;
+        v.currentTime = 0;
+        v.load();
+      });
+      [splitRightVid, dualRightVid].forEach((v) => {
+        if (!v) return;
+        v.pause();
+        v.removeAttribute("src");
+        v.load();
+      });
+
+      renderPresetButtons();
+      applyViewMode("raw");
+    }
+
+    if (scenesWrap) {
+      scenesWrap.innerHTML = scenes
+        .map((s, idx) => `
+          <button class="compare-tab ${idx === 0 ? "is-active" : ""}" type="button" data-scene-id="${s.id}">
+            <span class="compare-tab__num">${s.num}</span>
+            <span class="compare-tab__name">${s.name}</span>
+            <span class="compare-tab__sub">${s.sub}</span>
+          </button>`)
+        .join("");
+      scenesWrap.querySelectorAll(".compare-tab").forEach((btn) => {
+        btn.addEventListener("click", () => selectScene(btn.dataset.sceneId));
+      });
+    }
+
+    if (splitWrap) {
+      const updateSplitFromX = (cx) => {
+        if (viewMode !== "split") return;
+        const rect = splitWrap.getBoundingClientRect();
+        applySplit(((cx - rect.left) / rect.width) * 100);
+      };
+      splitWrap.addEventListener("pointerdown", (e) => {
+        if (viewMode !== "split") return;
+        draggingSplit = true;
+        splitWrap.setPointerCapture(e.pointerId);
+        updateSplitFromX(e.clientX);
+      });
+      splitWrap.addEventListener("pointermove", (e) => { if (draggingSplit) updateSplitFromX(e.clientX); });
+      splitWrap.addEventListener("pointerup", () => { draggingSplit = false; });
+      splitWrap.addEventListener("keydown", (e) => {
+        if (viewMode !== "split") return;
+        if (e.key === "ArrowLeft") { e.preventDefault(); applySplit(splitPct - 4); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); applySplit(splitPct + 4); }
+      });
+    }
+
+    if (track) {
+      const seekFromX = (cx) => {
+        const rect = track.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
+        updateProgressUI(pct * 100);
+        const vL = getPrimaryVid();
+        const vR = getSecondaryVid();
+        const dur = (vL && vL.duration) || 2;
+        const target = pct * dur;
+        if (vL && isFinite(target)) vL.currentTime = target;
+        if (vR && activePreset && vR.readyState >= 1 && isFinite(target)) vR.currentTime = target;
+      };
+      track.addEventListener("pointerdown", (e) => {
+        draggingSeek = true; track.setPointerCapture(e.pointerId); seekFromX(e.clientX);
+      });
+      track.addEventListener("pointermove", (e) => { if (draggingSeek) seekFromX(e.clientX); });
+      track.addEventListener("pointerup", () => { draggingSeek = false; });
+    }
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled || !activePreset) return;
+        const prevT = getPrimaryVid()?.currentTime || 0;
+        preferredPresetView = btn.dataset.glazeView;
+        applyViewMode(preferredPresetView);
+        const nextL = getPrimaryVid();
+        const nextR = getSecondaryVid();
+        if (nextL && nextL.readyState >= 1 && isFinite(prevT)) nextL.currentTime = prevT;
+        if (nextR && nextR.readyState >= 1 && isFinite(prevT)) nextR.currentTime = prevT;
+        syncPlayState();
+      });
+    });
+
+    rateBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playbackRate = parseFloat(btn.dataset.glazeRate) || 1;
+        rateBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        syncPlayState();
+      });
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        syncPlayState();
+      });
+    }
+
+    function syncLoop() {
+      const vL = getPrimaryVid();
+      const vR = getSecondaryVid();
+      if (vL && vL.duration) {
+        if (activePreset && vR && vR.readyState >= 2 && isPlaying && Math.abs(vR.currentTime - vL.currentTime) > 0.04) {
+          vR.currentTime = vL.currentTime;
+        }
+        if (!draggingSeek) updateProgressUI((vL.currentTime / vL.duration) * 100);
+        if (timeLabel) timeLabel.textContent = `${vL.currentTime.toFixed(2)}s / ${vL.duration.toFixed(2)}s`;
+      }
+      requestAnimationFrame(syncLoop);
+    }
+
+    selectScene(scenes[0].id);
+    requestAnimationFrame(syncLoop);
+  }
+
+  /* 4C. GLAZE HERO COMPACT LIVE VIDEO MONITOR (Replaces Fake Canvas Circle) */
+  function initGlazeHeroMonitor() {
+    const shell = document.querySelector("[data-glaze-hero]");
+    if (!shell || !window.LAMINAR_DATA?.glazeDemos?.length) return;
+
+    const scene = window.LAMINAR_DATA.glazeDemos[0];
+    const stage = shell.querySelector("[data-hero-stage]");
+    const vLeft = shell.querySelector("[data-hero-vid-left]");
+    const vRight = shell.querySelector("[data-hero-vid-right]");
+    const divider = shell.querySelector("[data-hero-divider]");
+    const rightBadge = shell.querySelector("[data-hero-right-badge]");
+    const strip = shell.querySelector("[data-hero-preset-strip]");
+    if (!stage || !vLeft || !vRight) return;
+
+    let activePreset = null; // Starts on Raw!
+    let splitPct = 50;
+    let dragging = false;
+    let loadSeq = 0;
+
+    function setSplit(pct) {
+      splitPct = Math.max(6, Math.min(94, pct));
+      if (activePreset) {
+        vLeft.style.clipPath = `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`;
+      } else {
+        vLeft.style.clipPath = "";
+      }
+      if (divider) divider.style.left = `${splitPct.toFixed(2)}%`;
+      stage.setAttribute("aria-valuenow", String(Math.round(splitPct)));
+    }
+
+    const updateFromX = (cx) => {
+      if (!activePreset) return;
+      const rect = stage.getBoundingClientRect();
+      setSplit(((cx - rect.left) / rect.width) * 100);
+    };
+    stage.addEventListener("pointerdown", (e) => {
+      if (!activePreset) return;
+      dragging = true; stage.setPointerCapture(e.pointerId); updateFromX(e.clientX);
+    });
+    stage.addEventListener("pointermove", (e) => { if (dragging) updateFromX(e.clientX); });
+    stage.addEventListener("pointerup", () => { dragging = false; });
+
+    function pickHeroPreset(preset) {
+      const seq = ++loadSeq;
+      activePreset = preset;
+      if (strip) {
+        strip.querySelectorAll("[data-hero-pick]").forEach((b) => {
+          const isMatch = (!preset && b.dataset.heroPick === "raw") || (preset && b.dataset.heroPick === preset.id);
+          b.classList.toggle("is-active", isMatch);
+        });
+      }
+      if (!preset) {
+        stage.classList.add("is-raw-only");
+        vRight.pause();
+        setSplit(50);
+        return;
+      }
+      if (rightBadge) rightBadge.textContent = `Glaze · ${preset.label}`;
+      vRight.onloadeddata = () => {
+        if (seq !== loadSeq) return;
+        try { vRight.currentTime = vLeft.currentTime || 0; } catch {}
+        stage.classList.remove("is-raw-only");
+        setSplit(splitPct);
+        vRight.play().catch(() => {});
+      };
+      vRight.src = preset.src;
+      vRight.load();
+    }
+
+    if (strip) {
+      const featuredIds = ["p01", "p02", "p07", "p08", "p09", "p10"];
+      const featured = featuredIds.map((id) => scene.presets.find((p) => p.id === id)).filter(Boolean);
+      strip.innerHTML =
+        `<button class="glaze-preset-btn glaze-preset-btn--raw is-active" type="button" data-hero-pick="raw"><span class="glaze-swatch glaze-swatch--raw"></span><span>Raw</span></button>` +
+        featured.map((p) => `<button class="glaze-preset-btn" type="button" data-hero-pick="${p.id}" title="${p.label}"><span class="glaze-swatch" style="background:${p.swatch};"></span><span>${p.num}</span></button>`).join("");
+      strip.querySelectorAll("[data-hero-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.heroPick;
+          if (id === "raw") pickHeroPreset(null);
+          else pickHeroPreset(scene.presets.find((p) => p.id === id) || null);
+        });
+      });
+    }
+
+    vLeft.src = scene.raw.src;
+    vLeft.load();
+    vLeft.play().catch(() => {});
+    stage.classList.add("is-raw-only");
+
+    function heroSyncLoop() {
+      if (activePreset && vLeft.readyState >= 2 && vRight.readyState >= 2 && Math.abs(vRight.currentTime - vLeft.currentTime) > 0.045) {
+        vRight.currentTime = vLeft.currentTime;
+      }
+      requestAnimationFrame(heroSyncLoop);
+    }
+    requestAnimationFrame(heroSyncLoop);
+  }
+
   function initVideoReels() {
     document.querySelectorAll("[data-video-reel]").forEach((reel) => {
       const plugin = window.LAMINAR_DATA?.plugins.find((p) => p.id === reel.dataset.videoReel);
@@ -466,6 +880,8 @@
     initHeroReels();
     initCardHoverVideos();
     initCompareLab();
+    initGlazeLab();
+    initGlazeHeroMonitor();
     document.querySelectorAll("[data-instrument-monitor]").forEach((el) => new InstrumentMonitor(el));
     initVideoReels();
   };

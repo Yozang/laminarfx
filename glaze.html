@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=455" />
+  <link rel="stylesheet" href="css/main.css?v=456" />
   <style>
     :root {
       --accent: var(--c-glaze);
@@ -112,8 +112,8 @@
 
             <div class="hero-actions">
               <button class="btn btn--accent" type="button" data-buy-glaze>Pre-Order — $29 USD (Dec 20)</button>
+              <a class="btn btn--secondary" href="#grading-lab">Compare All 11 Presets</a>
               <a class="btn btn--secondary" href="/pricing">Pricing &amp; Licensing</a>
-              <a class="btn btn--secondary" href="#workflow-reel">Workflow Demo Slots</a>
             </div>
 
             <div class="host-strip">
@@ -126,71 +126,99 @@
             </div>
           </div>
 
-          <div class="monitor-shell" data-instrument-monitor="glaze">
+          <div class="monitor-shell" data-glaze-hero>
             <div class="monitor-topbar">
-              <div class="monitor-topbar__left"><span class="monitor-led"></span><span>LAMINAR GLAZE · COLOR FINISHING</span></div>
-              <span>HALATION &amp; ROLL-OFF</span>
+              <div class="monitor-topbar__left"><span class="monitor-led"></span><span>LAMINAR GLAZE · LIVE PRESET MONITOR</span></div>
+              <span>RAW / SPLIT</span>
             </div>
-            <div class="monitor-stage" role="slider" aria-label="Color grade comparison slider" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" tabindex="0">
-              <canvas class="monitor-canvas"></canvas>
-              <div class="monitor-badge monitor-badge--left">Flat Log Source</div>
-              <div class="monitor-badge monitor-badge--right" style="border-color:rgba(255,79,79,0.42);color:#FF8B8B;">Laminar Glaze · Print</div>
-              <div class="monitor-divider"><div class="monitor-handle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></div></div>
+            <div class="monitor-stage monitor-stage--video is-raw-only" data-hero-stage role="slider" aria-label="Laminar Glaze color comparison slider" aria-valuemin="6" aria-valuemax="94" aria-valuenow="50" tabindex="0">
+              <video class="monitor-vid-right" data-hero-vid-right loop muted playsinline></video>
+              <video class="monitor-vid-left" data-hero-vid-left autoplay loop muted playsinline></video>
+              <div class="monitor-badge monitor-badge--left">Raw Source</div>
+              <div class="monitor-badge monitor-badge--right" data-hero-right-badge style="border-color:rgba(255,79,79,0.44);color:#FF9A9A;">Laminar Glaze</div>
+              <div class="monitor-divider" data-hero-divider><div class="monitor-handle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></div></div>
+              <div class="monitor-hero-hint">Pick a preset below to drag split view</div>
             </div>
             <div class="monitor-controls">
-              <div class="seg-group">
-                <button class="seg-btn is-active" type="button" data-inst-mode="default">Warm Print</button>
-                <button class="seg-btn" type="button" data-inst-mode="cool">Nordic Cool</button>
-              </div>
-              <div class="monitor-meta"><span>NATIVE STUDIO · ZERO LAUNCHER BLOAT</span></div>
+              <div class="monitor-preset-strip" data-hero-preset-strip></div>
+              <a class="monitor-meta" href="#grading-lab" style="color:#FF7C7C;text-decoration:underline;">All 11 Presets</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Reserved Workflow Video Reel -->
-    <section class="section" id="workflow-reel">
+    <!-- 01 / FULL-WIDTH INTERACTIVE STUDIO GRADING LAB -->
+    <section class="section" id="grading-lab">
       <div class="container">
         <div class="section-header reveal">
           <div class="section-header__copy">
-            <span class="eyebrow"><span class="eyebrow-bar"></span>01 / WORKFLOW REEL</span>
-            <h2 class="h2">Color pipeline in <em>motion</em>.</h2>
-            <p class="lead">Dedicated 16:9 playback frame reserved for real grading walkthroughs and Before/After clips.</p>
+            <span class="eyebrow"><span class="eyebrow-bar"></span>01 / INTERACTIVE GRADING LAB</span>
+            <h2 class="h2">Raw source vs <em>11 Glaze looks</em> — live.</h2>
+            <p class="lead">Playback starts on the untouched Raw footage. Select any preset (01–11) to activate the synchronized split curtain and drag across real After Effects renders.</p>
           </div>
         </div>
 
-        <div class="reel-shell reveal" data-video-reel="glaze">
-          <div class="reel-head">
-            <span>LAMINAR GLAZE · PROCESS CAPTURE</span>
-            <span data-reel-file>assets/demos/glaze-01.mp4</span>
+        <div class="compare-lab compare-lab--glaze reveal" data-glaze-lab>
+          <div class="glaze-scene-bar">
+            <div class="glaze-scene-tabs" data-glaze-scenes></div>
+            <span class="glaze-scene-note">Live-action &amp; additional scenes adding soon</span>
           </div>
-          <div class="reel-viewport" data-reel-viewport>
-            <video controls loop muted playsinline></video>
-            <div class="reel-standby">
-              <div class="reel-play-ring" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-              <p class="reel-standby__title" data-reel-title>Log-to-Filmic Grade Pass</p>
-              <p class="reel-standby__meta" data-reel-meta>Building natural highlight roll-off and tonal contrast in under 30 seconds.</p>
+
+          <div class="glaze-preset-dock">
+            <div class="glaze-preset-list" data-glaze-presets aria-label="Select Glaze preset"></div>
+            <div class="seg-group" role="group" aria-label="Comparison view mode">
+              <button class="seg-btn" type="button" data-glaze-view="split" disabled>Split</button>
+              <button class="seg-btn" type="button" data-glaze-view="dual" disabled>Side-by-Side</button>
+              <button class="seg-btn" type="button" data-glaze-view="full" disabled>Full Grade</button>
             </div>
           </div>
-          <div class="reel-slots">
-            <button class="reel-slot-btn is-active" type="button" data-reel-slot="0">
-              <span class="reel-slot-btn__num">REEL 01</span>
-              <span class="reel-slot-btn__title">Log-to-Filmic Grade Pass</span>
-              <span class="reel-slot-btn__file">glaze-01.mp4</span>
+
+          <div class="compare-stage" data-glaze-stage data-view="raw">
+            <div class="compare-split-wrap" data-glaze-split-wrap role="slider" aria-label="Drag split curtain between Raw Source and Laminar Glaze" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50" tabindex="0">
+              <video class="compare-vid-right" data-glaze-right loop muted playsinline></video>
+              <video class="compare-vid-left" data-glaze-left autoplay loop muted playsinline></video>
+              <div class="compare-tag compare-tag--left" data-glaze-left-tag>Raw Source</div>
+              <div class="compare-tag compare-tag--right" data-glaze-right-tag>Laminar Glaze</div>
+              <div class="compare-curtain-line" data-glaze-line>
+                <div class="compare-curtain-handle" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg>
+                </div>
+              </div>
+              <div class="compare-raw-hint">
+                <span class="compare-raw-hint__dot" aria-hidden="true"></span>
+                <span>Select any preset (01–11) above to activate Split Curtain</span>
+              </div>
+            </div>
+
+            <div class="compare-dual-wrap">
+              <div class="compare-dual-pane">
+                <video data-glaze-dual-left loop muted playsinline></video>
+                <div class="compare-tag compare-tag--left" data-glaze-dual-left-tag>Raw Source</div>
+              </div>
+              <div class="compare-dual-pane">
+                <video data-glaze-dual-right loop muted playsinline></video>
+                <div class="compare-tag compare-tag--right" data-glaze-dual-right-tag>Laminar Glaze</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-transport">
+            <button class="compare-play-btn" type="button" data-glaze-play aria-label="Pause grading preview">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>
             </button>
-            <button class="reel-slot-btn" type="button" data-reel-slot="1">
-              <span class="reel-slot-btn__num">REEL 02</span>
-              <span class="reel-slot-btn__title">Subtractive Density &amp; Hues</span>
-              <span class="reel-slot-btn__file">glaze-02.mp4</span>
-            </button>
-            <button class="reel-slot-btn" type="button" data-reel-slot="2">
-              <span class="reel-slot-btn__num">REEL 03</span>
-              <span class="reel-slot-btn__title">Optical Halation &amp; Bloom</span>
-              <span class="reel-slot-btn__file">glaze-03.mp4</span>
-            </button>
+            <div class="compare-track" data-glaze-track role="slider" aria-label="Seek timeline" tabindex="0">
+              <div class="compare-track__rail">
+                <div class="compare-track__fill" data-glaze-fill></div>
+                <div class="compare-track__thumb" data-glaze-thumb></div>
+              </div>
+            </div>
+            <span class="mono" data-glaze-time style="font-size:11px;color:#9A968D;min-width:86px;text-align:right;">0.00s / 2.00s</span>
+            <div class="seg-group" role="group" aria-label="Playback speed">
+              <button class="seg-btn is-active" type="button" data-glaze-rate="1">1.0×</button>
+              <button class="seg-btn" type="button" data-glaze-rate="0.5">0.5×</button>
+              <button class="seg-btn" type="button" data-glaze-rate="0.25">0.25×</button>
+            </div>
           </div>
         </div>
       </div>
@@ -274,9 +302,9 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=455"></script>
-  <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=455"></script>
+  <script src="js/plugins-data.js?v=456"></script>
+  <script src="js/demo-engine.js?v=456"></script>
+  <script src="js/app.js?v=456"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>
