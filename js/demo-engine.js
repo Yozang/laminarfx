@@ -424,7 +424,7 @@
     }
   }
 
-  /* 4B. LAMINAR GLAZE LIVE STUDIO GRADING LAB (Raw -> Preset Split Curtain, Multi-Scene Ready) */
+  /* 4B. LAMINAR GLAZE LIVE STUDIO GRADING LAB (Zero-Glitch Double-Buffered + Blob Cached) */
   function initGlazeLab() {
     const lab = document.querySelector("[data-glaze-lab]");
     if (!lab || !window.LAMINAR_DATA?.glazeDemos?.length) return;
@@ -444,17 +444,118 @@
     const splitWrap = lab.querySelector("[data-glaze-split-wrap]");
     const line = lab.querySelector("[data-glaze-line]");
     const splitLeftVid = lab.querySelector("[data-glaze-left]");
-    const splitRightVid = lab.querySelector("[data-glaze-right]");
+    const rightBufA = lab.querySelector("[data-glaze-right-a]");
+    const rightBufB = lab.querySelector("[data-glaze-right-b]");
+    const rightBufs = [rightBufA, rightBufB].filter(Boolean);
     const splitLeftTag = lab.querySelector("[data-glaze-left-tag]");
     const splitRightTag = lab.querySelector("[data-glaze-right-tag]");
+    const loadingPill = lab.querySelector("[data-glaze-loading]");
+    const loadingText = lab.querySelector("[data-glaze-loading-text]");
 
     const dualLeftVid = lab.querySelector("[data-glaze-dual-left]");
     const dualRightVid = lab.querySelector("[data-glaze-dual-right]");
     const dualLeftTag = lab.querySelector("[data-glaze-dual-left-tag]");
     const dualRightTag = lab.querySelector("[data-glaze-dual-right-tag]");
 
+    const blobCache = new Map();
+    const blobPending = new Map();
+
+    function getCachedSrc(url) {
+      if (!url) return Promise.resolve("");
+      if (blobCache.has(url)) return Promise.resolve(blobCache.get(url));
+      if (blobPending.has(url)) return blobPending.get(url);
+      const req = fetch(url)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.blob();
+        })
+        .then((blob) => {
+          const objUrl = URL.createObjectURL(blob);
+          blobCache.set(url, objUrl);
+          blobPending.delete(url);
+          return objUrl;
+        })
+        .catch(() => {
+          blobPending.delete(url);
+          return url;
+        });
+      blobPending.set(url, req);
+      return req;
+    }
+
+    function waitForEvent(el, events, timeoutMs) {
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          events.forEach((ev) => el.removeEventListener(ev, finish));
+          resolve();
+        };
+        const timer = setTimeout(finish, timeoutMs);
+        events.forEach((ev) => el.addEventListener(ev, finish, { once: true }));
+      });
+    }
+
+    function waitPaintedFrame(video, playing) {
+      return new Promise((resolve) => {
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(cap);
+          resolve();
+        };
+        const cap = setTimeout(done, 240);
+        if (playing && typeof video.requestVideoFrameCallback === "function") {
+          video.requestVideoFrameCallback(() => done());
+        } else {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        }
+      });
+    }
+
+    async function loadSyncedVideo(video, src, getTimeFn, shouldPlay, rate, isStale) {
+      if (!video || !src) return false;
+      const sameSrc = video.dataset.loadedSrc === src && video.readyState >= 2;
+      if (!sameSrc) {
+        const readyPromise = waitForEvent(video, ["canplay", "loadeddata", "error"], 12000);
+        video.pause();
+        video.dataset.loadedSrc = src;
+        video.src = src;
+        video.load();
+        await readyPromise;
+        if (isStale()) return false;
+      }
+
+      video.playbackRate = rate;
+      const rawT = getTimeFn();
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 2;
+      const targetT = Math.max(0, Math.min(Math.max(0, dur - 0.02), isFinite(rawT) ? rawT : 0));
+
+      if (Math.abs((video.currentTime || 0) - targetT) > 0.02) {
+        const seekedPromise = waitForEvent(video, ["seeked", "error"], 1600);
+        try { video.currentTime = targetT; } catch {}
+        await seekedPromise;
+        if (isStale()) return false;
+      }
+
+      if (shouldPlay) {
+        await video.play().catch(() => {});
+        if (isStale()) return false;
+      } else {
+        video.pause();
+      }
+
+      await waitPaintedFrame(video, shouldPlay);
+      if (isStale()) return false;
+      return true;
+    }
+
     let activeScene = scenes[0];
-    let activePreset = null; // null = pure Raw Source on initial load!
+    let activePreset = null; // null = pure Raw Source on initial load
+    let pendingPresetId = null;
     let preferredPresetView = "split";
     let viewMode = "raw";
     let playbackRate = 1.0;
@@ -463,9 +564,37 @@
     let draggingSplit = false;
     let draggingSeek = false;
     let loadToken = 0;
+    let activeBufIdx = 0;
+    let loadingTimer = null;
+    let lastSyncMs = 0;
 
+    const getActiveRightBuf = () => rightBufs[activeBufIdx] || null;
+    const getStandbyRightBuf = () => rightBufs[rightBufs.length > 1 ? 1 - activeBufIdx : 0] || null;
     const getPrimaryVid = () => (viewMode === "dual" ? dualLeftVid : splitLeftVid);
-    const getSecondaryVid = () => (viewMode === "dual" ? dualRightVid : splitRightVid);
+    const getSecondaryVid = () => (viewMode === "dual" ? dualRightVid : getActiveRightBuf());
+
+    function setLoadingState(preset) {
+      clearTimeout(loadingTimer);
+      pendingPresetId = preset ? preset.id : null;
+      if (presetsWrap) {
+        presetsWrap.querySelectorAll("[data-pick-preset]").forEach((b) => {
+          b.classList.toggle("is-loading", Boolean(preset && b.dataset.pickPreset === preset.id));
+        });
+      }
+      if (!loadingPill) return;
+      if (!preset) {
+        loadingPill.hidden = true;
+        return;
+      }
+      if (loadingText) loadingText.textContent = `Loading ${preset.label}...`;
+      if (blobCache.has(preset.src)) {
+        loadingPill.hidden = true;
+      } else {
+        loadingTimer = setTimeout(() => {
+          if (pendingPresetId === preset.id && loadingPill) loadingPill.hidden = false;
+        }, 120);
+      }
+    }
 
     function applySplit(pct) {
       splitPct = Math.max(4, Math.min(96, pct));
@@ -483,18 +612,22 @@
     }
 
     function syncPlayState() {
-      const inactive = viewMode === "dual" ? [splitLeftVid, splitRightVid] : [dualLeftVid, dualRightVid];
+      const activeR = getActiveRightBuf();
+      const standbyR = getStandbyRightBuf();
+      if (standbyR && standbyR !== activeR) standbyR.pause();
+
+      const inactive = viewMode === "dual" ? [splitLeftVid, activeR] : [dualLeftVid, dualRightVid];
       inactive.forEach((v) => v && v.pause());
 
       const vL = getPrimaryVid();
       const vR = getSecondaryVid();
-      if (vL) {
+      if (vL && vL.src) {
         vL.playbackRate = playbackRate;
         if (isPlaying) vL.play().catch(() => {});
         else vL.pause();
       }
       if (vR) {
-        if (activePreset) {
+        if (activePreset && vR.src) {
           vR.playbackRate = playbackRate;
           if (isPlaying) vR.play().catch(() => {});
           else vR.pause();
@@ -529,6 +662,15 @@
       syncPlayState();
     }
 
+    function updateActivePresetUI() {
+      if (!presetsWrap) return;
+      presetsWrap.querySelectorAll("[data-pick-preset]").forEach((btn) => {
+        const val = btn.dataset.pickPreset;
+        const isMatch = (!activePreset && val === "raw") || (activePreset && val === activePreset.id);
+        btn.classList.toggle("is-active", isMatch);
+      });
+    }
+
     function renderPresetButtons() {
       if (!presetsWrap) return;
       const rawBtn = `
@@ -546,8 +688,14 @@
 
       presetsWrap.innerHTML = rawBtn + presetBtns;
       presetsWrap.querySelectorAll("[data-pick-preset]").forEach((btn) => {
+        const val = btn.dataset.pickPreset;
+        if (val !== "raw") {
+          btn.addEventListener("pointerenter", () => {
+            const hovered = activeScene.presets.find((p) => p.id === val);
+            if (hovered) getCachedSrc(hovered.src);
+          }, { passive: true });
+        }
         btn.addEventListener("click", () => {
-          const val = btn.dataset.pickPreset;
           if (val === "raw") selectPreset(null);
           else {
             const found = activeScene.presets.find((p) => p.id === val);
@@ -557,63 +705,126 @@
       });
     }
 
-    function selectPreset(preset) {
+    async function activateDualMode(token) {
+      if (!activePreset || !dualLeftVid || !dualRightVid) return;
+      const isStale = () => token !== loadToken;
+      const prevT = splitLeftVid && isFinite(splitLeftVid.currentTime) ? splitLeftVid.currentTime : 0;
+      const [rawSrc, presetSrc] = await Promise.all([
+        getCachedSrc(activeScene.raw.src),
+        getCachedSrc(activePreset.src)
+      ]);
+      if (isStale()) return;
+
+      const ok = await Promise.all([
+        loadSyncedVideo(dualLeftVid, rawSrc, () => prevT, isPlaying, playbackRate, isStale),
+        loadSyncedVideo(dualRightVid, presetSrc, () => prevT, isPlaying, playbackRate, isStale)
+      ]);
+      if (isStale() || !ok[0] || !ok[1]) return;
+
+      applyViewMode("dual");
+    }
+
+    async function selectPreset(preset) {
       const token = ++loadToken;
-      const wasRaw = !activePreset;
-      activePreset = preset;
-      renderPresetButtons();
+      const isStale = () => token !== loadToken;
 
       if (!preset) {
+        setLoadingState(null);
+        activePreset = null;
+        updateActivePresetUI();
         applyViewMode("raw");
         if (splitRightTag) splitRightTag.textContent = "Laminar Glaze";
         if (dualRightTag) dualRightTag.textContent = "Laminar Glaze";
+        rightBufs.forEach((v) => v.pause());
         return;
       }
 
+      if (activePreset && activePreset.id === preset.id && viewMode !== "raw") {
+        setLoadingState(null);
+        return;
+      }
+
+      const wasRaw = !activePreset;
+      setLoadingState(preset);
+
+      const blobUrl = await getCachedSrc(preset.src);
+      if (isStale()) return;
+
       const label = `Glaze · ${preset.label}`;
-      if (splitRightTag) splitRightTag.textContent = label;
-      if (dualRightTag) dualRightTag.textContent = label;
 
-      const clickedBtn = presetsWrap?.querySelector(`[data-pick-preset="${preset.id}"]`);
-      if (clickedBtn) clickedBtn.classList.add("is-loading");
+      if (!wasRaw && viewMode === "dual" && dualRightVid && dualLeftVid) {
+        const ok = await loadSyncedVideo(
+          dualRightVid,
+          blobUrl,
+          () => (dualLeftVid && isFinite(dualLeftVid.currentTime) ? dualLeftVid.currentTime : 0),
+          isPlaying,
+          playbackRate,
+          isStale
+        );
+        if (isStale() || !ok) return;
+        activePreset = preset;
+        setLoadingState(null);
+        updateActivePresetUI();
+        if (splitRightTag) splitRightTag.textContent = label;
+        if (dualRightTag) dualRightTag.textContent = label;
+        updateViewButtons();
+        syncPlayState();
+      } else {
+        const prevBuf = getActiveRightBuf();
+        const canReuseActive = wasRaw && prevBuf && prevBuf.dataset.loadedSrc === blobUrl && prevBuf.readyState >= 2;
+        const targetBuf = canReuseActive ? prevBuf : getStandbyRightBuf();
+        const ok = await loadSyncedVideo(
+          targetBuf,
+          blobUrl,
+          () => (splitLeftVid && isFinite(splitLeftVid.currentTime) ? splitLeftVid.currentTime : 0),
+          isPlaying,
+          playbackRate,
+          isStale
+        );
+        if (isStale() || !ok) return;
 
-      const vPrimary = getPrimaryVid();
-      const targetTime = vPrimary && isFinite(vPrimary.currentTime) ? vPrimary.currentTime : 0;
-
-      const readyHandler = () => {
-        if (token !== loadToken) return;
-        if (clickedBtn) clickedBtn.classList.remove("is-loading");
-        const nowT = getPrimaryVid()?.currentTime ?? targetTime;
-        [splitRightVid, dualRightVid].forEach((v) => {
-          if (v && isFinite(nowT) && v.readyState >= 1) {
-            try { v.currentTime = Math.min(v.duration || nowT, nowT); } catch {}
+        if (!canReuseActive && rightBufs.length > 1) {
+          activeBufIdx = 1 - activeBufIdx;
+          targetBuf.classList.add("is-active-buf");
+          if (prevBuf && prevBuf !== targetBuf) {
+            prevBuf.classList.remove("is-active-buf");
+            prevBuf.pause();
           }
-        });
+        }
+
+        activePreset = preset;
+        setLoadingState(null);
+        updateActivePresetUI();
+        if (splitRightTag) splitRightTag.textContent = label;
+        if (dualRightTag) dualRightTag.textContent = label;
+
         if (wasRaw) {
           splitPct = 50;
           preferredPresetView = "split";
         }
         applyViewMode(preferredPresetView);
-        if (typeof window.laminarTrack === "function") {
-          window.laminarTrack("glaze_preset_select", { scene: activeScene.id, preset: preset.id });
-        }
-      };
+      }
 
-      if (splitRightVid) {
-        splitRightVid.onloadeddata = readyHandler;
-        splitRightVid.src = preset.src;
-        splitRightVid.load();
+      if (typeof window.laminarTrack === "function") {
+        window.laminarTrack("glaze_preset_select", { scene: activeScene.id, preset: preset.id });
       }
-      if (dualRightVid) {
-        dualRightVid.src = preset.src;
-        dualRightVid.load();
-      }
+    }
+
+    function warmInitialPresets(scene, sceneToken) {
+      const toWarm = scene.presets.slice(0, 2);
+      (async () => {
+        for (const p of toWarm) {
+          if (sceneToken !== loadToken) return;
+          await getCachedSrc(p.src);
+        }
+      })();
     }
 
     function selectScene(sceneId) {
       activeScene = scenes.find((s) => s.id === sceneId) || scenes[0];
       activePreset = null;
-      loadToken++;
+      const sceneToken = ++loadToken;
+      setLoadingState(null);
 
       if (scenesWrap) {
         scenesWrap.querySelectorAll(".compare-tab").forEach((t) => {
@@ -623,15 +834,21 @@
       if (splitLeftTag) splitLeftTag.textContent = activeScene.raw.label;
       if (dualLeftTag) dualLeftTag.textContent = activeScene.raw.label;
 
-      [splitLeftVid, dualLeftVid].forEach((v) => {
-        if (!v) return;
-        v.src = activeScene.raw.src;
-        v.currentTime = 0;
-        v.load();
-      });
-      [splitRightVid, dualRightVid].forEach((v) => {
+      if (splitLeftVid) {
+        const cachedRaw = blobCache.get(activeScene.raw.src) || activeScene.raw.src;
+        splitLeftVid.dataset.loadedSrc = cachedRaw;
+        splitLeftVid.src = cachedRaw;
+        splitLeftVid.currentTime = 0;
+        splitLeftVid.load();
+        splitLeftVid.addEventListener("canplaythrough", () => {
+          warmInitialPresets(activeScene, sceneToken);
+        }, { once: true });
+      }
+
+      [...rightBufs, dualLeftVid, dualRightVid].forEach((v) => {
         if (!v) return;
         v.pause();
+        delete v.dataset.loadedSrc;
         v.removeAttribute("src");
         v.load();
       });
@@ -695,16 +912,33 @@
     }
 
     viewBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         if (btn.disabled || !activePreset) return;
+        const nextView = btn.dataset.glazeView;
+        if (nextView === viewMode) return;
         const prevT = getPrimaryVid()?.currentTime || 0;
-        preferredPresetView = btn.dataset.glazeView;
-        applyViewMode(preferredPresetView);
-        const nextL = getPrimaryVid();
-        const nextR = getSecondaryVid();
-        if (nextL && nextL.readyState >= 1 && isFinite(prevT)) nextL.currentTime = prevT;
-        if (nextR && nextR.readyState >= 1 && isFinite(prevT)) nextR.currentTime = prevT;
-        syncPlayState();
+        preferredPresetView = nextView;
+
+        if (nextView === "dual") {
+          const token = ++loadToken;
+          await activateDualMode(token);
+          return;
+        }
+
+        // Switching from dual -> split or full: ensure active right buffer has current preset synced
+        const token = ++loadToken;
+        const isStale = () => token !== loadToken;
+        const activeR = getActiveRightBuf();
+        const presetSrc = await getCachedSrc(activePreset.src);
+        if (isStale()) return;
+
+        if (splitLeftVid && isFinite(prevT) && splitLeftVid.readyState >= 1) {
+          try { splitLeftVid.currentTime = Math.min(splitLeftVid.duration || prevT, prevT); } catch {}
+        }
+        await loadSyncedVideo(activeR, presetSrc, () => prevT, isPlaying, playbackRate, isStale);
+        if (isStale()) return;
+
+        applyViewMode(nextView);
       });
     });
 
@@ -723,12 +957,23 @@
       });
     }
 
-    function syncLoop() {
+    function syncLoop(now) {
       const vL = getPrimaryVid();
       const vR = getSecondaryVid();
       if (vL && vL.duration) {
-        if (activePreset && vR && vR.readyState >= 2 && isPlaying && Math.abs(vR.currentTime - vL.currentTime) > 0.04) {
-          vR.currentTime = vL.currentTime;
+        if (
+          activePreset &&
+          vR &&
+          vR.readyState >= 2 &&
+          isPlaying &&
+          !vL.seeking &&
+          !vR.seeking &&
+          !draggingSeek &&
+          now - lastSyncMs > 220 &&
+          Math.abs(vR.currentTime - vL.currentTime) > 0.065
+        ) {
+          try { vR.currentTime = vL.currentTime; } catch {}
+          lastSyncMs = now;
         }
         if (!draggingSeek) updateProgressUI((vL.currentTime / vL.duration) * 100);
         if (timeLabel) timeLabel.textContent = `${vL.currentTime.toFixed(2)}s / ${vL.duration.toFixed(2)}s`;
@@ -738,104 +983,6 @@
 
     selectScene(scenes[0].id);
     requestAnimationFrame(syncLoop);
-  }
-
-  /* 4C. GLAZE HERO COMPACT LIVE VIDEO MONITOR (Replaces Fake Canvas Circle) */
-  function initGlazeHeroMonitor() {
-    const shell = document.querySelector("[data-glaze-hero]");
-    if (!shell || !window.LAMINAR_DATA?.glazeDemos?.length) return;
-
-    const scene = window.LAMINAR_DATA.glazeDemos[0];
-    const stage = shell.querySelector("[data-hero-stage]");
-    const vLeft = shell.querySelector("[data-hero-vid-left]");
-    const vRight = shell.querySelector("[data-hero-vid-right]");
-    const divider = shell.querySelector("[data-hero-divider]");
-    const rightBadge = shell.querySelector("[data-hero-right-badge]");
-    const strip = shell.querySelector("[data-hero-preset-strip]");
-    if (!stage || !vLeft || !vRight) return;
-
-    let activePreset = null; // Starts on Raw!
-    let splitPct = 50;
-    let dragging = false;
-    let loadSeq = 0;
-
-    function setSplit(pct) {
-      splitPct = Math.max(6, Math.min(94, pct));
-      if (activePreset) {
-        vLeft.style.clipPath = `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`;
-      } else {
-        vLeft.style.clipPath = "";
-      }
-      if (divider) divider.style.left = `${splitPct.toFixed(2)}%`;
-      stage.setAttribute("aria-valuenow", String(Math.round(splitPct)));
-    }
-
-    const updateFromX = (cx) => {
-      if (!activePreset) return;
-      const rect = stage.getBoundingClientRect();
-      setSplit(((cx - rect.left) / rect.width) * 100);
-    };
-    stage.addEventListener("pointerdown", (e) => {
-      if (!activePreset) return;
-      dragging = true; stage.setPointerCapture(e.pointerId); updateFromX(e.clientX);
-    });
-    stage.addEventListener("pointermove", (e) => { if (dragging) updateFromX(e.clientX); });
-    stage.addEventListener("pointerup", () => { dragging = false; });
-
-    function pickHeroPreset(preset) {
-      const seq = ++loadSeq;
-      activePreset = preset;
-      if (strip) {
-        strip.querySelectorAll("[data-hero-pick]").forEach((b) => {
-          const isMatch = (!preset && b.dataset.heroPick === "raw") || (preset && b.dataset.heroPick === preset.id);
-          b.classList.toggle("is-active", isMatch);
-        });
-      }
-      if (!preset) {
-        stage.classList.add("is-raw-only");
-        vRight.pause();
-        setSplit(50);
-        return;
-      }
-      if (rightBadge) rightBadge.textContent = `Glaze · ${preset.label}`;
-      vRight.onloadeddata = () => {
-        if (seq !== loadSeq) return;
-        try { vRight.currentTime = vLeft.currentTime || 0; } catch {}
-        stage.classList.remove("is-raw-only");
-        setSplit(splitPct);
-        vRight.play().catch(() => {});
-      };
-      vRight.src = preset.src;
-      vRight.load();
-    }
-
-    if (strip) {
-      const featuredIds = ["p01", "p02", "p07", "p08", "p09", "p10"];
-      const featured = featuredIds.map((id) => scene.presets.find((p) => p.id === id)).filter(Boolean);
-      strip.innerHTML =
-        `<button class="glaze-preset-btn glaze-preset-btn--raw is-active" type="button" data-hero-pick="raw"><span class="glaze-swatch glaze-swatch--raw"></span><span>Raw</span></button>` +
-        featured.map((p) => `<button class="glaze-preset-btn" type="button" data-hero-pick="${p.id}" title="${p.label}"><span class="glaze-swatch" style="background:${p.swatch};"></span><span>${p.num}</span></button>`).join("");
-      strip.querySelectorAll("[data-hero-pick]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.heroPick;
-          if (id === "raw") pickHeroPreset(null);
-          else pickHeroPreset(scene.presets.find((p) => p.id === id) || null);
-        });
-      });
-    }
-
-    vLeft.src = scene.raw.src;
-    vLeft.load();
-    vLeft.play().catch(() => {});
-    stage.classList.add("is-raw-only");
-
-    function heroSyncLoop() {
-      if (activePreset && vLeft.readyState >= 2 && vRight.readyState >= 2 && Math.abs(vRight.currentTime - vLeft.currentTime) > 0.045) {
-        vRight.currentTime = vLeft.currentTime;
-      }
-      requestAnimationFrame(heroSyncLoop);
-    }
-    requestAnimationFrame(heroSyncLoop);
   }
 
   function initVideoReels() {
@@ -881,7 +1028,6 @@
     initCardHoverVideos();
     initCompareLab();
     initGlazeLab();
-    initGlazeHeroMonitor();
     document.querySelectorAll("[data-instrument-monitor]").forEach((el) => new InstrumentMonitor(el));
     initVideoReels();
   };
