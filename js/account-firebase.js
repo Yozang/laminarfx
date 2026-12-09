@@ -33,6 +33,7 @@ import {
 const SESSION_HINT_KEY = "laminar-session-active";
 const PROFILE_UI_KEY = "laminar-profile-ui";
 const DISPATCH_KEY = "laminar-dispatch-email";
+const PREORDER_RECEIPT_KEY = "laminar-preorder-receipt";
 
 const PRODUCT_META = {
   speed: { name: "Laminar Speed", logo: "assets/logos/laminar-speed.jpg", accent: "var(--c-speed)", soft: "var(--c-speed-soft)", border: "var(--c-speed-border)" },
@@ -74,6 +75,7 @@ function uiSyncNavbar(profile) {
     if (profile && (profile.name || profile.email)) {
       localStorage.setItem(SESSION_HINT_KEY, "1");
       localStorage.setItem(PROFILE_UI_KEY, JSON.stringify({
+        uid: profile.uid || "",
         name: profile.name || "",
         email: profile.email || "",
         photo: profile.photo || "",
@@ -234,6 +236,9 @@ function initPortal() {
   const statLicensesEl = profileShell.querySelector("[data-stat-licenses]");
   const tabLicenseCountEl = profileShell.querySelector("[data-tab-license-count]");
   const verifyBanner = profileShell.querySelector("[data-verify-banner]");
+  const preorderBanner = profileShell.querySelector("[data-preorder-banner]");
+  const preorderBannerDesc = profileShell.querySelector("[data-preorder-banner-desc]");
+  const preorderPaymentIdEl = profileShell.querySelector("[data-preorder-payment-id]");
   const resendVerifyBtn = profileShell.querySelector("[data-resend-verify]");
   const refreshVerifyBtn = profileShell.querySelector("[data-refresh-verify]");
   const licensesRoot = profileShell.querySelector("[data-vault-licenses]");
@@ -388,8 +393,67 @@ function initPortal() {
     }
   }
 
-  function renderLicenses(items) {
-    const count = items ? items.length : 0;
+  function readPreorderReceipt() {
+    try {
+      const raw = localStorage.getItem(PREORDER_RECEIPT_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function capturePreorderReturnFromUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("preorder") !== "success") return null;
+      const status = (params.get("status") || "succeeded").toLowerCase();
+      if (status === "failed" || status === "cancelled" || status === "canceled") return null;
+      const paymentId = (params.get("payment_id") || params.get("order_id") || "").trim().slice(0, 80);
+      let email = (params.get("email") || "").trim().toLowerCase();
+      if (!email) {
+        try {
+          const pending = JSON.parse(sessionStorage.getItem("laminar-pending-preorder") || "null");
+          if (pending && pending.email) email = String(pending.email).trim().toLowerCase();
+        } catch {}
+      }
+      const receipt = {
+        productId: "glaze",
+        productName: "Laminar Glaze v1.0",
+        releaseDate: "December 20, 2026",
+        paymentId,
+        email,
+        status: "preorder",
+        ts: Date.now()
+      };
+      localStorage.setItem(PREORDER_RECEIPT_KEY, JSON.stringify(receipt));
+      ["preorder", "payment_id", "order_id", "status", "email"].forEach((k) => params.delete(k));
+      const rest = params.toString();
+      const nextUrl = window.location.pathname + (rest ? `?${rest}` : "") + window.location.hash;
+      if (history.replaceState) history.replaceState(null, "", nextUrl);
+      uiTrack("purchase_preorder_complete", { product: "laminar_glaze_v1", price: 29, currency: "USD", has_payment_id: Boolean(paymentId) });
+      return receipt;
+    } catch {
+      return null;
+    }
+  }
+
+  function renderLicenses(items, userEmail) {
+    const list = Array.isArray(items) ? items.slice() : [];
+    const localReceipt = readPreorderReceipt();
+    const hasGlazeInDb = list.some((l) => String(l.productId || l.product || "").toLowerCase().includes("glaze"));
+    if (!hasGlazeInDb && localReceipt && (!localReceipt.email || !userEmail || localReceipt.email.toLowerCase() === userEmail.toLowerCase())) {
+      list.unshift({
+        productId: "glaze",
+        productName: "Laminar Glaze v1.0 — Early Bird Pre-Order",
+        plan: "Perpetual v1.x · Pre-Order",
+        status: "preorder_pending_sync",
+        orderId: localReceipt.paymentId || "",
+        releaseDate: localReceipt.releaseDate || "December 20, 2026",
+        maxSeats: 2
+      });
+    }
+
+    const count = list.length;
     if (statLicensesEl) statLicensesEl.textContent = String(count);
     if (tabLicenseCountEl) tabLicenseCountEl.textContent = String(count);
 
@@ -403,17 +467,18 @@ function initPortal() {
           </div>
           <p class="vault-empty-title">No paid licenses on this account yet</p>
           <p class="vault-empty-desc">
-            Your Laminar ID is ready. Purchased Laminar Glaze and upcoming Laminar Depth machine keys and workstation slots will sync here automatically.
+            Your Laminar ID is ready. Pre-ordered Laminar Glaze v1.0 licenses (releasing December 20, 2026) and future instruments sync here automatically.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-            <a class="btn btn--secondary btn--sm" href="/suite">Explore Upcoming Suite</a>
+            <a class="btn btn--primary btn--sm" href="/pricing">Pre-Order Glaze — $29</a>
+            <a class="btn btn--secondary btn--sm" href="/suite">Explore Suite</a>
           </div>
         </div>
       `;
       return;
     }
 
-    licensesRoot.innerHTML = items.map((lic) => {
+    licensesRoot.innerHTML = list.map((lic) => {
       const rawPid = String(lic.productId || lic.product || "suite").toLowerCase();
       const pid = rawPid.includes("glaze") ? "glaze"
         : rawPid.includes("speed") ? "speed"
@@ -424,22 +489,37 @@ function initPortal() {
       const plan = escapeHtml(lic.plan || "Perpetual v1.x");
       const status = String(lic.status || "active").toLowerCase();
       const isActive = status === "active";
+      const isPreorder = status === "preorder" || status === "preorder_pending_sync";
+      const releaseDate = escapeHtml(lic.releaseDate || "December 20, 2026");
+      const orderRef = escapeHtml(String(lic.orderId || "").replace(/^dodo:/i, ""));
       const key = String(lic.licenseKey || "");
       const maskedKey = !key && lic.keyLast4 ? `LMNR-••••-••••-••••-${String(lic.keyLast4).toUpperCase()}` : "";
       const maxMachines = Number(lic.maxSeats || lic.maxMachines || 2);
       const seatsArr = Array.isArray(lic.seats) ? lic.seats : (Array.isArray(lic.machines) ? lic.machines : []);
       const downloadUrl = typeof lic.downloadUrl === "string" && /^https:\/\//i.test(lic.downloadUrl) ? lic.downloadUrl : "";
 
-      const machinesHtml = seatsArr.length > 0
+      const badgeLabel = isActive ? "Active" : (isPreorder ? "Pre-Order · Dec 20" : escapeHtml(status));
+      const badgeStyle = (isActive || isPreorder)
+        ? `background:${meta.soft};color:${meta.accent};border-color:${meta.border};`
+        : `background:var(--bg-subtle);color:var(--ink-3);border-color:var(--line-strong);`;
+
+      const machinesHtml = isPreorder
         ? `<div class="vault-machines">
-             <span class="vault-machines__label">Activated Workstations (${seatsArr.length} / ${maxMachines})</span>
-             <ul class="vault-machines__list">
-               ${seatsArr.map((m, i) => `<li>${escapeHtml(typeof m === "string" ? m : (m.pcLabel || m.name || `Workstation ${i + 1}`))}</li>`).join("")}
-             </ul>
+             <span class="vault-machines__label">Scheduled Delivery: ${releaseDate}${orderRef ? ` · Order ${orderRef}` : ""}</span>
+             <p style="margin:6px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55;">
+               Your perpetual 2-PC license key (<code>LMNR-...</code>) and Windows installer will unlock right here and arrive by email on <strong>${releaseDate}</strong>. Official receipt sent by Dodo Payments.
+             </p>
            </div>`
-        : `<div class="vault-machines">
-             <span class="vault-machines__label">Workstation Activations: 0 / ${maxMachines} used · Ready for activation inside After Effects</span>
-           </div>`;
+        : (seatsArr.length > 0
+          ? `<div class="vault-machines">
+               <span class="vault-machines__label">Activated Workstations (${seatsArr.length} / ${maxMachines})</span>
+               <ul class="vault-machines__list">
+                 ${seatsArr.map((m, i) => `<li>${escapeHtml(typeof m === "string" ? m : (m.pcLabel || m.name || `Workstation ${i + 1}`))}</li>`).join("")}
+               </ul>
+             </div>`
+          : `<div class="vault-machines">
+               <span class="vault-machines__label">Workstation Activations: 0 / ${maxMachines} used · Ready for activation inside After Effects</span>
+             </div>`);
 
       return `
         <div class="vault-card">
@@ -451,7 +531,7 @@ function initPortal() {
                 <div class="mono" style="font-size:11px;color:var(--ink-3);text-transform:uppercase;">${plan} · ${maxMachines} PCs</div>
               </div>
             </div>
-            <span class="pill-status" style="background:${isActive ? meta.soft : "var(--bg-subtle)"};color:${isActive ? meta.accent : "var(--ink-3)"};border-color:${isActive ? meta.border : "var(--line-strong)"};">${isActive ? "Active" : escapeHtml(status)}</span>
+            <span class="pill-status" style="${badgeStyle}">${badgeLabel}</span>
           </div>
           ${key ? `
             <div class="checksum-inline" style="margin:0 0 12px;">
@@ -514,8 +594,10 @@ function initPortal() {
       } catch {}
     }
 
-    renderLicenses(Array.from(found.values()));
+    renderLicenses(Array.from(found.values()), user.email || "");
   }
+
+  let freshPreorderReceipt = null;
 
   async function renderProfile(user) {
     currentUser = user;
@@ -535,7 +617,7 @@ function initPortal() {
     const joinedText = formatJoined(user.metadata && user.metadata.creationTime);
     const verified = Boolean(user.emailVerified);
 
-    uiSyncNavbar({ name: initialName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText, verified });
+    uiSyncNavbar({ uid: user.uid, name: initialName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText, verified });
     renderAvatar(avatarEl, initialName, email, user.photoURL || "");
 
     if (vaultNameEl) vaultNameEl.textContent = initialName;
@@ -569,7 +651,18 @@ function initPortal() {
     if (vaultNameEl) vaultNameEl.textContent = resolvedName;
     if (settingsNameInput) settingsNameInput.value = resolvedName;
     renderAvatar(avatarEl, resolvedName, email, user.photoURL || "");
-    uiSyncNavbar({ name: resolvedName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText, verified });
+    uiSyncNavbar({ uid: user.uid, name: resolvedName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText, verified });
+
+    if (freshPreorderReceipt && preorderBanner) {
+      preorderBanner.hidden = false;
+      if (preorderPaymentIdEl && freshPreorderReceipt.paymentId) {
+        preorderPaymentIdEl.textContent = `Order ${freshPreorderReceipt.paymentId}`;
+        preorderPaymentIdEl.hidden = false;
+      }
+      switchProfileTab("licenses");
+      uiToast("Laminar Glaze v1.0 Pre-Order confirmed!");
+      freshPreorderReceipt = null;
+    }
 
     if (dispatchToggle) dispatchToggle.checked = Boolean(profile.dispatchOptIn);
     if (dispatchHint) {
@@ -878,11 +971,25 @@ function initPortal() {
   setMode("signin");
   switchProfileTab("instruments");
 
-  // Show download gate banner if redirected while logged out
+  // Capture Dodo Payments Pre-Order return (?preorder=success&payment_id=...)
+  freshPreorderReceipt = capturePreorderReturnFromUrl();
+
+  // Show download gate banner or pre-order sign-in guidance if logged out
   try {
     const params = new URLSearchParams(window.location.search);
     if (downloadGateBanner && params.get("download") === "speed") {
       downloadGateBanner.hidden = false;
+    }
+    if (freshPreorderReceipt) {
+      if (freshPreorderReceipt.email && emailInput && !emailInput.value) {
+        emailInput.value = freshPreorderReceipt.email;
+      }
+      const orderTag = freshPreorderReceipt.paymentId ? ` (${freshPreorderReceipt.paymentId})` : "";
+      setAlert(
+        authAlert,
+        "success",
+        `Pre-Order Confirmed${orderTag}! Sign in or create your Laminar ID using your checkout email so your Laminar Glaze v1.0 key & installer sync to your Vault on December 20, 2026.`
+      );
     }
   } catch {}
 

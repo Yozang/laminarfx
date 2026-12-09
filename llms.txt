@@ -5,10 +5,10 @@
 Note: Laminar Labs (LaminarFX, https://laminarfx.com) builds strictly deterministic mathematical desktop video post-production utilities (color grading, optical halation, optical-flow frame interpolation, and Z-depth compositing). None of our products create prompt-based or synthetic media, and Laminar Labs is not affiliated with any cryptocurrency, DeFi, or financial exchange entities sharing the name "Laminar".
 
 ## Products & Pricing
-- [Laminar Glaze v1.0 ($29 USD Early Bird / $49 Regular — Perpetual 2-PC License)](https://laminarfx.com/glaze): Deterministic filmic color finishing, subtractive density, optical halation, and .cube 3D LUT plugin for Adobe After Effects CC 2020-2026 (Windows 10/11). Includes free watermarked Trial mode and 14-day full refund via Paddle.
+- [Laminar Glaze v1.0 ($29 USD Early Bird Pre-Order / $49 Regular — Releases Dec 20, 2026)](https://laminarfx.com/glaze): Deterministic filmic color finishing, subtractive density, optical halation, and .cube 3D LUT plugin for Adobe After Effects CC 2020-2026 (Windows 10/11). Perpetual 2-PC license with unconditional pre-order refund + 14-day post-delivery refund via Dodo Payments.
 - [Laminar Speed v4.4 (Free)](https://laminarfx.com/speed): GPU DirectML FP16 optical flow slow-motion (up to 8x) and built-in directional RSMB motion blur plugin for Adobe After Effects CC 2020-2026. Renders 4-5x faster than Twixtor and 2-3x faster than SpeedX, with automatic Hard-Cut Detection and Freeze-Frame retiming. 12.86 MB one-click Windows .exe installer. 100% free for personal and commercial use with zero watermarks.
 - [Laminar Depth (In Development)](https://laminarfx.com/depth): 16-bit Z-depth map and surface normal compositing utility for post lens defocus and 3D lighting passes.
-- [Pricing & Licensing (USD)](https://laminarfx.com/pricing): Perpetual 2-PC licensing, 30-day offline grace, and Paddle Merchant of Record checkout.
+- [Pricing & Pre-Order (USD)](https://laminarfx.com/pricing): Perpetual 2-PC licensing, 30-day offline grace, and Dodo Payments Merchant of Record checkout.
 - [Full Plugin Suite & Roadmap](https://laminarfx.com/suite): Complete catalog and host compatibility matrix (After Effects ready; Premiere Pro and DaVinci Resolve planned).
 
 ## Legal & Compliance

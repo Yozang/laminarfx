@@ -30,11 +30,13 @@ window.LAMINAR_DATA = {
     ymId: 114784198
   },
 
-  paddle: {
-    enabled: false,
-    environment: "production",
-    clientToken: "",
-    glazePriceId: "pri_01m8vdt0rgqfbx1eq4084497fb"
+  dodo: {
+    enabled: true,
+    mode: "live",
+    glazeProductId: "pdt_0NtjgVU7hI6kYnKyXeEOB",
+    releaseDate: "December 20, 2026",
+    isPreorder: true,
+    checkoutBaseUrl: "https://checkout.dodopayments.com/buy/"
   },
 
   firebase: {

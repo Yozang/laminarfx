@@ -361,7 +361,7 @@
         keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic lut" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
       })),
       { name: "All Plugins Catalog", meta: "Suite", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/suite", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
-      { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing", group: "Studio", keywords: "pricing buy purchase glaze license paddle refund terms" },
+      { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing", group: "Studio", keywords: "pricing buy purchase preorder glaze license dodo refund terms" },
       { name: "Free Twixtor Alternative", meta: "Compare", logo: "/assets/logos/laminar-speed.jpg", href: "/twixtor-alternative", group: "Studio", keywords: "twixtor speedx alternative comparison benchmark free" },
       { name: "AE Slow-Mo Tutorial", meta: "Guide", logo: "/assets/logos/laminar-speed.jpg", href: "/smooth-slow-motion-after-effects", group: "Studio", keywords: "tutorial smooth slow motion 60fps velocity rsmb warping" },
       { name: "Support & Install Guide", meta: "Docs", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/support", group: "Studio", keywords: "support help contact email discord install docs" },
@@ -614,14 +614,26 @@
     const noteEl = backdrop.querySelector("[data-glaze-checkout-note]");
 
     const openModal = () => {
+      let cached = null;
       try {
-        const cached = JSON.parse(localStorage.getItem(PROFILE_UI_KEY) || "null");
+        cached = JSON.parse(localStorage.getItem(PROFILE_UI_KEY) || "null");
         if (cached && cached.email && emailInput && !emailInput.value) {
           emailInput.value = cached.email;
         }
       } catch {}
+      const idHint = backdrop.querySelector("[data-checkout-id-status]");
+      if (idHint) {
+        if (cached && cached.email && cached.uid) {
+          idHint.innerHTML = `<span style="color:var(--c-speed);font-weight:600;">●</span> Linked to Laminar ID <strong>${cached.email.replace(/[<>&"]/g, "")}</strong> — your license syncs to your Vault automatically.`;
+          idHint.hidden = false;
+        } else {
+          idHint.innerHTML = `Use your <strong>Laminar ID email</strong> (or sign up with the same email later) so your Glaze license syncs to your Account Vault on Dec 20.`;
+          idHint.hidden = false;
+        }
+      }
       backdrop.classList.add("is-open");
-      trackEvent("begin_checkout", { product: "laminar_glaze_v1", price: 29, currency: "USD" });
+      if (emailInput) setTimeout(() => emailInput.focus(), 60);
+      trackEvent("begin_checkout", { product: "laminar_glaze_v1", price: 29, currency: "USD", preorder: true });
     };
 
     document.querySelectorAll("[data-buy-glaze]").forEach((btn) => {
@@ -647,14 +659,42 @@
         const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
         if (!email) return;
 
-        const paddleCfg = window.LAMINAR_DATA && window.LAMINAR_DATA.paddle;
-        if (paddleCfg && paddleCfg.enabled && paddleCfg.glazePriceId && window.Paddle && window.Paddle.Checkout) {
-          backdrop.classList.remove("is-open");
-          window.Paddle.Checkout.open({
-            items: [{ priceId: paddleCfg.glazePriceId, quantity: 1 }],
-            customer: { email },
-            customData: { email, product: "laminar_glaze_v1" }
-          });
+        const dodoCfg = window.LAMINAR_DATA && window.LAMINAR_DATA.dodo;
+        if (dodoCfg && dodoCfg.enabled && dodoCfg.glazeProductId) {
+          let cached = null;
+          try { cached = JSON.parse(localStorage.getItem(PROFILE_UI_KEY) || "null"); } catch {}
+
+          const params = new URLSearchParams();
+          params.set("quantity", "1");
+          params.set("email", email);
+          const returnOrigin = /^https?:\/\/laminarfx\.com$/i.test(window.location.origin)
+            ? window.location.origin
+            : "https://laminarfx.com";
+          params.set("redirect_url", `${returnOrigin}/account?preorder=success`);
+          params.set("metadata_product", "laminar_glaze_v1");
+          params.set("metadata_order_type", dodoCfg.isPreorder ? "preorder_dec20" : "launch_v1");
+          params.set("metadata_laminar_email", email);
+          if (cached && cached.uid && cached.email && cached.email.toLowerCase() === email) {
+            params.set("metadata_firebase_uid", cached.uid);
+          }
+
+          try {
+            sessionStorage.setItem("laminar-pending-preorder", JSON.stringify({
+              email,
+              uid: (cached && cached.uid) || "",
+              ts: Date.now()
+            }));
+          } catch {}
+
+          const base = dodoCfg.checkoutBaseUrl || "https://checkout.dodopayments.com/buy/";
+          const checkoutUrl = `${base}${encodeURIComponent(dodoCfg.glazeProductId)}?${params.toString()}`;
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Opening Secure Checkout...";
+          }
+          trackEvent("dodo_checkout_redirect", { product: "laminar_glaze_v1", price: 29, currency: "USD", linked_uid: Boolean(cached && cached.uid) });
+          window.location.href = checkoutUrl;
           return;
         }
 
@@ -672,7 +712,7 @@
           localStorage.setItem(DISPATCH_KEY, email);
           trackEvent("glaze_early_bird_reserve", { email_set: true });
           if (noteEl) {
-            noteEl.innerHTML = `<strong>Early Bird ($29 USD) reserved for ${email}.</strong> Confirm the link in your inbox — your direct Paddle checkout link will be sent the moment Laminar Glaze v1.0 checkout goes live.`;
+            noteEl.innerHTML = `<strong>Early Bird ($29 USD) reserved for ${email}.</strong> Confirm the link in your inbox — your direct checkout link will arrive ahead of the December 20 release.`;
           }
           showToast("Early Bird ($29) access reserved — check your inbox");
         } else {

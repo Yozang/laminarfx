@@ -19,7 +19,7 @@
     if (localStorage.getItem("laminar-session-active") === "1") document.documentElement.classList.add("has-laminar-session");
   </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=454" />
+  <link rel="stylesheet" href="css/main.css?v=455" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -247,6 +247,20 @@
         </div>
       </div>
 
+      <!-- Pre-Order Confirmed Banner (shown when returning from Dodo Payments checkout) -->
+      <div class="vault-card" data-preorder-banner hidden style="border-color:var(--c-glaze-border);background:var(--c-glaze-soft);margin-bottom:20px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <span class="eyebrow" style="color:var(--c-glaze);"><span class="eyebrow-bar" style="background:var(--c-glaze);"></span>EARLY BIRD PRE-ORDER CONFIRMED</span>
+            <h2 class="h3" style="margin:6px 0 4px;">Laminar Glaze v1.0 — Reserved for December 20, 2026</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-2);" data-preorder-banner-desc>
+              Thank you for pre-ordering! Your perpetual 2-PC license key (<code>LMNR-...</code>) and Windows installer will appear in <strong>Licenses &amp; Machines</strong> and your email on <strong>December 20, 2026</strong>.
+            </p>
+          </div>
+          <span class="pill-status" data-preorder-payment-id style="background:var(--bg-surface);color:var(--ink-1);border-color:var(--c-glaze-border);" hidden></span>
+        </div>
+      </div>
+
       <!-- Dashboard Workspace Navigation Tabs -->
       <nav class="profile-nav" role="tablist" aria-label="Profile sections">
         <button class="profile-tab is-active" type="button" role="tab" aria-selected="true" data-profile-tab="instruments">
@@ -313,7 +327,7 @@
           <a class="profile-upcoming-card" href="/glaze">
             <div class="profile-upcoming-card__top">
               <div class="plugin-medallion" style="width:42px;height:42px;"><img src="assets/logos/laminar-glaze.jpg" alt="Laminar Glaze" /></div>
-              <span class="pill-status" style="background:var(--c-glaze-soft);color:var(--c-glaze);border-color:var(--c-glaze-border);">$29 Early Bird</span>
+              <span class="pill-status" style="background:var(--c-glaze-soft);color:var(--c-glaze);border-color:var(--c-glaze-border);">Pre-Order · $29 (Dec 20)</span>
             </div>
             <div>
               <h3 class="profile-upcoming-card__title">Laminar Glaze v1.0</h3>
@@ -354,7 +368,7 @@
               When paid Laminar instruments ship, every license is tied cleanly to your Laminar ID without invasive background software.
             </p>
             <ul class="profile-arch-list">
-              <li><span class="profile-arch-dot"></span><span><strong>Ed25519 offline tokens:</strong> activate once inside After Effects, then work completely offline forever.</span></li>
+              <li><span class="profile-arch-dot"></span><span><strong>ECDSA P-256 offline tokens:</strong> activate once inside After Effects, then work offline for up to 30 days with silent refreshes.</span></li>
               <li><span class="profile-arch-dot"></span><span><strong>Multi-machine flexibility:</strong> move seats between your home rig and studio workstation directly from this tab.</span></li>
               <li><span class="profile-arch-dot"></span><span><strong>Zero launcher bloat:</strong> no always-running cloud daemon or telemetry tray apps.</span></li>
             </ul>
@@ -510,9 +524,9 @@
     })();
   </script>
 
-  <script src="js/plugins-data.js?v=454"></script>
-  <script src="js/app.js?v=454"></script>
-  <script type="module" src="js/account-firebase.js?v=454"></script>
+  <script src="js/plugins-data.js?v=455"></script>
+  <script src="js/app.js?v=455"></script>
+  <script type="module" src="js/account-firebase.js?v=455"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

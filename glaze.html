@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laminar Glaze v1.0 — Filmic Color &amp; Halation for AE</title>
-  <meta name="description" content="Laminar Glaze v1.0: native 32-bit filmic color grading, subtractive density, and optical halation for After Effects ($29 Early Bird, 2-PC perpetual)." />
+  <title>Laminar Glaze v1.0 — Pre-Order ($29, Dec 20) for AE</title>
+  <meta name="description" content="Pre-order Laminar Glaze v1.0 ($29 Early Bird, releases Dec 20): native 32-bit filmic color grading and optical halation for After Effects (2 PCs)." />
   <link rel="canonical" href="https://laminarfx.com/glaze" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=454" />
+  <link rel="stylesheet" href="css/main.css?v=455" />
   <style>
     :root {
       --accent: var(--c-glaze);
@@ -97,8 +97,8 @@
                 <img src="assets/logos/laminar-glaze.jpg" alt="Laminar Glaze crimson emblem" />
               </div>
               <div>
-                <span class="pill-status">v1.0 · $29 Early Bird</span>
-                <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:6px;">SIGNAL CRIMSON · COLOR FINISHING STUDIO · REGULAR $49 USD</div>
+                <span class="pill-status">Pre-Order · Releases Dec 20</span>
+                <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:6px;">SIGNAL CRIMSON · $29 EARLY BIRD PRE-ORDER · REGULAR $49 USD</div>
               </div>
             </div>
 
@@ -107,11 +107,11 @@
             </h1>
 
             <p class="lead">
-              Sculpt perceptual density, organic highlight roll-off, subtractive saturation, and physically modeled optical halation in a single lightweight native After Effects plugin — perpetual 2-PC license ($29 USD Early Bird / $49 regular), zero subscriptions, and a free watermarked trial.
+              Sculpt perceptual density, organic highlight roll-off, subtractive saturation, and physically modeled optical halation in a single lightweight native After Effects plugin. <strong>Releases December 20, 2026</strong> — pre-order now for $29 USD (regular $49), perpetual 2-PC license, zero subscriptions.
             </p>
 
             <div class="hero-actions">
-              <button class="btn btn--accent" type="button" data-buy-glaze>Buy License — $29 USD</button>
+              <button class="btn btn--accent" type="button" data-buy-glaze>Pre-Order — $29 USD (Dec 20)</button>
               <a class="btn btn--secondary" href="/pricing">Pricing &amp; Licensing</a>
               <a class="btn btn--secondary" href="#workflow-reel">Workflow Demo Slots</a>
             </div>
@@ -222,18 +222,18 @@
     </section>
   </main>
 
-  <!-- Paddle-Ready Checkout Modal -->
-  <div class="modal-backdrop" id="glaze-checkout-modal" role="dialog" aria-modal="true" aria-label="Laminar Glaze Checkout">
+  <!-- Dodo Payments Live Pre-Order Checkout Modal -->
+  <div class="modal-backdrop" id="glaze-checkout-modal" role="dialog" aria-modal="true" aria-label="Laminar Glaze Pre-Order Checkout">
     <div class="modal-card">
       <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
-      <span class="eyebrow"><span class="eyebrow-bar" style="background:var(--c-glaze);"></span>PADDLE SECURE CHECKOUT</span>
+      <span class="eyebrow" style="padding-right:40px;"><span class="eyebrow-bar" style="background:var(--c-glaze);"></span>PRE-ORDER · DEC 20</span>
       <h3 class="h3" style="margin-top:10px;">Laminar Glaze v1.0</h3>
-      <p style="font-size:13.5px;color:var(--ink-2);margin:6px 0 0;">Perpetual v1.x license · 2 Windows PCs · 12 months of v1.x updates · Instant key delivery.</p>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:6px 0 0;">Perpetual v1.x license · 2 Windows PCs · 12 months of v1.x updates · Key &amp; installer delivered December 20, 2026.</p>
 
       <div class="checkout-summary">
         <div>
-          <strong style="font-size:14px;color:var(--ink-1);">Early Bird Launch License</strong>
-          <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:2px;">ONE-TIME · 14-DAY REFUND VIA PADDLE</div>
+          <strong style="font-size:14px;color:var(--ink-1);">Early Bird Pre-Order License</strong>
+          <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:2px;">ONE-TIME · 100% REFUNDABLE BEFORE LAUNCH + 14D</div>
         </div>
         <div style="text-align:right;">
           <span style="font-size:22px;font-weight:700;color:var(--ink-1);">$29</span>
@@ -243,14 +243,15 @@
 
       <form data-glaze-checkout-form>
         <div class="field-group">
-          <label class="field-label" for="glaze-buyer-email">Delivery Email (License Key &amp; Laminar ID)</label>
+          <label class="field-label" for="glaze-buyer-email">Delivery Email (License Key &amp; Laminar ID Vault)</label>
           <input class="field-input" id="glaze-buyer-email" type="email" placeholder="you@studio.com" required />
+          <div class="mono" data-checkout-id-status style="font-size:11px;color:var(--ink-2);margin-top:8px;line-height:1.5;" hidden></div>
         </div>
-        <button class="btn btn--accent btn--full" type="submit" data-glaze-checkout-submit>Continue to Paddle Checkout — $29 USD</button>
+        <button class="btn btn--accent btn--full" type="submit" data-glaze-checkout-submit>Continue to Secure Checkout — $29 USD</button>
       </form>
 
       <div class="checkout-meta" data-glaze-checkout-note>
-        Payments are processed securely by <strong>Paddle.com</strong> (Merchant of Record). Applicable local VAT/sales tax is calculated at checkout. By purchasing, you agree to our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">14-Day Refund Policy</a>.
+        Payments are processed securely by <strong>Dodo Payments</strong> (Merchant of Record). Applicable local VAT/sales tax is calculated at checkout. By pre-ordering, you agree to our <a href="/terms">Terms of Service</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund">Refund Policy</a>.
       </div>
     </div>
   </div>
@@ -273,9 +274,9 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=454"></script>
+  <script src="js/plugins-data.js?v=455"></script>
   <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=454"></script>
+  <script src="js/app.js?v=455"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>
