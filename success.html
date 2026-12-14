@@ -6,6 +6,7 @@
   <title>Payment Confirmed — Laminar Glaze v1.0 | Laminar Labs</title>
   <meta name="description" content="Your Laminar Glaze v1.0 license key has been issued. Access your key in email or Laminar ID Vault and download the unified Trial/Full plugin." />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
   <link rel="canonical" href="https://laminarfx.com/success" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/logos/favicon-192.png" />
@@ -156,8 +157,8 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=464"></script>
-  <script src="js/app.js?v=464"></script>
+  <script src="js/plugins-data.js?v=465"></script>
+  <script src="js/app.js?v=465"></script>
   <script>
     (function () {
       try {
@@ -176,7 +177,12 @@
         var email = (params.get("email") || (pending && pending.email) || "").trim();
         var emailEl = document.querySelector("[data-success-email]");
         if (email && emailEl) {
-          emailEl.innerHTML = "(<strong>" + email.replace(/[<>&"]/g, "") + "</strong>)";
+          emailEl.textContent = "";
+          emailEl.appendChild(document.createTextNode("("));
+          var strong = document.createElement("strong");
+          strong.textContent = email;
+          emailEl.appendChild(strong);
+          emailEl.appendChild(document.createTextNode(")"));
         }
         if (window.location.search && history.replaceState) {
           history.replaceState(null, "", "/success");

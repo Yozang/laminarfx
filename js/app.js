@@ -715,7 +715,7 @@
         }
         if (res.ok) {
           localStorage.setItem(DISPATCH_KEY, email);
-          if (noteEl) noteEl.innerHTML = `<strong>Update sent to ${email}.</strong>`;
+          if (noteEl) noteEl.textContent = `Update sent to ${email}.`;
           showToast("Check your inbox for updates");
         } else {
           showToast(res.message || "Please check your email and try again.");
