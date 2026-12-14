@@ -2787,6 +2787,14 @@ html.has-laminar-session [data-profile-footer] { display: block !important; }
   height: 2px;
   background: var(--c-speed);
 }
+.profile-featured--glaze {
+  --accent: var(--c-glaze);
+  --accent-soft: var(--c-glaze-soft);
+  --accent-border: var(--c-glaze-border);
+}
+.profile-featured--glaze::before {
+  background: var(--c-glaze);
+}
 
 .profile-featured > * { min-width: 0; }
 .profile-featured__head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; min-width: 0; }

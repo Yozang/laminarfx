@@ -591,7 +591,7 @@ function initPortal() {
             </div>` : "")}
           ${seatsListHtml}
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-            <a class="btn btn--secondary btn--sm" href="/glaze#download">Download Plugin (Trial = Full)</a>
+            <a class="btn btn--secondary btn--sm" href="/glaze#download">Download Laminar Glaze v1.0</a>
           </div>
         </div>
       `;
