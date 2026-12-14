@@ -30,12 +30,18 @@ window.LAMINAR_DATA = {
     ymId: 114784198
   },
 
+  api: {
+    baseUrl: "https://api.laminarfx.com"
+  },
+
   dodo: {
     enabled: true,
     mode: "live",
     glazeProductId: "pdt_0NtjgVU7hI6kYnKyXeEOB",
-    releaseDate: "December 20, 2026",
-    isPreorder: true,
+    launchPriceUsd: 29,
+    regularPriceUsd: 49,
+    launchPromoNote: "Launch price for 1 month · Regular $49 next month",
+    isPreorder: false,
     checkoutBaseUrl: "https://checkout.dodopayments.com/buy/"
   },
 
@@ -55,6 +61,24 @@ window.LAMINAR_DATA = {
       size: "12.86 MB",
       url: "https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe",
       sha256: "CF6299971B261D91919FDBABB2F9D57A62C7C02E553214637AAA79DB01FD359C"
+    },
+    glaze: {
+      version: "v1.0",
+      unifiedBinary: "Laminar_Glaze.aex",
+      installer: {
+        ready: false,
+        fileName: "Laminar_Glaze_v1.0_Setup.exe",
+        size: "Pending final build",
+        url: "https://github.com/Yozang/laminarfx/releases/download/glaze-v1.0/Laminar_Glaze_v1.0_Setup.exe",
+        sha256: "PUBLISHED WITH FINAL v1.0 BUILD"
+      },
+      portable: {
+        ready: false,
+        fileName: "Laminar_Glaze_v1.0_Portable.zip",
+        size: "Pending final build",
+        url: "https://github.com/Yozang/laminarfx/releases/download/glaze-v1.0/Laminar_Glaze_v1.0_Portable.zip",
+        sha256: "PUBLISHED WITH FINAL v1.0 BUILD"
+      }
     }
   },
 

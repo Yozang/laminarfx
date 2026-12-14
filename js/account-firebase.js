@@ -242,6 +242,14 @@ function initPortal() {
   const resendVerifyBtn = profileShell.querySelector("[data-resend-verify]");
   const refreshVerifyBtn = profileShell.querySelector("[data-refresh-verify]");
   const licensesRoot = profileShell.querySelector("[data-vault-licenses]");
+  const claimForm = profileShell.querySelector("[data-claim-key-form]");
+  const claimInput = profileShell.querySelector("#claim-key-input");
+  const claimBtn = profileShell.querySelector("[data-claim-key-btn]");
+  const claimAlert = profileShell.querySelector("[data-claim-key-alert]");
+
+  const API_BASE = (window.LAMINAR_DATA && window.LAMINAR_DATA.api && window.LAMINAR_DATA.api.baseUrl)
+    || "https://api.laminarfx.com";
+  const MAX_DEACT_PER_30D = 5;
 
   // Profile Tabs
   const profileTabBtns = profileShell.querySelectorAll("[data-profile-tab]");
@@ -405,60 +413,70 @@ function initPortal() {
   function capturePreorderReturnFromUrl() {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("preorder") !== "success") return null;
+      const isSuccess = params.get("purchase") === "success" || params.get("preorder") === "success";
+      const requestedTab = params.get("tab") || "";
+      if (requestedTab === "licenses" || requestedTab === "settings" || requestedTab === "instruments") {
+        switchProfileTab(requestedTab);
+      }
+      if (!isSuccess) return null;
       const status = (params.get("status") || "succeeded").toLowerCase();
       if (status === "failed" || status === "cancelled" || status === "canceled") return null;
       const paymentId = (params.get("payment_id") || params.get("order_id") || "").trim().slice(0, 80);
       let email = (params.get("email") || "").trim().toLowerCase();
       if (!email) {
         try {
-          const pending = JSON.parse(sessionStorage.getItem("laminar-pending-preorder") || "null");
+          const pending = JSON.parse(sessionStorage.getItem("laminar-pending-purchase") || sessionStorage.getItem("laminar-pending-preorder") || "null");
           if (pending && pending.email) email = String(pending.email).trim().toLowerCase();
         } catch {}
       }
       const receipt = {
         productId: "glaze",
         productName: "Laminar Glaze v1.0",
-        releaseDate: "December 20, 2026",
         paymentId,
         email,
-        status: "preorder",
+        status: "active",
         ts: Date.now()
       };
-      localStorage.setItem(PREORDER_RECEIPT_KEY, JSON.stringify(receipt));
-      ["preorder", "payment_id", "order_id", "status", "email"].forEach((k) => params.delete(k));
+      ["purchase", "preorder", "payment_id", "order_id", "status", "email", "tab"].forEach((k) => params.delete(k));
       const rest = params.toString();
       const nextUrl = window.location.pathname + (rest ? `?${rest}` : "") + window.location.hash;
       if (history.replaceState) history.replaceState(null, "", nextUrl);
-      uiTrack("purchase_preorder_complete", { product: "laminar_glaze_v1", price: 29, currency: "USD", has_payment_id: Boolean(paymentId) });
       return receipt;
     } catch {
       return null;
     }
   }
 
-  function renderLicenses(items, userEmail) {
-    const list = Array.isArray(items) ? items.slice() : [];
-    const localReceipt = readPreorderReceipt();
-    const hasGlazeInDb = list.some((l) => String(l.productId || l.product || "").toLowerCase().includes("glaze"));
-    if (!hasGlazeInDb && localReceipt && (!localReceipt.email || !userEmail || localReceipt.email.toLowerCase() === userEmail.toLowerCase())) {
-      list.unshift({
-        productId: "glaze",
-        productName: "Laminar Glaze v1.0 — Early Bird Pre-Order",
-        plan: "Perpetual v1.x · Pre-Order",
-        status: "preorder_pending_sync",
-        orderId: localReceipt.paymentId || "",
-        releaseDate: localReceipt.releaseDate || "December 20, 2026",
-        maxSeats: 2
-      });
+  function formatSeatDate(tsSec) {
+    const n = Number(tsSec);
+    if (!Number.isFinite(n) || n <= 0) return "";
+    try {
+      return new Date(n * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    } catch {
+      return "";
     }
+  }
 
+  function countRemainingTransfers(lic) {
+    const cutoff = Math.floor(Date.now() / 1000) - 30 * 24 * 3600;
+    const raw = Array.isArray(lic.deactivateLog)
+      ? lic.deactivateLog
+      : (Array.isArray(lic.deactHistory) ? lic.deactHistory : []);
+    const recent = raw.map(Number).filter((t) => Number.isFinite(t) && t >= cutoff);
+    return Math.max(0, MAX_DEACT_PER_30D - recent.length);
+  }
+
+  function renderLicenses(items, userEmail, emailVerified) {
+    const list = Array.isArray(items) ? items.slice() : [];
     const count = list.length;
     if (statLicensesEl) statLicensesEl.textContent = String(count);
     if (tabLicenseCountEl) tabLicenseCountEl.textContent = String(count);
 
     if (!licensesRoot) return;
     if (count === 0) {
+      const verifyHint = !emailVerified
+        ? `<p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-2);">Purchased as a guest with this email? <strong>Verify your email above</strong> to auto-load your key, or paste your <code>LMNR-...</code> code in <strong>Link Existing License Key</strong> below.</p>`
+        : "";
       licensesRoot.innerHTML = `
         <div class="vault-card vault-card--muted" style="margin-bottom:0;">
           <div class="vault-section-head">
@@ -467,11 +485,12 @@ function initPortal() {
           </div>
           <p class="vault-empty-title">No paid licenses on this account yet</p>
           <p class="vault-empty-desc">
-            Your Laminar ID is ready. Pre-ordered Laminar Glaze v1.0 licenses (releasing December 20, 2026) and future instruments sync here automatically.
+            Your Laminar ID is ready. Purchased Laminar Glaze v1.0 licenses sync here immediately after checkout, or link an existing <code>LMNR-...</code> code below.
           </p>
+          ${verifyHint}
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-            <a class="btn btn--primary btn--sm" href="/pricing">Pre-Order Glaze — $29</a>
-            <a class="btn btn--secondary btn--sm" href="/suite">Explore Suite</a>
+            <a class="btn btn--accent btn--sm" href="/pricing">Buy Glaze v1.0 — $29</a>
+            <a class="btn btn--secondary btn--sm" href="/glaze#download">Download Free Trial</a>
           </div>
         </div>
       `;
@@ -489,37 +508,63 @@ function initPortal() {
       const plan = escapeHtml(lic.plan || "Perpetual v1.x");
       const status = String(lic.status || "active").toLowerCase();
       const isActive = status === "active";
-      const isPreorder = status === "preorder" || status === "preorder_pending_sync";
-      const releaseDate = escapeHtml(lic.releaseDate || "December 20, 2026");
-      const orderRef = escapeHtml(String(lic.orderId || "").replace(/^dodo:/i, ""));
+      const isRevoked = status === "revoked";
       const key = String(lic.licenseKey || "");
+      const keyId = String(lic.keyId || "");
       const maskedKey = !key && lic.keyLast4 ? `LMNR-••••-••••-••••-${String(lic.keyLast4).toUpperCase()}` : "";
       const maxMachines = Number(lic.maxSeats || lic.maxMachines || 2);
       const seatsArr = Array.isArray(lic.seats) ? lic.seats : (Array.isArray(lic.machines) ? lic.machines : []);
-      const downloadUrl = typeof lic.downloadUrl === "string" && /^https:\/\//i.test(lic.downloadUrl) ? lic.downloadUrl : "";
+      const remainingTransfers = countRemainingTransfers(lic);
 
-      const badgeLabel = isActive ? "Active" : (isPreorder ? "Pre-Order · Dec 20" : escapeHtml(status));
-      const badgeStyle = (isActive || isPreorder)
+      const badgeLabel = isActive ? "Active" : (isRevoked ? "Revoked" : escapeHtml(status));
+      const badgeStyle = isActive
         ? `background:${meta.soft};color:${meta.accent};border-color:${meta.border};`
         : `background:var(--bg-subtle);color:var(--ink-3);border-color:var(--line-strong);`;
 
-      const machinesHtml = isPreorder
+      const seatsListHtml = seatsArr.length > 0
         ? `<div class="vault-machines">
-             <span class="vault-machines__label">Scheduled Delivery: ${releaseDate}${orderRef ? ` · Order ${orderRef}` : ""}</span>
-             <p style="margin:6px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55;">
-               Your perpetual 2-PC license key (<code>LMNR-...</code>) and Windows installer will unlock right here and arrive by email on <strong>${releaseDate}</strong>. Official receipt sent by Dodo Payments.
-             </p>
-           </div>`
-        : (seatsArr.length > 0
-          ? `<div class="vault-machines">
+             <div class="vault-machines__top">
                <span class="vault-machines__label">Activated Workstations (${seatsArr.length} / ${maxMachines})</span>
-               <ul class="vault-machines__list">
-                 ${seatsArr.map((m, i) => `<li>${escapeHtml(typeof m === "string" ? m : (m.pcLabel || m.name || `Workstation ${i + 1}`))}</li>`).join("")}
-               </ul>
-             </div>`
-          : `<div class="vault-machines">
+               <span class="mono vault-transfers-pill">${remainingTransfers} / ${MAX_DEACT_PER_30D} transfers left (30d)</span>
+             </div>
+             <ul class="vault-seat-list">
+               ${seatsArr.map((m, i) => {
+                 const isObj = m && typeof m === "object";
+                 const label = escapeHtml(isObj ? (m.pcLabel || m.name || `Workstation ${i + 1}`) : String(m));
+                 const hwid = isObj ? String(m.hwidHash || "") : "";
+                 const actDate = isObj ? formatSeatDate(m.activatedAt) : "";
+                 const lastSeen = isObj ? formatSeatDate(m.lastSeenAt) : "";
+                 const dateLine = actDate
+                   ? `Activated ${actDate}${lastSeen && lastSeen !== actDate ? ` · Last check ${lastSeen}` : ""}`
+                   : "Activated workstation";
+                 const canUnlink = isActive && Boolean(keyId && hwid);
+                 return `
+                   <li class="vault-seat-row">
+                     <div class="vault-seat-row__info">
+                       <strong>${label}</strong>
+                       <span class="mono">${escapeHtml(dateLine)}</span>
+                     </div>
+                     ${canUnlink ? `
+                       <button
+                         class="btn btn--secondary btn--sm vault-seat-unlink"
+                         type="button"
+                         data-unlink-seat
+                         data-key-id="${escapeHtml(keyId)}"
+                         data-hwid="${escapeHtml(hwid)}"
+                         data-pc-label="${label}"
+                         data-remaining="${remainingTransfers}"
+                         ${remainingTransfers <= 0 ? "disabled" : ""}
+                       >Unlink PC</button>` : ""}
+                   </li>`;
+               }).join("")}
+             </ul>
+           </div>`
+        : `<div class="vault-machines">
+             <div class="vault-machines__top">
                <span class="vault-machines__label">Workstation Activations: 0 / ${maxMachines} used · Ready for activation inside After Effects</span>
-             </div>`);
+               <span class="mono vault-transfers-pill">${remainingTransfers} / ${MAX_DEACT_PER_30D} transfers left (30d)</span>
+             </div>
+           </div>`;
 
       return `
         <div class="vault-card">
@@ -543,11 +588,10 @@ function initPortal() {
               <span class="checksum-inline__label">LICENSE KEY</span>
               <code class="checksum-inline__hash">${escapeHtml(maskedKey)}</code>
             </div>` : "")}
-          ${machinesHtml}
-          ${downloadUrl ? `
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-              <a class="btn btn--primary btn--sm" href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener">Download Installer</a>
-            </div>` : ""}
+          ${seatsListHtml}
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <a class="btn btn--secondary btn--sm" href="/glaze#download">Download Plugin (Trial = Full)</a>
+          </div>
         </div>
       `;
     }).join("");
@@ -564,6 +608,47 @@ function initPortal() {
           setTimeout(() => { btn.textContent = orig; }, 1600);
         } catch {
           uiToast("Copy blocked by browser");
+        }
+      });
+    });
+
+    licensesRoot.querySelectorAll("[data-unlink-seat]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!currentUser) return;
+        const keyId = btn.dataset.keyId;
+        const hwid = btn.dataset.hwid;
+        const pcLabel = btn.dataset.pcLabel || "this workstation";
+        const rem = Number(btn.dataset.remaining || 0);
+        if (!keyId || !hwid) return;
+
+        const confirmed = window.confirm(
+          `Unlink "${pcLabel}" from this license?\n\nThis frees 1 workstation seat immediately and uses 1 of your ${rem} remaining self-service transfers (5 allowed per 30 days).`
+        );
+        if (!confirmed) return;
+
+        setBtnBusy(btn, true, "Unlinking...");
+        try {
+          const idToken = await currentUser.getIdToken();
+          const resp = await fetch(`${API_BASE}/v1/account/unlink-seat`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${idToken}`
+            },
+            body: JSON.stringify({ keyId, hwid })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            uiToast(data.error || "Could not unlink workstation — try again");
+            setBtnBusy(btn, false);
+            return;
+          }
+          uiTrack("license_unlink_seat", { keyId });
+          uiToast(`Unlinked ${pcLabel} (${data.remainingDeactivations}/${data.maxDeactivations} transfers left)`);
+          await loadUserLicenses(currentUser);
+        } catch {
+          uiToast("Network error contacting license server. Please try again.");
+          setBtnBusy(btn, false);
         }
       });
     });
@@ -587,14 +672,20 @@ function initPortal() {
     } catch {}
 
     if (user.emailVerified && user.email) {
+      const emailLower = user.email.toLowerCase();
       try {
-        const qEmail = query(colRef, where("ownerEmail", "==", user.email.toLowerCase()));
+        const qEmail = query(colRef, where("ownerEmail", "==", emailLower));
         const snapEmail = await getDocs(qEmail);
         snapEmail.forEach((d) => found.set(d.id, { id: d.id, ...d.data() }));
       } catch {}
+      try {
+        const qCheckout = query(colRef, where("checkoutEmail", "==", emailLower));
+        const snapCheckout = await getDocs(qCheckout);
+        snapCheckout.forEach((d) => found.set(d.id, { id: d.id, ...d.data() }));
+      } catch {}
     }
 
-    renderLicenses(Array.from(found.values()), user.email || "");
+    renderLicenses(Array.from(found.values()), user.email || "", Boolean(user.emailVerified));
   }
 
   let freshPreorderReceipt = null;
@@ -660,7 +751,7 @@ function initPortal() {
         preorderPaymentIdEl.hidden = false;
       }
       switchProfileTab("licenses");
-      uiToast("Laminar Glaze v1.0 Pre-Order confirmed!");
+      uiToast("Laminar Glaze v1.0 purchase confirmed!");
       freshPreorderReceipt = null;
     }
 
@@ -939,6 +1030,55 @@ function initPortal() {
     });
   }
 
+  // Link Existing License Key (LMNR-...) for guest or different-email buyers
+  if (claimForm && claimInput) {
+    claimInput.addEventListener("input", () => {
+      claimInput.value = claimInput.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    });
+    claimForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const key = claimInput.value.trim().toUpperCase();
+      setAlert(claimAlert, "", "");
+      if (!/^LMNR-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+        setAlert(claimAlert, "error", "Enter a valid LMNR-XXXX-XXXX-XXXX-XXXX license key from your email.");
+        return;
+      }
+      setBtnBusy(claimBtn, true, "Linking...");
+      try {
+        const idToken = await currentUser.getIdToken();
+        const resp = await fetch(`${API_BASE}/v1/account/claim-key`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${idToken}`
+          },
+          body: JSON.stringify({ key })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          setAlert(claimAlert, "error", data.error || "Could not link key. Please double-check the code.");
+          return;
+        }
+        claimInput.value = "";
+        setAlert(
+          claimAlert,
+          "success",
+          data.alreadyLinked
+            ? "This license key is already linked to your Laminar ID."
+            : "License key linked to your Laminar ID Vault!"
+        );
+        uiTrack("license_claim_key", { already_linked: Boolean(data.alreadyLinked) });
+        uiToast("License key synced to Vault");
+        await loadUserLicenses(currentUser);
+      } catch {
+        setAlert(claimAlert, "error", "Network error reaching license server. Please try again.");
+      } finally {
+        setBtnBusy(claimBtn, false);
+      }
+    });
+  }
+
   // Sign Out
   signOutBtns.forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -988,7 +1128,7 @@ function initPortal() {
       setAlert(
         authAlert,
         "success",
-        `Pre-Order Confirmed${orderTag}! Sign in or create your Laminar ID using your checkout email so your Laminar Glaze v1.0 key & installer sync to your Vault on December 20, 2026.`
+        `Purchase Confirmed${orderTag}! Your license key was sent to your email. Sign in or create your Laminar ID below to view your key and manage workstation seats online.`
       );
     }
   } catch {}

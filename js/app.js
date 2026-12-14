@@ -361,7 +361,7 @@
         keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic lut" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
       })),
       { name: "All Plugins Catalog", meta: "Suite", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/suite", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
-      { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing", group: "Studio", keywords: "pricing buy purchase preorder glaze license dodo refund terms" },
+      { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing", group: "Studio", keywords: "pricing buy purchase launch glaze license dodo refund terms" },
       { name: "Free Twixtor Alternative", meta: "Compare", logo: "/assets/logos/laminar-speed.jpg", href: "/twixtor-alternative", group: "Studio", keywords: "twixtor speedx alternative comparison benchmark free" },
       { name: "AE Slow-Mo Tutorial", meta: "Guide", logo: "/assets/logos/laminar-speed.jpg", href: "/smooth-slow-motion-after-effects", group: "Studio", keywords: "tutorial smooth slow motion 60fps velocity rsmb warping" },
       { name: "Support & Install Guide", meta: "Docs", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/support", group: "Studio", keywords: "support help contact email discord install docs" },
@@ -624,16 +624,17 @@
       const idHint = backdrop.querySelector("[data-checkout-id-status]");
       if (idHint) {
         if (cached && cached.email && cached.uid) {
-          idHint.innerHTML = `<span style="color:var(--c-speed);font-weight:600;">●</span> Linked to Laminar ID <strong>${cached.email.replace(/[<>&"]/g, "")}</strong> — your license syncs to your Vault automatically.`;
+          const safeEmail = cached.email.replace(/[<>&"]/g, "");
+          idHint.innerHTML = `<span style="color:#00C982;font-weight:600;">●</span> Linked to Laminar ID <strong>${safeEmail}</strong> — your license key syncs to your Vault automatically, even if you use a different checkout email.`;
           idHint.hidden = false;
         } else {
-          idHint.innerHTML = `Use your <strong>Laminar ID email</strong> (or sign up with the same email later) so your Glaze license syncs to your Account Vault on Dec 20.`;
+          idHint.innerHTML = `No account required — your license key arrives immediately by email. Sign in to Laminar ID with the same email later (or link your <code>LMNR-...</code> code) to manage PCs online.`;
           idHint.hidden = false;
         }
       }
       backdrop.classList.add("is-open");
       if (emailInput) setTimeout(() => emailInput.focus(), 60);
-      trackEvent("begin_checkout", { product: "laminar_glaze_v1", price: 29, currency: "USD", preorder: true });
+      trackEvent("begin_checkout", { product: "laminar_glaze_v1", price: 29, currency: "USD", preorder: false });
     };
 
     document.querySelectorAll("[data-buy-glaze]").forEach((btn) => {
@@ -670,17 +671,21 @@
           const returnOrigin = /^https?:\/\/laminarfx\.com$/i.test(window.location.origin)
             ? window.location.origin
             : "https://laminarfx.com";
-          params.set("redirect_url", `${returnOrigin}/account?preorder=success`);
+          params.set("redirect_url", `${returnOrigin}/success`);
           params.set("metadata_product", "laminar_glaze_v1");
-          params.set("metadata_order_type", dodoCfg.isPreorder ? "preorder_dec20" : "launch_v1");
-          params.set("metadata_laminar_email", email);
-          if (cached && cached.uid && cached.email && cached.email.toLowerCase() === email) {
+          params.set("metadata_order_type", "launch_v1");
+
+          if (cached && cached.uid) {
             params.set("metadata_firebase_uid", cached.uid);
+            params.set("metadata_laminar_email", String(cached.email || email).trim().toLowerCase());
+          } else {
+            params.set("metadata_laminar_email", email);
           }
 
           try {
-            sessionStorage.setItem("laminar-pending-preorder", JSON.stringify({
+            sessionStorage.setItem("laminar-pending-purchase", JSON.stringify({
               email,
+              laminarEmail: (cached && cached.email) ? String(cached.email).trim().toLowerCase() : email,
               uid: (cached && cached.uid) || "",
               ts: Date.now()
             }));
@@ -701,25 +706,65 @@
         const orig = submitBtn ? submitBtn.textContent : "";
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = "Reserving Early Bird ($29)...";
+          submitBtn.textContent = "Connecting...";
         }
         const res = await subscribeToNewsletter(email);
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = res.ok ? "Early Bird ($29) Reserved" : orig;
+          submitBtn.textContent = res.ok ? "Subscribed" : orig;
         }
         if (res.ok) {
           localStorage.setItem(DISPATCH_KEY, email);
-          trackEvent("glaze_early_bird_reserve", { email_set: true });
-          if (noteEl) {
-            noteEl.innerHTML = `<strong>Early Bird ($29 USD) reserved for ${email}.</strong> Confirm the link in your inbox — your direct checkout link will arrive ahead of the December 20 release.`;
-          }
-          showToast("Early Bird ($29) access reserved — check your inbox");
+          if (noteEl) noteEl.innerHTML = `<strong>Update sent to ${email}.</strong>`;
+          showToast("Check your inbox for updates");
         } else {
           showToast(res.message || "Please check your email and try again.");
         }
       });
     }
+  }
+
+  function initGlazeDownloadSlots() {
+    const glazeDl = window.LAMINAR_DATA && window.LAMINAR_DATA.downloads && window.LAMINAR_DATA.downloads.glaze;
+    if (!glazeDl) return;
+
+    ["installer", "portable"].forEach((slotKey) => {
+      const slot = glazeDl[slotKey];
+      if (!slot) return;
+
+      document.querySelectorAll(`[data-glaze-sha256="${slotKey}"]`).forEach((el) => {
+        el.textContent = slot.sha256;
+        if (el.hasAttribute("title")) el.setAttribute("title", slot.sha256);
+      });
+      document.querySelectorAll(`[data-glaze-sha256-copy="${slotKey}"]`).forEach((btn) => {
+        btn.setAttribute("data-copy", slot.sha256);
+        if (!slot.ready) {
+          btn.disabled = true;
+          btn.style.opacity = "0.45";
+        }
+      });
+      document.querySelectorAll(`[data-glaze-size="${slotKey}"]`).forEach((el) => {
+        el.textContent = slot.size;
+      });
+      document.querySelectorAll(`[data-glaze-download="${slotKey}"]`).forEach((link) => {
+        if (slot.ready && slot.url) {
+          link.setAttribute("href", slot.url);
+          link.setAttribute("download", "");
+          link.classList.remove("is-pending-build");
+          link.addEventListener("click", () => {
+            trackEvent("download_glaze", { variant: slotKey, version: glazeDl.version, page: window.location.pathname });
+          });
+        } else {
+          link.setAttribute("href", "#download");
+          link.removeAttribute("download");
+          link.classList.add("is-pending-build");
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            showToast("Final Laminar Glaze v1.0 build is being packaged — available momentarily.");
+          });
+        }
+      });
+    });
   }
 
   function initOrderModal() {
@@ -972,6 +1017,7 @@
     initSuiteFilters();
     initFxConsole();
     initGlazeCheckout();
+    initGlazeDownloadSlots();
     initOrderModal();
     initAccountSessionHint();
     initGatedDownloads();

@@ -4276,3 +4276,198 @@ html.has-laminar-session [data-profile-footer] { display: block !important; }
   .compare-lab--glaze .compare-dual-pane { aspect-ratio: 16 / 9; }
   .compare-raw-hint { font-size: 10px; padding: 6px 11px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* ==========================================================================
+   GLAZE v1.0 UNIFIED DOWNLOAD SLOTS, SUCCESS PAGE, UNLINK PC & CLAIM KEY
+   ========================================================================== */
+#download, #grading-lab {
+  scroll-margin-top: 86px;
+}
+.glaze-download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.glaze-dl-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+.glaze-dl-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.glaze-dl-card__kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.glaze-dl-card__desc {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.glaze-dl-card__foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.glaze-dl-card__meta {
+  font-size: 11px;
+  color: var(--ink-3);
+  text-align: center;
+}
+.is-pending-build {
+  opacity: 0.86;
+}
+
+.success-card {
+  position: relative;
+  padding: 34px 36px 30px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.success-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--c-glaze) 0%, #00C982 100%);
+}
+.success-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.success-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.success-step {
+  padding: 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.success-step__num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-glaze);
+  letter-spacing: 0.08em;
+}
+.success-step > div > strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink-1);
+  margin-bottom: 4px;
+}
+.success-step p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.vault-machines__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.vault-transfers-pill {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+}
+.vault-seat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vault-seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+}
+.vault-seat-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.vault-seat-row__info strong {
+  font-size: 13px;
+  color: var(--ink-1);
+}
+.vault-seat-row__info span {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.vault-seat-unlink {
+  flex-shrink: 0;
+  color: var(--c-glaze);
+  border-color: var(--c-glaze-border);
+}
+.vault-seat-unlink:hover:not(:disabled) {
+  background: var(--c-glaze-soft);
+  border-color: var(--c-glaze);
+}
+.claim-key-form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.claim-key-form .field-input {
+  flex: 1 1 auto;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.claim-key-form .btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 820px) {
+  #download, #grading-lab {
+  scroll-margin-top: 86px;
+}
+.glaze-download-grid { grid-template-columns: minmax(0, 1fr); }
+  .success-steps { grid-template-columns: minmax(0, 1fr); }
+  .success-card { padding: 24px 20px; }
+}
+@media (max-width: 600px) {
+  .vault-seat-row { flex-direction: column; align-items: flex-start; }
+  .claim-key-form { flex-direction: column; }
+}
