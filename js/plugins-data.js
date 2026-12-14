@@ -58,9 +58,9 @@ window.LAMINAR_DATA = {
     speed: {
       version: "v4.4",
       fileName: "Laminar_Speed_v4.4_Setup.exe",
-      size: "12.86 MB",
+      size: "12.90 MB",
       url: "https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe",
-      sha256: "CF6299971B261D91919FDBABB2F9D57A62C7C02E553214637AAA79DB01FD359C"
+      sha256: "73311CFF3F0DB61A3DC8FBE41A4FE4B9386096818A7266CA5849EA8397DCABFD"
     },
     glaze: {
       version: "v1.0",
