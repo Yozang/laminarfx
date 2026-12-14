@@ -244,6 +244,7 @@ function initPortal() {
   const licensesRoot = profileShell.querySelector("[data-vault-licenses]");
   const claimForm = profileShell.querySelector("[data-claim-key-form]");
   const claimInput = profileShell.querySelector("#claim-key-input");
+  const claimEmailInput = profileShell.querySelector("#claim-key-email");
   const claimBtn = profileShell.querySelector("[data-claim-key-btn]");
   const claimAlert = profileShell.querySelector("[data-claim-key-alert]");
 
@@ -654,13 +655,16 @@ function initPortal() {
     });
   }
 
-  async function loadUserLicenses(user) {
-    if (!licensesRoot) return;
-    licensesRoot.innerHTML = `
-      <div class="vault-card vault-card--muted" style="margin-bottom:0;">
-        <div class="mono" style="font-size:11.5px;color:var(--ink-3);">Checking encrypted license vault...</div>
-      </div>
-    `;
+  async function loadUserLicenses(user, opts = {}) {
+    if (!licensesRoot) return 0;
+    const isSilentRetry = Boolean(opts.silent);
+    if (!isSilentRetry) {
+      licensesRoot.innerHTML = `
+        <div class="vault-card vault-card--muted" style="margin-bottom:0;">
+          <div class="mono" style="font-size:11.5px;color:var(--ink-3);">${opts.awaitingSync ? "Syncing your new license from Dodo Payments..." : "Checking encrypted license vault..."}</div>
+        </div>
+      `;
+    }
 
     const found = new Map();
     const colRef = collection(db, "licenses");
@@ -685,7 +689,17 @@ function initPortal() {
       } catch {}
     }
 
+    if (found.size === 0 && opts.awaitingSync && (opts.retriesLeft || 0) > 0) {
+      setTimeout(() => {
+        if (currentUser && currentUser.uid === user.uid) {
+          loadUserLicenses(user, { awaitingSync: true, retriesLeft: opts.retriesLeft - 1, silent: true });
+        }
+      }, 2800);
+      return 0;
+    }
+
     renderLicenses(Array.from(found.values()), user.email || "", Boolean(user.emailVerified));
+    return found.size;
   }
 
   let freshPreorderReceipt = null;
@@ -744,6 +758,7 @@ function initPortal() {
     renderAvatar(avatarEl, resolvedName, email, user.photoURL || "");
     uiSyncNavbar({ uid: user.uid, name: resolvedName, email, photo: user.photoURL || "", provider: providerShort, joined: joinedText, verified });
 
+    const justPurchased = Boolean(freshPreorderReceipt);
     if (freshPreorderReceipt && preorderBanner) {
       preorderBanner.hidden = false;
       if (preorderPaymentIdEl && freshPreorderReceipt.paymentId) {
@@ -762,7 +777,7 @@ function initPortal() {
         : "Notify me when Glaze, Depth, or major updates launch.";
     }
 
-    await loadUserLicenses(user);
+    await loadUserLicenses(user, { awaitingSync: justPurchased, retriesLeft: justPurchased ? 3 : 0 });
   }
 
   // Event Listeners — Logged-out Auth Tabs
@@ -935,7 +950,7 @@ function initPortal() {
         renderAvatar(avatarEl, nextName, currentUser.email || "", currentUser.photoURL || "");
         const providerShort = providerChipEl ? providerChipEl.textContent : "";
         const joinedText = joinedEl ? joinedEl.textContent : "";
-        uiSyncNavbar({ name: nextName, email: currentUser.email || "", photo: currentUser.photoURL || "", provider: providerShort, joined: joinedText });
+        uiSyncNavbar({ uid: currentUser.uid, name: nextName, email: currentUser.email || "", photo: currentUser.photoURL || "", provider: providerShort, joined: joinedText, verified: Boolean(currentUser.emailVerified) });
         uiToast("Studio name updated");
       } catch {
         uiToast("Could not update name — try again");
@@ -1039,6 +1054,7 @@ function initPortal() {
       e.preventDefault();
       if (!currentUser) return;
       const key = claimInput.value.trim().toUpperCase();
+      const purchaseEmail = claimEmailInput ? claimEmailInput.value.trim().toLowerCase() : "";
       setAlert(claimAlert, "", "");
       if (!/^LMNR-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
         setAlert(claimAlert, "error", "Enter a valid LMNR-XXXX-XXXX-XXXX-XXXX license key from your email.");
@@ -1053,14 +1069,16 @@ function initPortal() {
             "Content-Type": "application/json",
             Authorization: `Bearer ${idToken}`
           },
-          body: JSON.stringify({ key })
+          body: JSON.stringify({ key, purchaseEmail })
         });
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok || !data.ok) {
           setAlert(claimAlert, "error", data.error || "Could not link key. Please double-check the code.");
+          if (data.code === "email_mismatch" && claimEmailInput) claimEmailInput.focus();
           return;
         }
         claimInput.value = "";
+        if (claimEmailInput) claimEmailInput.value = "";
         setAlert(
           claimAlert,
           "success",
