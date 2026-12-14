@@ -102,7 +102,7 @@
           </p>
 
           <div class="hero-actions" style="margin-bottom:26px;">
-            <a class="btn btn--accent" href="/account?tab=licenses&purchase=success">Open Laminar ID Vault</a>
+            <a class="btn btn--accent" href="/account?tab=licenses&purchase=success" data-success-vault-link>Open Laminar ID Vault</a>
             <a class="btn btn--secondary" href="/glaze#download">Download Laminar Glaze v1.0</a>
           </div>
 
@@ -168,11 +168,18 @@
           refEl.textContent = "ORDER REFERENCE · " + pid;
           refEl.hidden = false;
         }
+        var vaultLink = document.querySelector("[data-success-vault-link]");
+        if (pid && vaultLink) {
+          vaultLink.setAttribute("href", "/account?tab=licenses&purchase=success&payment_id=" + encodeURIComponent(pid));
+        }
         var pending = JSON.parse(sessionStorage.getItem("laminar-pending-purchase") || "null");
         var email = (params.get("email") || (pending && pending.email) || "").trim();
         var emailEl = document.querySelector("[data-success-email]");
         if (email && emailEl) {
           emailEl.innerHTML = "(<strong>" + email.replace(/[<>&"]/g, "") + "</strong>)";
+        }
+        if (window.location.search && history.replaceState) {
+          history.replaceState(null, "", "/success");
         }
         if (typeof window.laminarTrack === "function") {
           window.laminarTrack("purchase", { product: "laminar_glaze_v1", value: 29, currency: "USD", transaction_id: pid || undefined });
