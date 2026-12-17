@@ -65,21 +65,21 @@ window.LAMINAR_DATA = {
     glaze: {
       version: "v1.0",
       unifiedBinary: "Laminar_Glaze.aex",
-      binarySize: "1.99 MB",
-      binarySha256: "FF7F28457F5D5AB0EFADF3D54A9446E5B032255FB464F3EB190BF4536BB7F2E1",
+      binarySize: "1.98 MB",
+      binarySha256: "08622A987E02B9401A22BC0DE62DA6A3F488D4D4F2BA2471CEF4B3231129F275",
       installer: {
         ready: true,
         fileName: "Laminar_Glaze_v1.0_Setup.exe",
-        size: "2.83 MB",
+        size: "2.84 MB",
         url: "https://dl.laminarfx.com/glaze/v1.0/Laminar_Glaze_v1.0_Setup.exe",
-        sha256: "634FF92BD79FE19EB78965C61AC6E9AE0101FA6A87C24C86B9544573AFAC67A8"
+        sha256: "C063EF98460889B8F8CF81189E19FD23F6C5927DFF2CD8D522AC15AF9F940977"
       },
       portable: {
         ready: true,
         fileName: "Laminar_Glaze_v1.0_Portable.zip",
         size: "0.71 MB",
         url: "https://dl.laminarfx.com/glaze/v1.0/Laminar_Glaze_v1.0_Portable.zip",
-        sha256: "786BA2995180E3535FA6C4F99729A044BB600925B5ED148F2C79CA274A0293DC"
+        sha256: "EFFB6C1E1E3030C55CCC7A5C07351CE51BF0D1C48C2FA937297D2AE4E4AEA9AB"
       }
     }
   },
