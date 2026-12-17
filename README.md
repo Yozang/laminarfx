@@ -6,11 +6,11 @@ Official studio website: **[https://laminarfx.com](https://laminarfx.com)**
 
 ---
 
-## Flagship Free Release — Laminar Speed v4.6
+## Flagship Free Release — Laminar Speed v4.7
 
-**[Laminar Speed v4.6](https://laminarfx.com/speed)** is a **100% free GPU optical flow slow-motion and RSMB motion blur plugin** for After Effects — engineered as a faster, cleaner alternative to **Twixtor** and **SpeedX**.
+**[Laminar Speed v4.7](https://laminarfx.com/speed)** is a **100% free GPU optical flow slow-motion and RSMB motion blur plugin** for After Effects — engineered as a faster, cleaner alternative to **Twixtor** and **SpeedX**.
 
-| Feature | Laminar Speed v4.6 | Twixtor | SpeedX |
+| Feature | Laminar Speed v4.7 | Twixtor | SpeedX |
 |---|---|---|---|
 | **Price** | **Free ($0 · Commercial OK)** | $329.95 | $99.99 |
 | **Render Speed** | **4–5× faster vs Twixtor** | Baseline | 2–3× slower |
