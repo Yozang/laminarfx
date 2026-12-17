@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LAMINAR LABS — Single Source of Truth (v4.4 Free Release · Real Footage First)
+   LAMINAR LABS — Single Source of Truth (v4.6 Free Release · Real Footage First)
    ========================================================================== */
 
 window.LAMINAR_DATA = {
@@ -56,11 +56,11 @@ window.LAMINAR_DATA = {
 
   downloads: {
     speed: {
-      version: "v4.4",
-      fileName: "Laminar_Speed_v4.4_Setup.exe",
-      size: "12.90 MB",
-      url: "https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe",
-      sha256: "73311CFF3F0DB61A3DC8FBE41A4FE4B9386096818A7266CA5849EA8397DCABFD"
+      version: "v4.6",
+      fileName: "Laminar_Speed_v4.6_Setup.exe",
+      size: "12.91 MB",
+      url: "https://github.com/Yozang/laminarfx/releases/download/v4.6/Laminar_Speed_v4.6_Setup.exe",
+      sha256: "C364A8981E166E8FF115F5FE2B6B593831269E71A5548486A8BC284980924B5B"
     },
     glaze: {
       version: "v1.0",
@@ -134,7 +134,7 @@ window.LAMINAR_DATA = {
       sub: "vs Twixtor · SpeedX",
       allowSplit: true,
       rightOptions: [
-        { id: "laminar", label: "Laminar Speed v4.4", src: "/assets/demos/cmp1-laminar.mp4" }
+        { id: "laminar", label: "Laminar Speed v4.6", src: "/assets/demos/cmp1-laminar.mp4" }
       ],
       leftOptions: [
         { id: "twixtor", label: "Twixtor", src: "/assets/demos/cmp1-twixtor.mp4" },
@@ -148,7 +148,7 @@ window.LAMINAR_DATA = {
       sub: "vs Twixtor · SpeedX · Raw",
       allowSplit: true,
       rightOptions: [
-        { id: "laminar", label: "Laminar Speed v4.4", src: "/assets/demos/cmp2-laminar.mp4" }
+        { id: "laminar", label: "Laminar Speed v4.6", src: "/assets/demos/cmp2-laminar.mp4" }
       ],
       leftOptions: [
         { id: "twixtor", label: "Twixtor", src: "/assets/demos/cmp2-twixtor.mp4" },
@@ -187,7 +187,7 @@ window.LAMINAR_DATA = {
     {
       id: "speed",
       name: "Laminar Speed",
-      version: "v4.4",
+      version: "v4.6",
       status: "available",
       colorName: "Solar Amber",
       accentHex: "#A87000",

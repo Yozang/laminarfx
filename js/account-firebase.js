@@ -171,7 +171,7 @@ function triggerPendingDownload() {
     if (history.replaceState) history.replaceState(null, "", nextUrl);
 
     const url = (window.LAMINAR_DATA && window.LAMINAR_DATA.downloads && window.LAMINAR_DATA.downloads.speed && window.LAMINAR_DATA.downloads.speed.url)
-      || "https://github.com/Yozang/laminarfx/releases/download/v4.4/Laminar_Speed_v4.4_Setup.exe";
+      || "https://github.com/Yozang/laminarfx/releases/download/v4.6/Laminar_Speed_v4.6_Setup.exe";
 
     const a = document.createElement("a");
     a.href = url;
@@ -181,7 +181,7 @@ function triggerPendingDownload() {
     a.click();
     a.remove();
     uiTrack("download_speed", { source: "post_auth_auto", product: "speed" });
-    uiToast("Laminar Speed v4.4 download started");
+    uiToast("Laminar Speed v4.6 download started");
   } catch {}
 }
 
