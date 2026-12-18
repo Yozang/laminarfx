@@ -2,7 +2,7 @@
 
 Official studio website: **[https://laminarfx.com](https://laminarfx.com)**
 
-**Laminar Labs** builds deterministic desktop GPU visual effects and color-finishing plugins for **Adobe After Effects** (CC 2020–2026), with **Premiere Pro** and **DaVinci Resolve** support in development. Every instrument runs 100% locally on your GPU (NVIDIA RTX/GTX, AMD Radeon RX, Intel Arc via DirectML FP16) with zero cloud rendering.
+**Laminar Labs** builds deterministic desktop GPU visual effects and color-finishing plugins for **Adobe After Effects** (CC 2020–2027), with **Premiere Pro** and **DaVinci Resolve** support in development. Every instrument runs 100% locally on your GPU (NVIDIA RTX/GTX, AMD Radeon RX, Intel Arc via DirectML FP16) with zero cloud rendering.
 
 ---
 
