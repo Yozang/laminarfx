@@ -31,7 +31,7 @@ Official studio website: **[https://laminarfx.com](https://laminarfx.com)**
 ---
 
 ## Commercial & Upcoming Laminar Suite
-- **[Laminar Glaze v1.0](https://laminarfx.com/glaze)** — 32-bit float filmic color grading, subtractive density & optical halation ($29 Early Bird / $49 regular, perpetual 2-PC license).
+- **[Laminar Glaze v1.0.1](https://laminarfx.com/glaze)** — 32-bit float filmic color grading, subtractive density & optical halation ($29 Launch / $49 regular, perpetual 2-PC license).
 - **[Laminar Depth](https://laminarfx.com/depth)** — 16-bit GPU Z-depth maps, surface normal relighting & lens rack-defocus (in development).
 
 ---

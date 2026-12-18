@@ -432,7 +432,7 @@ function initPortal() {
       }
       const receipt = {
         productId: "glaze",
-        productName: "Laminar Glaze v1.0",
+        productName: "Laminar Glaze v1.0.1",
         paymentId,
         email,
         status: "active",
@@ -486,11 +486,11 @@ function initPortal() {
           </div>
           <p class="vault-empty-title">No paid licenses on this account yet</p>
           <p class="vault-empty-desc">
-            Your Laminar ID is ready. Purchased Laminar Glaze v1.0 licenses sync here immediately after checkout, or link an existing <code>LMNR-...</code> code below.
+            Your Laminar ID is ready. Purchased Laminar Glaze v1.0.1 licenses sync here immediately after checkout, or link an existing <code>LMNR-...</code> code below.
           </p>
           ${verifyHint}
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-            <a class="btn btn--accent btn--sm" href="/pricing">Buy Glaze v1.0 — $29</a>
+            <a class="btn btn--accent btn--sm" href="/pricing">Buy Glaze v1.0.1 — $29</a>
             <a class="btn btn--secondary btn--sm" href="/glaze#download">Download Free Trial</a>
           </div>
         </div>
@@ -591,7 +591,7 @@ function initPortal() {
             </div>` : "")}
           ${seatsListHtml}
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-            <a class="btn btn--secondary btn--sm" href="/glaze#download">Download Laminar Glaze v1.0</a>
+            <a class="btn btn--secondary btn--sm" href="/glaze#download">Download Laminar Glaze v1.0.1</a>
           </div>
         </div>
       `;
@@ -766,7 +766,7 @@ function initPortal() {
         preorderPaymentIdEl.hidden = false;
       }
       switchProfileTab("licenses");
-      uiToast("Laminar Glaze v1.0 purchase confirmed!");
+      uiToast("Laminar Glaze v1.0.1 purchase confirmed!");
       freshPreorderReceipt = null;
     }
 
