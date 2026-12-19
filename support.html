@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support, Install Guide &amp; GPU FAQ — Laminar Labs (LaminarFX)</title>
-  <meta name="description" content="One-click .exe After Effects installer guide, DirectML GPU requirements (RTX, Radeon RX, Intel Arc), troubleshooting FAQ, and Laminar Labs support." />
+  <meta name="description" content="One-click Windows .exe &amp; macOS .dmg After Effects installer guide, DirectML &amp; Apple Metal GPU requirements, Gatekeeper/SmartScreen FAQ, and Laminar Labs support." />
   <link rel="canonical" href="https://laminarfx.com/support" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=455" />
+  <link rel="stylesheet" href="css/main.css?v=472" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -43,6 +43,20 @@
   </script>
 </head>
 <body>
+  <div class="announce-bar" data-announce-bar data-announce-key="laminar-macos-banner-v472" role="region" aria-label="Laminar Speed for macOS launch announcement">
+    <div class="container announce-bar__inner">
+      <a class="announce-bar__link" href="/speed#download">
+        <span class="announce-bar__badge">
+          <span class="announce-bar__dot" aria-hidden="true"></span>
+          <svg class="announce-bar__apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <span>NEW · macOS</span>
+        </span>
+        <span class="announce-bar__text"><strong>Laminar Speed for macOS is out now</strong> <span class="announce-bar__sub">— Native Apple Silicon (M1–M4) &amp; Intel · Metal FP16 · Free</span></span>
+        <span class="announce-bar__cta">Download v4.7.2 <span class="announce-bar__arrow" aria-hidden="true">→</span></span>
+      </a>
+      <button class="announce-bar__close" type="button" data-announce-dismiss aria-label="Dismiss announcement">×</button>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-link" href="/">
@@ -80,7 +94,7 @@
         <span class="eyebrow"><span class="eyebrow-bar"></span>DOCUMENTATION &amp; SUPPORT</span>
         <h1 class="h1">One-click setup. Direct <em>human</em> support.</h1>
         <p class="lead" style="margin-bottom:0;">
-          All Laminar plugins ship as self-contained .exe installers with GPU runtimes pre-packed inside — zero manual folder copying or command-line setup.
+          All Laminar plugins ship as self-contained installers (Windows <code>.exe</code> &amp; macOS Universal <code>.dmg</code>) with GPU runtimes pre-packed inside — zero manual folder copying or command-line setup.
         </p>
       </div>
     </section>
@@ -103,12 +117,12 @@
               </span>
               <span class="step-card__kicker"><strong>01</strong> / DOWNLOAD</span>
             </div>
-            <h3 class="h3">Single .EXE Package</h3>
-            <p class="step-card__desc">Download the official installer directly from the plugin page or your Laminar ID Vault. Every GPU runtime and DirectML library is already bundled inside.</p>
+            <h3 class="h3">Single .EXE or .DMG</h3>
+            <p class="step-card__desc">Download the official Windows <code>.exe</code> or macOS Universal <code>.dmg</code> installer from the plugin page or your Laminar ID Vault. Every DirectML / Metal GPU library is already bundled inside.</p>
             <div class="step-card__foot">
               <div class="installer-badge">
-                <span class="installer-badge__left"><span class="installer-badge__dot"></span><span class="installer-badge__name">Laminar_Speed_v4.7.1_Setup.exe</span></span>
-                <span class="installer-badge__tag">13.97 MB</span>
+                <span class="installer-badge__left"><span class="installer-badge__dot"></span><span class="installer-badge__name">Laminar_Speed_v4.7.2</span></span>
+                <span class="installer-badge__tag">.EXE · .DMG</span>
               </div>
             </div>
           </div>
@@ -121,7 +135,7 @@
               <span class="step-card__kicker"><strong>02</strong> / AUTOMATIC SETUP</span>
             </div>
             <h3 class="h3">Double-Click &amp; Install</h3>
-            <p class="step-card__desc">Run the setup wizard and click <strong>Install</strong>. The installer detects your After Effects installations automatically — nothing to drag or paste manually.</p>
+            <p class="step-card__desc">Run the setup wizard and click <strong>Install</strong>. On macOS, if Gatekeeper prompts, allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</p>
             <div class="step-card__foot">
               <div class="installer-badge">
                 <span class="installer-badge__left"><span class="installer-badge__dot"></span><span class="installer-badge__name">Auto-Detect Adobe CC</span></span>
@@ -138,11 +152,11 @@
               <span class="step-card__kicker"><strong>03</strong> / VERIFY</span>
             </div>
             <h3 class="h3">Open After Effects</h3>
-            <p class="step-card__desc">Apply <strong>Effects / Laminar Labs</strong> on your layer and open <strong>More Plugins / Laminar Labs</strong> to confirm DirectML FP16 GPU status.</p>
+            <p class="step-card__desc">Apply <strong>Effects / Laminar Labs</strong> on your layer and open <strong>More Plugins / Laminar Labs</strong> to confirm DirectML or Apple Metal FP16 GPU status and view diagnostic logs.</p>
             <div class="step-card__foot">
               <div class="installer-badge">
                 <span class="installer-badge__left"><span class="installer-badge__dot"></span><span class="installer-badge__name">Native GPU Ready</span></span>
-                <span class="installer-badge__tag">DIRECTML FP16</span>
+                <span class="installer-badge__tag">DIRECTML · METAL</span>
               </div>
             </div>
           </div>
@@ -156,18 +170,27 @@
         <div class="section-header">
           <div class="section-header__copy">
             <span class="eyebrow"><span class="eyebrow-bar"></span>02 / HARDWARE &amp; TROUBLESHOOTING</span>
-            <h2 class="h2">DirectML FP16 compatibility.</h2>
+            <h2 class="h2">DirectML &amp; Apple Metal FP16 compatibility.</h2>
           </div>
         </div>
 
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>macOS Gatekeeper says the Laminar Speed installer cannot be verified?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">Because the free macOS release is not Apple-notarized yet, macOS Gatekeeper may block the first open. Open the <code>.dmg</code>, right-click the <code>.pkg</code> installer and select <strong>Open</strong> — or go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the Security section, and click <strong>Open Anyway</strong>. You can verify the exact SHA-256 hash on <a href="/speed#download" style="text-decoration:underline;">laminarfx.com/speed#download</a>.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
               <span>Do I need to download separate GPU runtimes or dependencies after running the installer?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              <div class="faq-panel__inner">No. Every Laminar <strong>.exe installer</strong> contains the verified GPU shader runtime and DirectML FP16 libraries pre-packaged inside, so you can install offline and render right away.</div>
+              <div class="faq-panel__inner">No. Every Laminar <strong>.exe</strong> and <strong>.dmg</strong> installer contains the verified GPU shader runtime and DirectML / Apple Metal FP16 libraries pre-packaged inside, so you can install offline and render right away.</div>
             </div>
           </div>
           <div class="faq-item">
@@ -308,8 +331,8 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=471"></script>
-  <script src="js/app.js?v=471"></script>
+  <script src="js/plugins-data.js?v=472"></script>
+  <script src="js/app.js?v=472"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

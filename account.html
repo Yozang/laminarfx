@@ -21,7 +21,7 @@
     if (localStorage.getItem("laminar-session-active") === "1") document.documentElement.classList.add("has-laminar-session");
   </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=466" />
+  <link rel="stylesheet" href="css/main.css?v=472" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -110,7 +110,7 @@
             <img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed" />
           </div>
           <div>
-            <p class="download-gate-banner__title">Sign in to download Laminar Speed v4.7.1 (Free)</p>
+            <p class="download-gate-banner__title">Sign in to download Laminar Speed v4.7.2 (Free)</p>
             <p class="download-gate-banner__desc">Continue with Google in 1 click or create a free Laminar ID — your installer starts automatically.</p>
           </div>
         </div>
@@ -167,7 +167,7 @@
         </div>
 
         <p class="auth-foot-note">
-          Secured with encrypted credentials · Free Laminar ID unlocks Laminar Speed v4.7.1 and future studio licenses.
+          Secured with encrypted credentials · Free Laminar ID unlocks Laminar Speed v4.7.2 (Windows &amp; macOS) and future studio licenses.
         </p>
       </div>
 
@@ -291,28 +291,29 @@
               <div class="plugin-medallion" style="width:52px;height:52px;flex-shrink:0;"><img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed" /></div>
               <div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                  <h2 class="profile-featured__title">Laminar Speed v4.7.1</h2>
-                  <span class="pill-status" style="background:var(--c-speed-soft);color:var(--c-speed);border-color:var(--c-speed-border);">Free Flagship</span>
+                  <h2 class="profile-featured__title">Laminar Speed v4.7.2</h2>
+                  <span class="pill-status" style="background:var(--c-speed-soft);color:var(--c-speed);border-color:var(--c-speed-border);">Free · Win + macOS</span>
                 </div>
                 <div class="profile-featured__sub">Optical Flow &amp; Frame Interpolation · No License Key Required</div>
               </div>
             </div>
 
             <p class="profile-featured__desc">
-              DirectML FP16 v11.26 optical flow engine with 8× slow-motion, Freeze-Frame hold, and built-in RSMB motion blur. Runs 4–5× faster than Twixtor with self-contained GPU runtimes inside a single Windows installer.
+              DirectML &amp; Apple Metal FP16 v11.26 optical flow engine with 3-slot multi-resolution GPU cache, 8× slow-motion, Freeze-Frame hold, and built-in RSMB motion blur. Runs 4–5× faster than Twixtor on Windows and macOS (Apple Silicon M1–M4 &amp; Intel).
             </p>
 
             <div class="profile-featured__specs">
               <span>After Effects 2020–2027</span>
-              <span>DirectML FP16</span>
-              <span>13.97 MB · .exe</span>
-              <span>Bundled GPU Runtime</span>
+              <span>DirectML &amp; Metal FP16</span>
+              <span>13.98 MB .exe · 12.38 MB .dmg</span>
+              <span>3-Slot GPU Cache</span>
             </div>
           </div>
 
           <div class="profile-featured__actions">
-            <span class="mono" style="font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);">Windows 10 / 11 (64-bit) · 13.97 MB</span>
-            <a class="btn btn--primary btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.1/Laminar_Speed_v4.7.1_Setup.exe" download>Download Laminar Speed v4.7.1 (.exe)</a>
+            <span class="mono" style="font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);">Windows 10/11 &amp; macOS 12+ Universal</span>
+            <a class="btn btn--primary btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_Setup.exe" download data-os-btn="windows">Download for Windows (.exe · 13.98 MB)</a>
+            <a class="btn btn--accent btn--full" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_macOS_Universal.dmg" download data-os-btn="macos">Download for macOS (.dmg · 12.38 MB)</a>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
               <a class="btn btn--secondary btn--sm" href="/support#install">Install Guide</a>
               <a class="btn btn--secondary btn--sm" href="/speed#changelog">Changelog</a>
@@ -541,9 +542,16 @@
     (function () {
       try {
         var params = new URLSearchParams(window.location.search);
-        if (params.get("download") === "speed") {
+        var dl = params.get("download");
+        if (dl === "speed" || dl === "speed-macos") {
           var b = document.querySelector("[data-download-gate-banner]");
-          if (b) b.hidden = false;
+          if (b) {
+            b.hidden = false;
+            if (dl === "speed-macos") {
+              var t = b.querySelector(".download-gate-banner__title");
+              if (t) t.textContent = "Sign in to download Laminar Speed v4.7.2 for macOS (Free)";
+            }
+          }
         }
         if (localStorage.getItem("laminar-session-active") !== "1") return;
         var raw = localStorage.getItem("laminar-profile-ui");
@@ -585,8 +593,8 @@
   </script>
 
   <script src="js/plugins-data.js?v=472"></script>
-  <script src="js/app.js?v=471"></script>
-  <script type="module" src="js/account-firebase.js?v=471"></script>
+  <script src="js/app.js?v=472"></script>
+  <script type="module" src="js/account-firebase.js?v=472"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

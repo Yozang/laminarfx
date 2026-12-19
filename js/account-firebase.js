@@ -163,15 +163,21 @@ function getActionContinueUrl() {
 function triggerPendingDownload() {
   try {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("download") !== "speed") return;
+    const dlParam = params.get("download");
+    if (dlParam !== "speed" && dlParam !== "speed-macos") return;
 
     params.delete("download");
     const clean = params.toString();
     const nextUrl = window.location.pathname + (clean ? `?${clean}` : "") + window.location.hash;
     if (history.replaceState) history.replaceState(null, "", nextUrl);
 
-    const url = (window.LAMINAR_DATA && window.LAMINAR_DATA.downloads && window.LAMINAR_DATA.downloads.speed && window.LAMINAR_DATA.downloads.speed.url)
-      || "https://github.com/Yozang/laminarfx/releases/download/v4.7.1/Laminar_Speed_v4.7.1_Setup.exe";
+    const isMac = dlParam === "speed-macos";
+    const downloads = window.LAMINAR_DATA && window.LAMINAR_DATA.downloads;
+    const url = isMac
+      ? ((downloads && downloads.speedMacos && downloads.speedMacos.url)
+        || "https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_macOS_Universal.dmg")
+      : ((downloads && downloads.speed && downloads.speed.url)
+        || "https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_Setup.exe");
 
     const a = document.createElement("a");
     a.href = url;
@@ -180,8 +186,8 @@ function triggerPendingDownload() {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    uiTrack("download_speed", { source: "post_auth_auto", product: "speed" });
-    uiToast("Laminar Speed v4.7.1 download started");
+    uiTrack("download_speed", { source: "post_auth_auto", product: dlParam, os: isMac ? "macos" : "windows" });
+    uiToast(isMac ? "Laminar Speed v4.7.2 (macOS) download started" : "Laminar Speed v4.7.2 (Windows) download started");
   } catch {}
 }
 
@@ -1135,8 +1141,13 @@ function initPortal() {
   // Show download gate banner or pre-order sign-in guidance if logged out
   try {
     const params = new URLSearchParams(window.location.search);
-    if (downloadGateBanner && params.get("download") === "speed") {
+    const dlParam = params.get("download");
+    if (downloadGateBanner && (dlParam === "speed" || dlParam === "speed-macos")) {
       downloadGateBanner.hidden = false;
+      const titleEl = downloadGateBanner.querySelector(".download-gate-banner__title");
+      if (titleEl && dlParam === "speed-macos") {
+        titleEl.textContent = "Sign in to download Laminar Speed v4.7.2 for macOS (Free)";
+      }
     }
     if (freshPreorderReceipt) {
       if (freshPreorderReceipt.email && emailInput && !emailInput.value) {

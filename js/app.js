@@ -346,7 +346,7 @@
   /* CTRL + SPACE — LAMINAR FX CONSOLE EASTER EGG (AE FX Console Homage) */
   function initFxConsole() {
     const plugins = (window.LAMINAR_DATA && window.LAMINAR_DATA.plugins) || [
-      { id: "speed", name: "Laminar Speed", version: "v4.7.1", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "/speed" },
+      { id: "speed", name: "Laminar Speed", version: "v4.7.2", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "/speed" },
       { id: "glaze", name: "Laminar Glaze", version: "v1.0.1", status: "available", logo: "assets/logos/laminar-glaze.jpg", href: "/glaze" },
       { id: "depth", name: "Laminar Depth", version: "In Dev", status: "development", logo: "assets/logos/laminar-depth.jpg", href: "/depth" }
     ];
@@ -368,7 +368,12 @@
       { name: "Laminar ID Account", meta: "Vault", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/account", group: "Studio", keywords: "account login vault laminar id" }
     ];
 
-    const downloadUrl = window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v4.7.1/Laminar_Speed_v4.7.1_Setup.exe";
+    const isMacClient = /mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "") && !/iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    const downloadUrl = isMacClient
+      ? (window.LAMINAR_DATA?.downloads?.speedMacos?.url || "https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_macOS_Universal.dmg")
+      : (window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_Setup.exe");
+    const downloadProduct = isMacClient ? "speed-macos" : "speed";
+    const downloadTitle = isMacClient ? "Download Laminar Speed v4.7.2 (macOS .dmg)" : "Download Laminar Speed v4.7.2 (Windows .exe)";
 
     const backdrop = document.createElement("div");
     backdrop.className = "fx-console-backdrop";
@@ -389,7 +394,7 @@
             <button class="fx-console__tool-btn" type="button" data-fx-action="catalog" title="Plugin Catalog" aria-label="Open Plugin Catalog">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
             </button>
-            <button class="fx-console__tool-btn" type="button" data-fx-action="download" title="Download Laminar Speed v4.7.1 (.exe)" aria-label="Download Laminar Speed v4.7.1">
+            <button class="fx-console__tool-btn" type="button" data-fx-action="download" title="${downloadTitle}" aria-label="${downloadTitle}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
             </button>
             <button class="fx-console__tool-btn" type="button" data-fx-action="support" title="Support & Settings" aria-label="Open Support">
@@ -568,11 +573,11 @@
         } else if (action === "download") {
           close();
           if (localStorage.getItem(SESSION_HINT_KEY) === "1") {
-            trackEvent("download_speed", { source: "fx_console", page: window.location.pathname });
+            trackEvent("download_speed", { source: "fx_console", product: downloadProduct, os: isMacClient ? "macos" : "windows", page: window.location.pathname });
             window.location.href = downloadUrl;
           } else {
-            trackEvent("download_gate_redirect", { source: "fx_console", product: "speed", page: window.location.pathname });
-            window.location.href = "/account?download=speed";
+            trackEvent("download_gate_redirect", { source: "fx_console", product: downloadProduct, page: window.location.pathname });
+            window.location.href = `/account?download=${encodeURIComponent(downloadProduct)}`;
           }
         } else if (action === "support") {
           close();
@@ -778,7 +783,7 @@
     document.querySelectorAll("[data-open-order]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
-        if (titleEl) titleEl.textContent = btn.dataset.orderProduct || "Laminar Speed v4.7.1";
+        if (titleEl) titleEl.textContent = btn.dataset.orderProduct || "Laminar Speed v4.7.2";
         if (tierEl) tierEl.textContent = btn.dataset.orderTier || "Standard License";
         if (optin) optin.checked = false;
         backdrop.classList.add("is-open");
@@ -892,8 +897,8 @@
 
       if (target.tagName === "A") {
         const href = target.getAttribute("href") || "";
-        if (!target.hasAttribute("data-gated-download") && /\.exe(\?|$)/i.test(href)) {
-          trackEvent("download_speed", { source: "vault_direct", page: window.location.pathname });
+        if (!target.hasAttribute("data-gated-download") && /\.(exe|dmg)(\?|$)/i.test(href)) {
+          trackEvent("download_speed", { source: "vault_direct", os: /\.dmg/i.test(href) ? "macos" : "windows", page: window.location.pathname });
           return;
         }
         if (/discord\.gg/i.test(href)) {
@@ -1004,7 +1009,48 @@
     items.forEach((el) => obs.observe(el));
   }
 
+  /* Dismissible Top Launch Announcement Strip (macOS Release) */
+  function initAnnouncementBar() {
+    const bar = document.querySelector("[data-announce-bar]");
+    if (!bar) return;
+    const key = bar.dataset.announceKey || "laminar-macos-banner-v472";
+    try {
+      if (sessionStorage.getItem(key) === "1") {
+        bar.remove();
+        return;
+      }
+    } catch {}
+
+    const closeBtn = bar.querySelector("[data-announce-dismiss]");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        try { sessionStorage.setItem(key, "1"); } catch {}
+        bar.classList.add("is-dismissed");
+        setTimeout(() => bar.remove(), 220);
+      });
+    }
+  }
+
+  /* Subtle OS Auto-Highlight on Dual-Platform Download Buttons */
+  function initOsHighlight() {
+    const buttons = document.querySelectorAll("[data-os-btn]");
+    if (!buttons.length) return;
+    const ua = navigator.userAgent || "";
+    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ua;
+    const isMac = /mac/i.test(plat) && !/iphone|ipad|ipod/i.test(ua);
+    const isWin = /win/i.test(plat);
+    const detected = isMac ? "macos" : (isWin ? "windows" : "");
+    if (!detected) return;
+    buttons.forEach((btn) => {
+      btn.classList.toggle("is-os-match", btn.dataset.osBtn === detected);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initAnnouncementBar();
+    initOsHighlight();
     initTheme();
     initScrollProgress();
     initMobileMenu();

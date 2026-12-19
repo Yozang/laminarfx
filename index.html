@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Laminar Labs (LaminarFX) — GPU Plugins for After Effects</title>
-  <meta name="description" content="Native GPU plugins for Adobe After Effects by Laminar Labs: Laminar Glaze filmic color &amp; halation ($29) and Laminar Speed v4.7.1 free optical flow RSMB." />
+  <meta name="description" content="Native GPU plugins for Adobe After Effects by Laminar Labs: Laminar Speed v4.7.2 free optical flow &amp; RSMB (Windows &amp; macOS Metal) and Laminar Glaze ($29)." />
   <link rel="canonical" href="https://laminarfx.com/" />
   <link rel="alternate" hreflang="en" href="https://laminarfx.com/" />
   <link rel="alternate" hreflang="ru" href="https://laminarfx.com/ru/laminar-speed-after-effects" />
@@ -13,12 +13,12 @@
   <meta property="og:site_name" content="Laminar Labs (LaminarFX)" />
   <meta property="og:url" content="https://laminarfx.com/" />
   <meta property="og:title" content="Laminar Labs (LaminarFX) — GPU VFX &amp; Color Plugins for After Effects" />
-  <meta property="og:description" content="Native GPU plugins for Adobe After Effects: Laminar Glaze filmic color &amp; halation studio ($29), Laminar Speed v4.7.1 free optical flow &amp; RSMB (4–5x faster than Twixtor), and upcoming Laminar Depth." />
+  <meta property="og:description" content="Native GPU plugins for Adobe After Effects: Laminar Speed v4.7.2 free optical flow &amp; RSMB now on Windows &amp; macOS (Apple Silicon &amp; Intel), Laminar Glaze ($29), and upcoming Laminar Depth." />
   <meta property="og:image" content="https://laminarfx.com/assets/logos/laminar-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@lamilabs" />
   <meta name="twitter:title" content="Laminar Labs (LaminarFX) — GPU VFX Plugins for After Effects" />
-  <meta name="twitter:description" content="Laminar Glaze color finishing ($29) and Laminar Speed v4.7.1 free GPU optical flow &amp; RSMB plugin for After Effects." />
+  <meta name="twitter:description" content="Laminar Speed v4.7.2 free GPU optical flow &amp; RSMB now out on macOS &amp; Windows, plus Laminar Glaze filmic color finishing ($29) for After Effects." />
   <meta name="twitter:image" content="https://laminarfx.com/assets/logos/laminar-brand.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/logos/favicon-192.png" />
@@ -63,14 +63,14 @@
       {
         "@type": "SoftwareApplication",
         "name": "Laminar Speed",
-        "alternateName": ["Laminar Speed v4.7.1", "LaminarFX Speed"],
+        "alternateName": ["Laminar Speed v4.7.2", "LaminarFX Speed"],
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Windows 10, Windows 11",
-        "softwareVersion": "4.7.1",
+        "operatingSystem": "Windows 10, Windows 11, macOS 12+",
+        "softwareVersion": "4.7.2",
         "url": "https://laminarfx.com/speed",
         "downloadUrl": "https://laminarfx.com/account?download=speed",
         "image": "https://laminarfx.com/assets/logos/laminar-speed.jpg",
-        "description": "Free GPU DirectML FP16 optical flow and slow-motion plugin for Adobe After Effects. 4-5x faster than Twixtor with built-in RSMB motion blur, Freeze-Frame recovery, and Hard-Cut detection.",
+        "description": "Free GPU DirectML FP16 & Apple Metal FP16 optical flow and slow-motion plugin for Adobe After Effects on Windows and macOS (Apple Silicon & Intel). 4-5x faster than Twixtor with built-in RSMB motion blur, Freeze-Frame recovery, and Hard-Cut detection.",
         "publisher": { "@id": "https://laminarfx.com/#organization" },
         "offers": {
           "@type": "Offer",
@@ -86,7 +86,7 @@
             "name": "How do Laminar Labs plugins install into After Effects?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every Laminar Labs release ships as a single self-contained Windows .exe installer with all GPU runtimes bundled. Run setup, click Install, and all installed Adobe After Effects versions (CC 2020-2027) are detected automatically."
+              "text": "Every Laminar Labs release ships as a single self-contained installer (.exe for Windows, Universal .dmg for macOS) with all GPU runtimes bundled. Run setup, click Install, and all installed Adobe After Effects versions (CC 2020-2027) are detected automatically."
             }
           },
           {
@@ -94,7 +94,7 @@
             "name": "Is Laminar Speed free to use on commercial projects?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Laminar Speed v4.7.1 is 100% free for personal and commercial timelines with zero watermarks, zero subscriptions, and no license key required inside After Effects."
+              "text": "Yes. Laminar Speed v4.7.2 is 100% free on both Windows and macOS for personal and commercial timelines with zero watermarks, zero subscriptions, and no license key required inside After Effects."
             }
           },
           {
@@ -102,7 +102,7 @@
             "name": "Do Laminar Labs plugins require cloud credits or an internet connection to render?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All Laminar Labs plugins run 100% locally on your GPU (NVIDIA RTX, AMD Radeon RX, or Intel Arc via DirectML FP16) with zero cloud uploads or render credits."
+              "text": "No. All Laminar Labs plugins run 100% locally on your GPU (NVIDIA RTX, AMD Radeon RX, Intel Arc via DirectML FP16 on Windows, or Apple Silicon M1-M4 & Intel via Metal FP16 on macOS) with zero cloud uploads or render credits."
             }
           }
         ]
@@ -111,7 +111,7 @@
   }
   </script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=455" />
+  <link rel="stylesheet" href="css/main.css?v=472" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -131,6 +131,20 @@
   </script>
 </head>
 <body>
+  <div class="announce-bar" data-announce-bar data-announce-key="laminar-macos-banner-v472" role="region" aria-label="Laminar Speed for macOS launch announcement">
+    <div class="container announce-bar__inner">
+      <a class="announce-bar__link" href="/speed#download">
+        <span class="announce-bar__badge">
+          <span class="announce-bar__dot" aria-hidden="true"></span>
+          <svg class="announce-bar__apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <span>NEW · macOS</span>
+        </span>
+        <span class="announce-bar__text"><strong>Laminar Speed for macOS is out now</strong> <span class="announce-bar__sub">— Native Apple Silicon (M1–M4) &amp; Intel · Metal FP16 · Free</span></span>
+        <span class="announce-bar__cta">Download v4.7.2 <span class="announce-bar__arrow" aria-hidden="true">→</span></span>
+      </a>
+      <button class="announce-bar__close" type="button" data-announce-dismiss aria-label="Dismiss announcement">×</button>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-link" href="/">
@@ -170,13 +184,13 @@
     <!-- MONUMENTAL CENTERED HERO OVER LIQUID SLOW-MO VIDEO (REAL FOOTAGE FIRST) -->
     <section class="cinema-hero" data-hero-reel style="--accent: var(--c-speed); --accent-glow: var(--c-speed-glow); --accent-soft: var(--c-speed-soft); --accent-border: var(--c-speed-border);">
       <div class="container cinema-hero__copy">
-        <a class="hero-kicker" href="/speed">
+        <a class="hero-kicker" href="/speed#download">
           <span class="hero-kicker__tag">
             <span class="hero-kicker__dot" aria-hidden="true"></span>
-            <span>FREE · v4.7.1</span>
+            <span>NEW · v4.7.2</span>
           </span>
-          <span class="hero-kicker__text">Laminar Speed for After Effects is live</span>
-          <span class="hero-kicker__cta">Download</span>
+          <span class="hero-kicker__text">Laminar Speed on macOS &amp; Windows</span>
+          <span class="hero-kicker__cta">Download Free</span>
         </a>
 
         <h1 class="h1 h1--monumental">
@@ -184,7 +198,7 @@
         </h1>
 
         <p class="lead lead--centered">
-          Independent GPU video post-production plugins built directly for modern timelines. One-click .exe installers with bundled DirectML runtimes — running 100% locally on your hardware with zero cloud noise.
+          Independent GPU video post-production plugins built directly for modern timelines. Self-contained installers with bundled DirectML &amp; Apple Metal FP16 runtimes — running 100% locally on your hardware with zero cloud noise.
         </p>
 
         <div class="hero-actions hero-actions--centered">
@@ -221,12 +235,12 @@
           <div class="cinema-hero__hud">
             <span class="cinema-pill">
               <span class="monitor-led"></span>
-              <span data-hero-caption>LAMINAR SPEED v4.7.1 · LIVE FOOTAGE SHOWREEL</span>
+              <span data-hero-caption>LAMINAR SPEED v4.7.2 · WIN + MAC LIVE SHOWREEL</span>
             </span>
 
             <!-- Real Footage FIRST, Anime LAST -->
             <div class="cinema-reel-nav" role="group" aria-label="Select hero slow-motion reel">
-              <button class="cinema-reel-btn is-active" type="button" data-hero-src="assets/demos/hero-reel.mp4" data-hero-label="LAMINAR SPEED v4.7.1 · LIVE FOOTAGE SHOWREEL">Full Reel</button>
+              <button class="cinema-reel-btn is-active" type="button" data-hero-src="assets/demos/hero-reel.mp4" data-hero-label="LAMINAR SPEED v4.7.2 · WIN + MAC LIVE SHOWREEL">Full Reel</button>
               <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp3-extreme.mp4" data-hero-label="LIVE 60FPS · BIRDS IN FLIGHT EXTREME">Birds 60fps</button>
               <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp5-laminar.mp4" data-hero-label="LIVE 60FPS · 3× TRACK RACING">Track 3×</button>
               <button class="cinema-reel-btn" type="button" data-hero-src="assets/demos/cmp4-laminar.mp4" data-hero-label="LIVE ACTION · 3× STREET TRAFFIC">Street 3×</button>
@@ -260,19 +274,19 @@
               <div class="plugin-card__head">
                 <div class="plugin-medallion"><img src="assets/logos/laminar-speed.jpg" alt="Laminar Speed emblem" width="54" height="54" /></div>
                 <div class="plugin-card__badges">
-                  <span class="pill-status">Free · v4.7.1</span>
+                  <span class="pill-status">Free · v4.7.2 · Win + Mac</span>
                   <span class="pill-tier">Solar Amber · Time</span>
                 </div>
               </div>
               <h3 class="plugin-card__title">Laminar Speed</h3>
               <p class="plugin-card__tagline">
-                GPU optical flow &amp; 8× slow-motion powered by DirectML FP16 — rendering 4–5× faster than Twixtor and 2–3× faster than SpeedX, with Freeze-Frame retiming and native RSMB.
+                GPU optical flow &amp; 8× slow-motion powered by DirectML &amp; Apple Metal FP16 — rendering 4–5× faster than Twixtor and 2–3× faster than SpeedX, with Freeze-Frame retiming and native RSMB.
               </p>
               <ul class="plugin-card__specs">
                 <li>4–5× vs Twixtor</li>
-                <li>2–3× vs SpeedX</li>
-                <li>DirectML FP16</li>
-                <li>One-Click .EXE</li>
+                <li>Windows &amp; macOS</li>
+                <li>DirectML · Metal</li>
+                <li>.EXE &amp; .DMG</li>
               </ul>
               <div class="plugin-card__foot">
                 <div class="host-dots">
@@ -369,16 +383,16 @@
         </div>
 
         <div class="news-feed reveal">
-          <a class="news-item" href="/speed#changelog">
+          <a class="news-item" href="/speed#download">
             <div class="news-meta">
-              <span class="news-badge"><span class="news-dot" style="background:var(--c-speed);"></span>FREE RELEASE · v4.7.1</span>
+              <span class="news-badge"><span class="news-dot" style="background:var(--c-speed);"></span>OUT NOW · v4.7.2 · WIN + MAC</span>
               <span>DEC 2026</span>
             </div>
             <div class="news-body">
-              <h3>Laminar Speed v4.7.1 — Rebuilt Speed % (Time Stretch) &amp; Smooth Velocity Ramps</h3>
-              <p>Rebuilt Speed % (Time Stretch) mode with accurate keyframe &amp; curve integration for smooth velocity edits (including steep speed ramps, expressions, and split layers).</p>
+              <h3>Laminar Speed v4.7.2 — Native macOS Universal Launch &amp; Multi-Res GPU Cache</h3>
+              <p>Now available natively for macOS (Apple Silicon M1–M4 &amp; Intel · Metal FP16) alongside Windows DirectML — plus a new 3-slot multi-resolution GPU LRU cache for zero-stall preview &amp; thumbnail switching.</p>
             </div>
-            <span class="news-action">Download v4.7.1</span>
+            <span class="news-action">Download v4.7.2</span>
           </a>
 
           <a class="news-item" href="/glaze">
@@ -412,7 +426,7 @@
             </div>
             <div class="news-body">
               <h3>Temporal Motion Locking for 16-Bit Depth Compositing</h3>
-              <p>Motion vectors from Laminar Speed v4.7.1 now stabilize 16-bit Z-depth extraction without frame-to-frame breathing for clean post-lens defocus.</p>
+              <p>Motion vectors from Laminar Speed v4.7.2 now stabilize 16-bit Z-depth extraction without frame-to-frame breathing for clean post-lens defocus.</p>
             </div>
             <span class="news-action">View Progress</span>
           </a>
@@ -433,13 +447,13 @@
         <div class="principles-grid stagger">
           <div class="principle-card reveal">
             <div class="principle-num">01 / SETUP</div>
-            <h3 class="h3">Self-Contained .EXE</h3>
-            <p>Every plugin ships as a modern Windows installer with GPU runtimes already packed inside — zero manual folder copying.</p>
+            <h3 class="h3">One-Click .EXE &amp; .DMG</h3>
+            <p>Every plugin ships as a modern self-contained installer with GPU runtimes already packed inside — zero manual folder copying.</p>
           </div>
           <div class="principle-card reveal">
             <div class="principle-num">02 / COMPUTE</div>
-            <h3 class="h3">Native DirectML FP16</h3>
-            <p>Accelerated locally across NVIDIA RTX, AMD Radeon RX, and Intel Arc cards without heavy cloud dependencies.</p>
+            <h3 class="h3">DirectML &amp; Metal FP16</h3>
+            <p>Accelerated locally across NVIDIA RTX, AMD Radeon RX, Intel Arc, and Apple Silicon (M1–M4) without cloud dependencies.</p>
           </div>
           <div class="principle-card reveal">
             <div class="principle-num">03 / PRIVACY</div>
@@ -472,7 +486,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              <div class="faq-panel__inner">No manual file copying at all. Every Laminar plugin comes as a standard self-contained <strong>.exe installer</strong> with all GPU runtimes bundled inside — just double-click, press Install, and open After Effects.</div>
+              <div class="faq-panel__inner">No manual file copying at all. Every Laminar plugin comes as a standard self-contained installer (<strong>.exe</strong> for Windows, Universal <strong>.dmg</strong> for macOS) with all GPU runtimes bundled inside — just run setup, press Install, and open After Effects.</div>
             </div>
           </div>
           <div class="faq-item">
@@ -481,7 +495,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              <div class="faq-panel__inner"><strong>Laminar Speed v4.7.1</strong> is 100% free and runs today inside <strong>Adobe After Effects</strong> (CC 2020–2027 on Windows 10/11) via <strong>DirectML FP16</strong> across NVIDIA RTX/GTX, AMD Radeon RX, and Intel Arc GPUs. Premiere Pro and DaVinci Resolve builds are in progress.</div>
+              <div class="faq-panel__inner"><strong>Laminar Speed v4.7.2</strong> is 100% free and runs today inside <strong>Adobe After Effects</strong> (CC 2020–2027) on both <strong>Windows 10/11</strong> (DirectML FP16 across NVIDIA RTX/GTX, AMD Radeon RX, and Intel Arc) and <strong>macOS 12+</strong> (Universal Apple Silicon M1–M4 &amp; Intel via Apple Metal FP16). Premiere Pro and DaVinci Resolve builds are in progress.</div>
             </div>
           </div>
           <div class="faq-item">
@@ -607,7 +621,7 @@
         <div class="footer-col">
           <h4>Instruments</h4>
           <ul>
-            <li><a href="/speed">Laminar Speed v4.7.1</a></li>
+            <li><a href="/speed">Laminar Speed v4.7.2</a></li>
             <li><a href="/glaze">Laminar Glaze v1.0.1</a></li>
             <li><a href="/depth">Laminar Depth</a></li>
             <li><a href="/pricing">Pricing &amp; Licensing</a></li>
@@ -653,9 +667,9 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=471"></script>
+  <script src="js/plugins-data.js?v=472"></script>
   <script src="js/demo-engine.js"></script>
-  <script src="js/app.js?v=471"></script>
+  <script src="js/app.js?v=472"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>
