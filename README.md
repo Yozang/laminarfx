@@ -18,7 +18,7 @@ Official studio website: **[https://laminarfx.com](https://laminarfx.com)**
 | **Built-in RSMB Motion Blur** | **Yes (Native Pass)** | Separate ($109+) | No |
 | **Hard-Cut Detection** | **Automatic** | Manual | Basic |
 | **Freeze-Frame Hold & 8× Slow-Mo** | **Yes** | Warps on steep ramps | Yes |
-| **Installer** | **12.92 MB one-click `.exe` (self-contained)** | Separate suite | Manual setup |
+| **Installer** | **13.97 MB one-click `.exe` (self-contained)** | Separate suite | Manual setup |
 
 ### Direct Resources & Guides
 - **Download & Live Comparisons:** [https://laminarfx.com/speed](https://laminarfx.com/speed)
