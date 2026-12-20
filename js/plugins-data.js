@@ -74,12 +74,27 @@ window.LAMINAR_DATA = {
       unifiedBinary: "Laminar_Glaze.aex",
       binarySize: "2.34 MB",
       binarySha256: "131E902D27F93A24B7039AFCDFDCA24F3DBAD5D8908776BBF9F62AA04B50768D",
+      macosBinarySha256: "7b189e179a8e4c42a3159dd031f28853d5b793269078eb9819b81fe8695ed91f",
       installer: {
         ready: true,
         fileName: "Laminar_Glaze_v1.0.2_Setup.exe",
         size: "3.01 MB",
         url: "https://dl.laminarfx.com/glaze/v1.0.2/Laminar_Glaze_v1.0.2_Setup.exe",
         sha256: "E9CA8ADF4F7D9A452F2A03B33D8EC72538CBD20ADF829436EA797AF261C5B21F"
+      },
+      macos: {
+        ready: true,
+        fileName: "Laminar_Glaze_v1.0.2_macOS_Universal.dmg",
+        size: "2.45 MB",
+        url: "https://dl.laminarfx.com/glaze/v1.0.2/Laminar_Glaze_v1.0.2_macOS_Universal.dmg",
+        sha256: "a4c8c2b42af9694a38d760da77cbfe1bdacc17086cc2ede3f42749ce7649a53d"
+      },
+      macosPkg: {
+        ready: true,
+        fileName: "Laminar_Glaze_v1.0.2_macOS_Universal.pkg",
+        size: "1.81 MB",
+        url: "https://dl.laminarfx.com/glaze/v1.0.2/Laminar_Glaze_v1.0.2_macOS_Universal.pkg",
+        sha256: "f47c9b947dce55d89f885ddb0a4ddef54b5ac597f570d1b5abd6c2bcdf27f8e8"
       },
       portable: {
         ready: true,

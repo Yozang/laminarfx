@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=473" />
+  <link rel="stylesheet" href="css/main.css?v=474" />
   <!-- Google Analytics 4 (G-WH359144XV) & Yandex.Metrika (114784198) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH359144XV"></script>
   <script>
@@ -43,17 +43,20 @@
   </script>
 </head>
 <body>
-  <div class="announce-bar" data-announce-bar data-announce-key="laminar-macos-banner-v472" role="region" aria-label="Laminar Speed for macOS launch announcement">
+  <div class="announce-bar" data-announce-bar data-announce-key="laminar-macos-suite-v474" role="region" aria-label="Laminar Speed and Glaze for macOS launch announcement">
     <div class="container announce-bar__inner">
-      <a class="announce-bar__link" href="/speed#download">
+      <div class="announce-bar__group">
         <span class="announce-bar__badge">
           <span class="announce-bar__dot" aria-hidden="true"></span>
           <svg class="announce-bar__apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           <span>NEW · macOS</span>
         </span>
-        <span class="announce-bar__text"><strong>Laminar Speed for macOS is out now</strong> <span class="announce-bar__sub">— Native Apple Silicon (M1–M4) &amp; Intel · Metal FP16 · Free</span></span>
-        <span class="announce-bar__cta">Download v4.7.2 <span class="announce-bar__arrow" aria-hidden="true">→</span></span>
-      </a>
+        <span class="announce-bar__text"><strong>Laminar Speed &amp; Glaze for macOS are out now</strong> <span class="announce-bar__sub">— Apple Silicon (M1–M4) &amp; Intel · AE 2020–2027</span></span>
+        <span class="announce-bar__ctas">
+          <a class="announce-bar__cta" href="/speed#download">Speed (Free) <span class="announce-bar__arrow" aria-hidden="true">→</span></a>
+          <a class="announce-bar__cta announce-bar__cta--glaze" href="/glaze#download">Glaze v1.0.2 <span class="announce-bar__arrow" aria-hidden="true">→</span></a>
+        </span>
+      </div>
       <button class="announce-bar__close" type="button" data-announce-dismiss aria-label="Dismiss announcement">×</button>
     </div>
   </div>
@@ -177,11 +180,11 @@
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>macOS Gatekeeper says the Laminar Speed installer cannot be verified?</span>
+              <span>macOS Gatekeeper says the Laminar Speed or Laminar Glaze installer cannot be verified?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              <div class="faq-panel__inner">Because the free macOS release is not Apple-notarized yet, macOS Gatekeeper may block the first open. Open the <code>.dmg</code>, right-click the <code>.pkg</code> installer and select <strong>Open</strong> — or go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the Security section, and click <strong>Open Anyway</strong>. You can verify the exact SHA-256 hash on <a href="/speed#download" style="text-decoration:underline;">laminarfx.com/speed#download</a>.</div>
+              <div class="faq-panel__inner">Because our macOS releases are currently ad-hoc signed (without Apple Developer ID notarization yet), macOS Gatekeeper may block the first open. Open the <code>.dmg</code>, right-click the <code>.pkg</code> installer and select <strong>Open</strong> — or go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the Security section, and click <strong>Open Anyway</strong>. You can verify the exact SHA-256 hashes on <a href="/speed#download" style="text-decoration:underline;">laminarfx.com/speed#download</a> and <a href="/glaze#download" style="text-decoration:underline;">laminarfx.com/glaze#download</a>.</div>
             </div>
           </div>
           <div class="faq-item">
@@ -208,7 +211,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              <div class="faq-panel__inner">There is no separate pro installer — <code>Laminar_Glaze.aex</code> runs in Trial Mode until activated. Apply <strong>Effects / Laminar Color / Laminar Glaze</strong> in After Effects, click <strong>Open Editor</strong>, then click <strong>TRIAL · Activate</strong> and paste your <code>LMNR-...</code> key. Each license covers 2 Windows PCs; you can unlink any PC anytime inside After Effects or from your <a href="/account?tab=licenses" style="text-decoration:underline;">Laminar ID Vault</a> (<strong>Unlink PC</strong>, up to 5 transfers per 30 days).</div>
+              <div class="faq-panel__inner">There is no separate pro installer — <code>Laminar_Glaze.aex</code> (Windows) and <code>Laminar_Glaze.plugin</code> (macOS) run in Trial Mode until activated. Apply <strong>Effects / Laminar Color / Laminar Glaze</strong> in After Effects, click <strong>Open Editor</strong>, then click <strong>TRIAL · Activate</strong> and paste your <code>LMNR-...</code> key. Each license covers <strong>2 computers across Windows &amp; macOS</strong>; you can unlink any machine anytime inside After Effects or from your <a href="/account?tab=licenses" style="text-decoration:underline;">Laminar ID Vault</a> (<strong>Unlink PC</strong>, up to 5 transfers per 30 days).</div>
             </div>
           </div>
           <div class="faq-item">
@@ -226,7 +229,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              <div class="faq-panel__inner">Sign in anytime through your <a href="/account" style="text-decoration:underline;">Laminar ID Account</a> to download the latest .exe / .zip builds, link a guest purchase key (<code>LMNR-...</code>), copy your license keys, and unlink workstation seats.</div>
+              <div class="faq-panel__inner">Sign in anytime through your <a href="/account" style="text-decoration:underline;">Laminar ID Account</a> to download the latest Windows (<code>.exe</code> / <code>.zip</code>) and macOS (<code>.dmg</code>) builds, link a guest purchase key (<code>LMNR-...</code>), copy your license keys, and unlink workstation seats.</div>
             </div>
           </div>
         </div>
@@ -331,8 +334,8 @@
     </div>
   </footer>
 
-  <script src="js/plugins-data.js?v=473"></script>
-  <script src="js/app.js?v=473"></script>
+  <script src="js/plugins-data.js?v=474"></script>
+  <script src="js/app.js?v=474"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

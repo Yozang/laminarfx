@@ -733,7 +733,7 @@
     const glazeDl = window.LAMINAR_DATA && window.LAMINAR_DATA.downloads && window.LAMINAR_DATA.downloads.glaze;
     if (!glazeDl) return;
 
-    ["installer", "portable"].forEach((slotKey) => {
+    ["installer", "portable", "macos", "macosPkg"].forEach((slotKey) => {
       const slot = glazeDl[slotKey];
       if (!slot) return;
 
@@ -1033,18 +1033,19 @@
     }
   }
 
-  /* Subtle OS Auto-Highlight on Dual-Platform Download Buttons */
+  /* Subtle OS Auto-Highlight on Dual-Platform Download Buttons & Cards */
   function initOsHighlight() {
-    const buttons = document.querySelectorAll("[data-os-btn]");
-    if (!buttons.length) return;
+    const targets = document.querySelectorAll("[data-os-btn], [data-os-card]");
+    if (!targets.length) return;
     const ua = navigator.userAgent || "";
     const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ua;
     const isMac = /mac/i.test(plat) && !/iphone|ipad|ipod/i.test(ua);
     const isWin = /win/i.test(plat);
     const detected = isMac ? "macos" : (isWin ? "windows" : "");
     if (!detected) return;
-    buttons.forEach((btn) => {
-      btn.classList.toggle("is-os-match", btn.dataset.osBtn === detected);
+    targets.forEach((el) => {
+      const targetOs = el.dataset.osBtn || el.dataset.osCard;
+      el.classList.toggle("is-os-match", targetOs === detected);
     });
   }
 
