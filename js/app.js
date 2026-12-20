@@ -347,7 +347,7 @@
   function initFxConsole() {
     const plugins = (window.LAMINAR_DATA && window.LAMINAR_DATA.plugins) || [
       { id: "speed", name: "Laminar Speed", version: "v4.7.2", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "/speed" },
-      { id: "glaze", name: "Laminar Glaze", version: "v1.0.1", status: "available", logo: "assets/logos/laminar-glaze.jpg", href: "/glaze" },
+      { id: "glaze", name: "Laminar Glaze", version: "v1.0.2", status: "available", logo: "assets/logos/laminar-glaze.jpg", href: "/glaze" },
       { id: "depth", name: "Laminar Depth", version: "In Dev", status: "development", logo: "assets/logos/laminar-depth.jpg", href: "/depth" }
     ];
 
@@ -765,7 +765,7 @@
           link.classList.add("is-pending-build");
           link.addEventListener("click", (e) => {
             e.preventDefault();
-            showToast("Final Laminar Glaze v1.0.1 build is being packaged — available momentarily.");
+            showToast("Final Laminar Glaze v1.0.2 build is being packaged — available momentarily.");
           });
         }
       });
