@@ -361,6 +361,7 @@
         keywords: `${p.name} ${p.id} ${p.colorName || ""} ${p.version} ${p.id === "speed" ? "twixtor speedx slowmo slow-mo optical flow rsmb free" : ""} ${p.id === "glaze" ? "color grading halation filmic lut" : ""} ${p.id === "depth" ? "z-depth normals 16-bit geometry" : ""}`.toLowerCase()
       })),
       { name: "All Plugins Catalog", meta: "Suite", logo: "/assets/logos/laminar-brand-sm.jpg", href: "/suite", group: "Studio", keywords: "all plugins catalog suite roadmap directory" },
+      { name: "Official Speed Tutorial (YouTube)", meta: "Video", logo: "/assets/logos/laminar-speed.jpg", href: "https://www.youtube.com/watch?v=wdWXKLdQXRM", external: true, group: "Studio", keywords: "tutorial how to use video youtube guide speed slowmo setup" },
       { name: "Pricing & Licensing", meta: "Licenses", logo: "/assets/logos/laminar-glaze.jpg", href: "/pricing", group: "Studio", keywords: "pricing buy purchase launch glaze license dodo refund terms" },
       { name: "Free Twixtor Alternative", meta: "Compare", logo: "/assets/logos/laminar-speed.jpg", href: "/twixtor-alternative", group: "Studio", keywords: "twixtor speedx alternative comparison benchmark free" },
       { name: "AE Slow-Mo Tutorial", meta: "Guide", logo: "/assets/logos/laminar-speed.jpg", href: "/smooth-slow-motion-after-effects", group: "Studio", keywords: "tutorial smooth slow motion 60fps velocity rsmb warping" },
@@ -445,7 +446,11 @@
     const navigate = (item) => {
       if (!item) return;
       close();
-      window.location.href = item.href;
+      if (item.external) {
+        window.open(item.href, "_blank", "noopener");
+      } else {
+        window.location.href = item.href;
+      }
     };
 
     const positionAboveCursor = () => {
@@ -1049,9 +1054,52 @@
     });
   }
 
+  /* Zero-Overhead YouTube Lite Embed (Loads iframe only on Play click) */
+  function initYouTubeLiteEmbeds() {
+    const players = document.querySelectorAll("[data-yt-lite]");
+    if (!players.length) return;
+
+    players.forEach((el) => {
+      const videoId = (el.dataset.ytLite || "").trim();
+      if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return;
+      const title = el.dataset.ytTitle || "Laminar Labs Official Tutorial";
+
+      const activate = () => {
+        if (el.classList.contains("is-playing")) return;
+        el.classList.add("is-playing");
+
+        const iframe = document.createElement("iframe");
+        iframe.className = "yt-lite__iframe";
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
+        iframe.title = title;
+        iframe.setAttribute("frameborder", "0");
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.setAttribute("allowfullscreen", "");
+
+        el.innerHTML = "";
+        el.appendChild(iframe);
+        trackEvent("tutorial_play", { source: "yt_lite_embed", video_id: videoId, page: window.location.pathname });
+      };
+
+      const btn = el.querySelector("[data-yt-play]");
+      if (btn) {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          activate();
+        });
+      }
+      el.addEventListener("click", (e) => {
+        if (e.target && e.target.closest && e.target.closest("a")) return;
+        activate();
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initAnnouncementBar();
     initOsHighlight();
+    initYouTubeLiteEmbeds();
     initTheme();
     initScrollProgress();
     initMobileMenu();

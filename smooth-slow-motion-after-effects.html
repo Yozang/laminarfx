@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css?v=473" />
+  <link rel="stylesheet" href="/css/main.css?v=475" />
   <style>
     :root {
       --accent: var(--c-speed);
@@ -133,14 +133,51 @@
           <div class="hero-actions" style="margin-top:24px;">
             <a class="btn btn--accent" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_Setup.exe" download data-gated-download="speed" data-os-btn="windows">Get Windows v4.7.2 (.exe)</a>
             <a class="btn btn--primary" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_macOS_Universal.dmg" download data-gated-download="speed-macos" data-os-btn="macos">Get macOS v4.7.2 (.dmg)</a>
+            <a class="btn btn--tutorial" href="https://www.youtube.com/watch?v=wdWXKLdQXRM" target="_blank" rel="noopener">
+              <svg class="btn--tutorial__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>Watch Official Tutorial</span>
+              <span class="btn--tutorial__ext" aria-hidden="true">↗</span>
+            </a>
             <a class="btn btn--secondary" href="/twixtor-alternative">See Twixtor Comparison</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--tight">
+    <section class="section section--tight" id="tutorial">
       <div class="container">
+        <div class="yt-tutorial-card" style="margin-bottom:36px;">
+          <div class="yt-monitor">
+            <div class="yt-monitor__bar">
+              <span class="yt-monitor__label"><span class="yt-monitor__led" aria-hidden="true"></span>OFFICIAL TUTORIAL · LAMINAR SPEED</span>
+              <span>YOUTUBE · 1080P</span>
+            </div>
+            <div class="yt-lite" data-yt-lite="wdWXKLdQXRM" data-yt-title="This FREE Plugin Just Replaced Twixtor (Fast Tutorial)">
+              <img class="yt-lite__poster" src="/assets/demos/speed-tutorial-thumb.jpg" alt="Laminar Speed Official Fast Tutorial thumbnail" loading="lazy" width="1280" height="720" />
+              <div class="yt-lite__scrim" aria-hidden="true"></div>
+              <button class="yt-lite__play" type="button" data-yt-play aria-label="Play Laminar Speed Official Tutorial">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
+              </button>
+              <span class="yt-lite__badge">Click to play · @lamilabs</span>
+            </div>
+          </div>
+
+          <div class="yt-tutorial-copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>VIDEO WALKTHROUGH</span>
+            <h2 class="yt-tutorial-copy__title">Prefer watching? Full setup in <em>one short video</em>.</h2>
+            <p class="yt-tutorial-copy__desc">
+              See the exact After Effects settings used in our 60fps slow-motion benchmarks — Speed % curves, Freeze-Frame Hold, Hard-Cut Detection, and native RSMB.
+            </p>
+            <div class="yt-tutorial-actions">
+              <a class="btn btn--tutorial" href="https://www.youtube.com/watch?v=wdWXKLdQXRM" target="_blank" rel="noopener">
+                <svg class="btn--tutorial__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>Watch Official Tutorial</span>
+                <span class="btn--tutorial__ext" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div class="section-header">
           <div class="section-header__copy">
             <span class="eyebrow"><span class="eyebrow-bar"></span>01 / FIVE-STEP TIMELINE WORKFLOW</span>
@@ -176,8 +213,40 @@
       </div>
     </section>
 
-    <section class="section section--tight">
+    <section class="section section--tight" id="tutorial">
       <div class="container">
+        <div class="yt-tutorial-card" style="margin-bottom:36px;">
+          <div class="yt-monitor">
+            <div class="yt-monitor__bar">
+              <span class="yt-monitor__label"><span class="yt-monitor__led" aria-hidden="true"></span>OFFICIAL TUTORIAL · LAMINAR SPEED</span>
+              <span>YOUTUBE · 1080P</span>
+            </div>
+            <div class="yt-lite" data-yt-lite="wdWXKLdQXRM" data-yt-title="This FREE Plugin Just Replaced Twixtor (Fast Tutorial)">
+              <img class="yt-lite__poster" src="/assets/demos/speed-tutorial-thumb.jpg" alt="Laminar Speed Official Fast Tutorial thumbnail" loading="lazy" width="1280" height="720" />
+              <div class="yt-lite__scrim" aria-hidden="true"></div>
+              <button class="yt-lite__play" type="button" data-yt-play aria-label="Play Laminar Speed Official Tutorial">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
+              </button>
+              <span class="yt-lite__badge">Click to play · @lamilabs</span>
+            </div>
+          </div>
+
+          <div class="yt-tutorial-copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>VIDEO WALKTHROUGH</span>
+            <h2 class="yt-tutorial-copy__title">Prefer watching? Full setup in <em>one short video</em>.</h2>
+            <p class="yt-tutorial-copy__desc">
+              See the exact After Effects settings used in our 60fps slow-motion benchmarks — Speed % curves, Freeze-Frame Hold, Hard-Cut Detection, and native RSMB.
+            </p>
+            <div class="yt-tutorial-actions">
+              <a class="btn btn--tutorial" href="https://www.youtube.com/watch?v=wdWXKLdQXRM" target="_blank" rel="noopener">
+                <svg class="btn--tutorial__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>Watch Official Tutorial</span>
+                <span class="btn--tutorial__ext" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div class="section-header">
           <div class="section-header__copy">
             <span class="eyebrow"><span class="eyebrow-bar"></span>02 / TROUBLESHOOTING MATRIX</span>
@@ -254,8 +323,8 @@
     </div>
   </footer>
 
-  <script src="/js/plugins-data.js?v=473"></script>
-  <script src="/js/app.js?v=473"></script>
+  <script src="/js/plugins-data.js?v=475"></script>
+  <script src="/js/app.js?v=475"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>

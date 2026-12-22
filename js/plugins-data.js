@@ -18,6 +18,15 @@ window.LAMINAR_DATA = {
     discord: "https://discord.gg/E2Uf5mysYD"
   },
 
+  tutorials: {
+    speed: {
+      youtubeId: "wdWXKLdQXRM",
+      url: "https://www.youtube.com/watch?v=wdWXKLdQXRM",
+      title: "This FREE Plugin Just Replaced Twixtor (Fast Tutorial)",
+      poster: "/assets/demos/speed-tutorial-thumb.jpg"
+    }
+  },
+
   newsletter: {
     provider: "kit",
     formId: "10262389",

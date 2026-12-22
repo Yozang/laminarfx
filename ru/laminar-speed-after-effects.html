@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>if(localStorage.getItem("laminar-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
   <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css?v=473" />
+  <link rel="stylesheet" href="/css/main.css?v=475" />
   <style>
     :root {
       --accent: var(--c-speed);
@@ -165,9 +165,13 @@
             Независимый GPU-плагин для плавного замедления до 8× (60fps), velocity-эдитов, AMV и кинематографичного motion blur — теперь на <strong>Windows (DirectML FP16)</strong> и <strong>macOS (Apple Silicon M1–M4 и Intel · Metal FP16)</strong>. В <strong>4–5× быстрее Twixtor</strong> и в <strong>2–3× быстрее SpeedX</strong>, без «мыла» и водяных знаков.
           </p>
           <div class="hero-actions" style="margin-top:24px;">
-            <a class="btn btn--accent" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_Setup.exe" download data-gated-download="speed" data-os-btn="windows">Скачать для Windows (.exe · 13.98 МБ)</a>
-            <a class="btn btn--primary" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_macOS_Universal.dmg" download data-gated-download="speed-macos" data-os-btn="macos">Скачать для macOS (.dmg · 12.38 МБ)</a>
-            <a class="btn btn--secondary" href="#compare-ru">Сравнение До / После</a>
+            <a class="btn btn--accent" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_Setup.exe" download data-gated-download="speed" data-os-btn="windows">Windows (.exe · 13.98 МБ)</a>
+            <a class="btn btn--primary" href="https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_macOS_Universal.dmg" download data-gated-download="speed-macos" data-os-btn="macos">macOS (.dmg · 12.38 МБ)</a>
+            <a class="btn btn--tutorial" href="https://www.youtube.com/watch?v=wdWXKLdQXRM" target="_blank" rel="noopener">
+              <svg class="btn--tutorial__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>Смотреть туториал</span>
+              <span class="btn--tutorial__ext" aria-hidden="true">↗</span>
+            </a>
           </div>
           <div class="guide-meta-strip">
             <span class="host-chip"><span class="status-dot"></span>After Effects CC 2020–2027</span>
@@ -254,9 +258,41 @@
       </div>
     </section>
 
-    <!-- 02 / COMPARISON & INSTALL -->
-    <section class="section section--tight">
+    <!-- 02 / OFFICIAL TUTORIAL & COMPARISON -->
+    <section class="section section--tight" id="tutorial-ru">
       <div class="container">
+        <div class="yt-tutorial-card" style="margin-bottom:36px;">
+          <div class="yt-monitor">
+            <div class="yt-monitor__bar">
+              <span class="yt-monitor__label"><span class="yt-monitor__led" aria-hidden="true"></span>ОФИЦИАЛЬНЫЙ ТУТОРИАЛ · LAMINAR SPEED</span>
+              <span>YOUTUBE · 1080P</span>
+            </div>
+            <div class="yt-lite" data-yt-lite="wdWXKLdQXRM" data-yt-title="This FREE Plugin Just Replaced Twixtor (Fast Tutorial)">
+              <img class="yt-lite__poster" src="/assets/demos/speed-tutorial-thumb.jpg" alt="Официальный быстрый туториал Laminar Speed" loading="lazy" width="1280" height="720" />
+              <div class="yt-lite__scrim" aria-hidden="true"></div>
+              <button class="yt-lite__play" type="button" data-yt-play aria-label="Запустить официальный туториал Laminar Speed">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
+              </button>
+              <span class="yt-lite__badge">Нажми, чтобы смотреть · @lamilabs</span>
+            </div>
+          </div>
+
+          <div class="yt-tutorial-copy">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>БЫСТРЫЙ СТАРТ · ВИДЕО</span>
+            <h2 class="yt-tutorial-copy__title">Как правильно настроить Laminar Speed за <em>2 минуты</em>.</h2>
+            <p class="yt-tutorial-copy__desc">
+              Короткий официальный гайд: настройка композиции 60fps, плавные спид-рампы через Speed %, защита склеек Hard-Cut Detection и встроенный RSMB.
+            </p>
+            <div class="yt-tutorial-actions">
+              <a class="btn btn--tutorial" href="https://www.youtube.com/watch?v=wdWXKLdQXRM" target="_blank" rel="noopener">
+                <svg class="btn--tutorial__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>Смотреть на YouTube</span>
+                <span class="btn--tutorial__ext" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div class="section-header">
           <div class="section-header__copy">
             <span class="eyebrow"><span class="eyebrow-bar"></span>02 / СРАВНЕНИЕ И УСТАНОВКА</span>
@@ -362,9 +398,9 @@
     </div>
   </footer>
 
-  <script src="/js/plugins-data.js?v=473"></script>
+  <script src="/js/plugins-data.js?v=475"></script>
   <script src="/js/demo-engine.js"></script>
-  <script src="/js/app.js?v=473"></script>
+  <script src="/js/app.js?v=475"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114784198" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>
