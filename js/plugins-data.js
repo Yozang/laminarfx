@@ -23,7 +23,7 @@ window.LAMINAR_DATA = {
       youtubeId: "wdWXKLdQXRM",
       url: "https://www.youtube.com/watch?v=wdWXKLdQXRM",
       title: "This FREE Plugin Just Replaced Twixtor (Fast Tutorial)",
-      poster: "/assets/demos/speed-tutorial-thumb.jpg"
+      poster: "/assets/demos/speed-tutorial-thumb.jpg?v=2"
     }
   },
 
