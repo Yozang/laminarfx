@@ -4961,18 +4961,6 @@ html.has-laminar-session [data-profile-footer] { display: block !important; }
   color: #FF2B2B;
 }
 
-.btn--tutorial__ext {
-  font-size: 12px;
-  opacity: 0.72;
-  margin-left: -2px;
-  transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
-}
-
-.btn--tutorial:hover .btn--tutorial__ext {
-  transform: translate(1.5px, -1.5px);
-  opacity: 1;
-}
-
 .yt-tutorial-card {
   display: grid;
   grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
