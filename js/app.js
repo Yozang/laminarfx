@@ -346,7 +346,7 @@
   /* CTRL + SPACE — LAMINAR FX CONSOLE EASTER EGG (AE FX Console Homage) */
   function initFxConsole() {
     const plugins = (window.LAMINAR_DATA && window.LAMINAR_DATA.plugins) || [
-      { id: "speed", name: "Laminar Speed", version: "v4.7.2", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "/speed" },
+      { id: "speed", name: "Laminar Speed", version: "v5.0.0", status: "available", logo: "assets/logos/laminar-speed.jpg", href: "/speed" },
       { id: "glaze", name: "Laminar Glaze", version: "v1.0.2", status: "available", logo: "assets/logos/laminar-glaze.jpg", href: "/glaze" },
       { id: "depth", name: "Laminar Depth", version: "In Dev", status: "development", logo: "assets/logos/laminar-depth.jpg", href: "/depth" }
     ];
@@ -371,10 +371,10 @@
 
     const isMacClient = /mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "") && !/iphone|ipad|ipod/i.test(navigator.userAgent || "");
     const downloadUrl = isMacClient
-      ? (window.LAMINAR_DATA?.downloads?.speedMacos?.url || "https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_macOS_Universal.dmg")
-      : (window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_Setup.exe");
+      ? (window.LAMINAR_DATA?.downloads?.speedMacos?.url || "https://github.com/Yozang/laminarfx/releases/download/v5.0.0/Laminar_Speed_V5_macOS_Universal.dmg")
+      : (window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v5.0.0/Laminar_Speed_V5_Setup.exe");
     const downloadProduct = isMacClient ? "speed-macos" : "speed";
-    const downloadTitle = isMacClient ? "Download Laminar Speed v4.7.2 (macOS .dmg)" : "Download Laminar Speed v4.7.2 (Windows .exe)";
+    const downloadTitle = isMacClient ? "Download Laminar Speed v5.0.0 (macOS .dmg)" : "Download Laminar Speed v5.0.0 (Windows .exe)";
 
     const backdrop = document.createElement("div");
     backdrop.className = "fx-console-backdrop";
@@ -788,7 +788,7 @@
     document.querySelectorAll("[data-open-order]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
-        if (titleEl) titleEl.textContent = btn.dataset.orderProduct || "Laminar Speed v4.7.2";
+        if (titleEl) titleEl.textContent = btn.dataset.orderProduct || "Laminar Speed v5.0.0";
         if (tierEl) tierEl.textContent = btn.dataset.orderTier || "Standard License";
         if (optin) optin.checked = false;
         backdrop.classList.add("is-open");
@@ -1018,7 +1018,7 @@
   function initAnnouncementBar() {
     const bar = document.querySelector("[data-announce-bar]");
     if (!bar) return;
-    const key = bar.dataset.announceKey || "laminar-macos-banner-v472";
+    const key = bar.dataset.announceKey || "laminar-speed-banner-v500";
     try {
       if (sessionStorage.getItem(key) === "1") {
         bar.remove();

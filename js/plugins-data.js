@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LAMINAR LABS — Single Source of Truth (v4.7.2 Windows + macOS Free Release)
+   LAMINAR LABS — Single Source of Truth (Laminar Speed V5 · v5.0.0 Windows + macOS Free Release)
    ========================================================================== */
 
 window.LAMINAR_DATA = {
@@ -65,18 +65,18 @@ window.LAMINAR_DATA = {
 
   downloads: {
     speed: {
-      version: "v4.7.2",
-      fileName: "Laminar_Speed_v4.7.2_Setup.exe",
-      size: "13.98 MB",
-      url: "https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_Setup.exe",
-      sha256: "0130123B7309FA3607D629D6A736CF64A23860CD787DC505CF8EB3DF9738D8EB"
+      version: "v5.0.0",
+      fileName: "Laminar_Speed_V5_Setup.exe",
+      size: "14.65 MB",
+      url: "https://github.com/Yozang/laminarfx/releases/download/v5.0.0/Laminar_Speed_V5_Setup.exe",
+      sha256: "7088DCFE0A4EC16B1CB045E89607139776782362F14FF3C593FEF0F357479DED"
     },
     speedMacos: {
-      version: "v4.7.2",
-      fileName: "Laminar_Speed_v4.7.2_macOS_Universal.dmg",
-      size: "12.38 MB",
-      url: "https://github.com/Yozang/laminarfx/releases/download/v4.7.2/Laminar_Speed_v4.7.2_macOS_Universal.dmg",
-      sha256: "74C68FA78FBAA14B7B2A47BF5E7BFE3C6B21E1A4842AB7FC9988F6568C32E95D"
+      version: "v5.0.0",
+      fileName: "Laminar_Speed_V5_macOS_Universal.dmg",
+      size: "13.69 MB",
+      url: "https://github.com/Yozang/laminarfx/releases/download/v5.0.0/Laminar_Speed_V5_macOS_Universal.dmg",
+      sha256: "6D2BBD59366C28342B458972DBFBEF72EAE037D9E9124A880945F11E1E0E2130"
     },
     glaze: {
       version: "v1.0.2",
@@ -165,7 +165,7 @@ window.LAMINAR_DATA = {
       sub: "vs Twixtor · SpeedX",
       allowSplit: true,
       rightOptions: [
-        { id: "laminar", label: "Laminar Speed v4.7.2", src: "/assets/demos/cmp1-laminar.mp4" }
+        { id: "laminar", label: "Laminar Speed V5", src: "/assets/demos/cmp1-laminar.mp4" }
       ],
       leftOptions: [
         { id: "twixtor", label: "Twixtor", src: "/assets/demos/cmp1-twixtor.mp4" },
@@ -179,7 +179,7 @@ window.LAMINAR_DATA = {
       sub: "vs Twixtor · SpeedX · Raw",
       allowSplit: true,
       rightOptions: [
-        { id: "laminar", label: "Laminar Speed v4.7.2", src: "/assets/demos/cmp2-laminar.mp4" }
+        { id: "laminar", label: "Laminar Speed V5", src: "/assets/demos/cmp2-laminar.mp4" }
       ],
       leftOptions: [
         { id: "twixtor", label: "Twixtor", src: "/assets/demos/cmp2-twixtor.mp4" },
@@ -218,7 +218,7 @@ window.LAMINAR_DATA = {
     {
       id: "speed",
       name: "Laminar Speed",
-      version: "v4.7.2",
+      version: "v5.0.0",
       status: "available",
       colorName: "Solar Amber",
       accentHex: "#A87000",

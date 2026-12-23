@@ -6,11 +6,11 @@ Official studio website: **[https://laminarfx.com](https://laminarfx.com)**
 
 ---
 
-## Flagship Free Release — Laminar Speed v4.7.2 (Windows & macOS)
+## Flagship Free Release — Laminar Speed v5.0.0 (Windows & macOS)
 
-**[Laminar Speed v4.7.2](https://laminarfx.com/speed)** is a **100% free GPU optical flow slow-motion and RSMB motion blur plugin** for After Effects on **Windows 10/11** and **macOS 12+ (Apple Silicon M1–M4 & Intel)** — engineered as a faster, cleaner alternative to **Twixtor** and **SpeedX**.
+**[Laminar Speed v5.0.0](https://laminarfx.com/speed)** is a **100% free GPU optical flow slow-motion and RSMB motion blur plugin** for After Effects on **Windows 10/11** and **macOS 12+ (Apple Silicon M1–M4 & Intel)** — engineered as a faster, cleaner alternative to **Twixtor** and **SpeedX**.
 
-| Feature | Laminar Speed v4.7.2 | Twixtor | SpeedX |
+| Feature | Laminar Speed v5.0.0 | Twixtor | SpeedX |
 |---|---|---|---|
 | **Price** | **Free ($0 · Commercial OK)** | $329.95 | $99.99 |
 | **Render Speed** | **4–5× faster vs Twixtor** | Baseline | 2–3× slower |
@@ -19,7 +19,7 @@ Official studio website: **[https://laminarfx.com](https://laminarfx.com)**
 | **Built-in RSMB Motion Blur** | **Yes (Native Pass)** | Separate ($109+) | No |
 | **Hard-Cut Detection** | **Automatic** | Manual | Basic |
 | **Freeze-Frame Hold & 8× Slow-Mo** | **Yes** | Warps on steep ramps | Yes |
-| **Installers** | **13.98 MB `.exe` (Win) & 12.38 MB Universal `.dmg` (macOS)** | Separate suite | Manual setup |
+| **Installers** | **14.65 MB `.exe` (Win) & 13.69 MB Universal `.dmg` (macOS)** | Separate suite | Manual setup |
 
 ### Direct Resources & Guides
 - **Download & Live Comparisons:** [https://laminarfx.com/speed](https://laminarfx.com/speed)
