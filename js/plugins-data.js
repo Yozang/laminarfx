@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LAMINAR LABS — Single Source of Truth (Laminar Speed V5 · v5.0.0 Windows + macOS Free Release)
+   LAMINAR LABS — Single Source of Truth (Laminar Speed V5 · v5.0.1 Windows + macOS Free Release)
    ========================================================================== */
 
 window.LAMINAR_DATA = {
@@ -65,18 +65,18 @@ window.LAMINAR_DATA = {
 
   downloads: {
     speed: {
-      version: "v5.0.0",
+      version: "v5.0.1",
       fileName: "Laminar_Speed_V5_Setup.exe",
-      size: "14.65 MB",
-      url: "https://github.com/Yozang/laminarfx/releases/download/v5.0.0/Laminar_Speed_V5_Setup.exe",
-      sha256: "7088DCFE0A4EC16B1CB045E89607139776782362F14FF3C593FEF0F357479DED"
+      size: "14.66 MB",
+      url: "https://github.com/Yozang/laminarfx/releases/download/v5.0.1/Laminar_Speed_V5_Setup.exe",
+      sha256: "56EBACA95B78F0F5BD1AEB8685AB9E030B4D50BBA05AE56A43D8967AF5191655"
     },
     speedMacos: {
-      version: "v5.0.0",
+      version: "v5.0.1",
       fileName: "Laminar_Speed_V5_macOS_Universal.dmg",
-      size: "13.69 MB",
-      url: "https://github.com/Yozang/laminarfx/releases/download/v5.0.0/Laminar_Speed_V5_macOS_Universal.dmg",
-      sha256: "6D2BBD59366C28342B458972DBFBEF72EAE037D9E9124A880945F11E1E0E2130"
+      size: "13.71 MB",
+      url: "https://github.com/Yozang/laminarfx/releases/download/v5.0.1/Laminar_Speed_V5_macOS_Universal.dmg",
+      sha256: "0A28ADE1FADD66D8C9B8FB7E7CC1D2AFC6F253A94DDF0CE751B7D141B272C21D"
     },
     glaze: {
       version: "v1.0.2",
@@ -218,7 +218,7 @@ window.LAMINAR_DATA = {
     {
       id: "speed",
       name: "Laminar Speed",
-      version: "v5.0.0",
+      version: "v5.0.1",
       status: "available",
       colorName: "Solar Amber",
       accentHex: "#A87000",
