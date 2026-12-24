@@ -175,9 +175,9 @@ function triggerPendingDownload() {
     const downloads = window.LAMINAR_DATA && window.LAMINAR_DATA.downloads;
     const url = isMac
       ? ((downloads && downloads.speedMacos && downloads.speedMacos.url)
-        || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_V5_macOS_Universal.dmg")
+        || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_v5.0.2_macOS_Universal.dmg")
       : ((downloads && downloads.speed && downloads.speed.url)
-        || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_V5_Setup.exe");
+        || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_v5.0.2_Setup.exe");
 
     const a = document.createElement("a");
     a.href = url;

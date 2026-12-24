@@ -371,8 +371,8 @@
 
     const isMacClient = /mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "") && !/iphone|ipad|ipod/i.test(navigator.userAgent || "");
     const downloadUrl = isMacClient
-      ? (window.LAMINAR_DATA?.downloads?.speedMacos?.url || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_V5_macOS_Universal.dmg")
-      : (window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_V5_Setup.exe");
+      ? (window.LAMINAR_DATA?.downloads?.speedMacos?.url || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_v5.0.2_macOS_Universal.dmg")
+      : (window.LAMINAR_DATA?.downloads?.speed?.url || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_v5.0.2_Setup.exe");
     const downloadProduct = isMacClient ? "speed-macos" : "speed";
     const downloadTitle = isMacClient ? "Download Laminar Speed v5.0.2 (macOS .dmg)" : "Download Laminar Speed v5.0.2 (Windows .exe)";
 
