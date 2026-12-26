@@ -87,9 +87,9 @@ window.LAMINAR_DATA = {
       installer: {
         ready: true,
         fileName: "Laminar_Glaze_v1.0.2_Setup.exe",
-        size: "3.01 MB",
+        size: "3.26 MB",
         url: "https://dl.laminarfx.com/glaze/v1.0.2/Laminar_Glaze_v1.0.2_Setup.exe",
-        sha256: "E9CA8ADF4F7D9A452F2A03B33D8EC72538CBD20ADF829436EA797AF261C5B21F"
+        sha256: "F614B637567B88D04FEED13DA02E444A5B2865BEAB0D9920F55D9ECDAC254B25"
       },
       macos: {
         ready: true,
