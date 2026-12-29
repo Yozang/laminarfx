@@ -175,9 +175,9 @@ function triggerPendingDownload() {
     const downloads = window.LAMINAR_DATA && window.LAMINAR_DATA.downloads;
     const url = isMac
       ? ((downloads && downloads.speedMacos && downloads.speedMacos.url)
-        || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_v5.0.2_macOS_Universal.dmg")
+        || "https://github.com/Yozang/laminarfx/releases/download/v5.0.3/Laminar_Speed_v5.0.3_macOS_Universal.dmg")
       : ((downloads && downloads.speed && downloads.speed.url)
-        || "https://github.com/Yozang/laminarfx/releases/download/v5.0.2/Laminar_Speed_v5.0.2_Setup.exe");
+        || "https://github.com/Yozang/laminarfx/releases/download/v5.0.3/Laminar_Speed_v5.0.3_Setup.exe");
 
     const a = document.createElement("a");
     a.href = url;
@@ -187,7 +187,7 @@ function triggerPendingDownload() {
     a.click();
     a.remove();
     uiTrack("download_speed", { source: "post_auth_auto", product: dlParam, os: isMac ? "macos" : "windows" });
-    uiToast(isMac ? "Laminar Speed v5.0.2 (macOS) download started" : "Laminar Speed v5.0.2 (Windows) download started");
+    uiToast(isMac ? "Laminar Speed v5.0.3 (macOS) download started" : "Laminar Speed v5.0.3 (Windows) download started");
   } catch {}
 }
 
@@ -1146,7 +1146,7 @@ function initPortal() {
       downloadGateBanner.hidden = false;
       const titleEl = downloadGateBanner.querySelector(".download-gate-banner__title");
       if (titleEl && dlParam === "speed-macos") {
-        titleEl.textContent = "Sign in to download Laminar Speed v5.0.2 for macOS (Free)";
+        titleEl.textContent = "Sign in to download Laminar Speed v5.0.3 for macOS (Free)";
       }
     }
     if (freshPreorderReceipt) {
