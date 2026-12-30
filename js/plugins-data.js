@@ -69,14 +69,14 @@ window.LAMINAR_DATA = {
       fileName: "Laminar_Speed_v5.0.3_Setup.exe",
       size: "23.40 MB",
       url: "https://github.com/Yozang/laminarfx/releases/download/v5.0.3/Laminar_Speed_v5.0.3_Setup.exe",
-      sha256: "876C385D4467239AD0A2948FC6DE9864E32E7996A22E9B9A41A476790DF37A9C"
+      sha256: "E76C85A8117E6B870E307D27635BF347E97A1B0A8C79980CA0F3A0514F04864C"
     },
     speedMacos: {
       version: "v5.0.3",
       fileName: "Laminar_Speed_v5.0.3_macOS_Universal.dmg",
       size: "13.73 MB",
       url: "https://github.com/Yozang/laminarfx/releases/download/v5.0.3/Laminar_Speed_v5.0.3_macOS_Universal.dmg",
-      sha256: "60C4691F3B5D6258F4444C34FB6D41BDFB35CDD487BD2878D553F9D533401711"
+      sha256: "B704C7FADFAEBE0528EDA2DEBF7BF3BC842AF469A8BA73A83D61D978F566C19C"
     },
     glaze: {
       version: "v1.0.2",
